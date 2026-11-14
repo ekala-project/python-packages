@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioghost";
-  version = "0.4.19";
+  version = "0.4.36";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "TryGhost";
     repo = "aioghost";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bjdBaTPyNBRbBkmFTNlcBlXsWYBbDSq1PUXMvYvzkjM=";
+    hash = "sha256-QVDOUcDhpFhSC2NIbORavX9lgRyy7oVvuw/I2YeKG6M=";
   };
 
   build-system = [ hatchling ];
