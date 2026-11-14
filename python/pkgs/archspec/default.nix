@@ -8,7 +8,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "archspec";
-  version = "0.2.6";
+  version = "0.2.7";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
     repo = "archspec";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-vtOntxkHlkO0aRS6nRknz+9AYiKtHPoeG8iAw49QsvE=";
+    hash = "sha256-mgROiFCG0kyZ1g8HWyeHldbBQGFlFrBFf0iek5m6tbE=";
   };
 
   build-system = [ poetry-core ];
