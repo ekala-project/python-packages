@@ -19,14 +19,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ariadne";
-  version = "1.1.0";
+  version = "1.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mirumee";
     repo = "ariadne";
     tag = finalAttrs.version;
-    hash = "sha256-wt6VQN7PEGplOKUMzI+WIKsTbvh48tJMmqnKa9HiujY=";
+    hash = "sha256-RZ49kei/bVt4VSVsQYGuF9MKYw1atcifyP/7PNzCuQw=";
   };
 
   build-system = [ hatchling ];
