@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-keyvault-administration";
-  version = "4.7.2";
+  version = "4.8.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_keyvault_administration";
     inherit (finalAttrs) version;
-    hash = "sha256-20AEREjtkBxLBHVVN80hZ9QINzdrzSJ3E5+2iB1AdHw=";
+    hash = "sha256-nfDQlIgCSDSQt8AgWV6u1c1N3xRwYGtler9jspFZGI4=";
   };
 
   nativeBuildInputs = [ setuptools ];
