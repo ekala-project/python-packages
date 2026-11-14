@@ -12,13 +12,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-keyvault-keys";
-  version = "4.11.3";
+  version = "4.12.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_keyvault_keys";
     inherit (finalAttrs) version;
-    hash = "sha256-q+JYpGk3q2mxSNGDIVAZL2owBXhFHWkwSgw74kuYgao=";
+    hash = "sha256-I8BGxMjfah7f2qxuB1KuwviD6uSemEBei/ZI6IYkewo=";
   };
 
   build-system = [ setuptools ];
