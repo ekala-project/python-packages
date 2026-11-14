@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aws-sam-translator";
-  version = "1.113.0";
+  version = "1.116.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aws";
     repo = "serverless-application-model";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gEW7oOysAD9Czk8MDziyrnW5bDw4GCYpA0aZOHXnEEI=";
+    hash = "sha256-X+CjjFnHDFdSWAN5qcNycqelsqyYoaPzbeCR8PDi1gY=";
   };
 
   postPatch = ''
