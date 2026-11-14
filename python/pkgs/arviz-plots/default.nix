@@ -19,17 +19,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "arviz-plots";
-  version = "1.3.1";
+  version = "1.3.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "arviz-devs";
     repo = "arviz-plots";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1HRgzLYuJGuWIGJnUZf7sbJCep+re5/FidCw3/SCH1Q=";
+    hash = "sha256-7FrCKtcJMdSI0iTfrnbms86P7zUc2495AelGrww1mac=";
   };
 
   build-system = [ flit-core ];
+
+  pythonRelaxDeps = [ "arviz-stats" ];
 
   dependencies = [
     arviz-base
