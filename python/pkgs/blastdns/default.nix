@@ -14,7 +14,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "blastdns";
-  version = "1.9.1-unstable-2026-04-15";
+  version = "2.0.4";
   pyproject = true;
 
   __darwinAllowLocalNetworking = true;
@@ -22,13 +22,13 @@ buildPythonPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "blacklanternsecurity";
     repo = "blastdns";
-    rev = "a35704b0ec2f6d800da8f85505bfff1893172869";
-    hash = "sha256-N0IbnKz/JdZogJhRHMNaZhhMt2LM9Vhs1ETLqeksE2k=";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-Zw1iHuQD2jPifrp16eWXE1WJ8PuYW1P+wS6hkODI1pY=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-wBC/T/XUSfxurujQy/B8zXxZthpUWczKT9qdnG4BK7w=";
+    hash = "sha256-Q2OZhiLi/UcTjHyxPWeI+rJTv9zPKh3X8G030rfgDVY=";
   };
 
   build-system = [
@@ -76,6 +76,6 @@ buildPythonPackage (finalAttrs: {
   meta = {
     description = "Ultra-fast DNS resolver";
     homepage = "https://github.com/blacklanternsecurity/blastdns";
-    license = lib.licenses.gpl3Only;
+    license = lib.licenses.agpl3Plus;
   };
 })
