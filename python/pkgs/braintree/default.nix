@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "braintree";
-  version = "4.45.0";
+  version = "4.48.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "braintree";
     repo = "braintree_python";
     tag = finalAttrs.version;
-    hash = "sha256-cD0TKqf2c/wdFwDc78rEPm4ucZkYS1nk2Uo0oTfcJvE=";
+    hash = "sha256-lr8+xaGnEAZnuLwFQLK6mIZTy84HSGldd9b8hLE64hM=";
   };
 
   build-system = [ setuptools ];
