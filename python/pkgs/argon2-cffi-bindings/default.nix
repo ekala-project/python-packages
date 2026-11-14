@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "argon2-cffi-bindings";
-  version = "26.1.0";
+  version = "26.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "hynek";
     repo = "argon2-cffi-bindings";
     tag = finalAttrs.version;
-    hash = "sha256-1938M2ALMcAIdTYTHCmJIAW1YyJPYhewZXOyFIJg/ZY=";
+    hash = "sha256-KZE65LkHmD0rNsj0igWnD8dHUN6GwdHl8LQ71duAShQ=";
   };
 
   dontUseCmakeConfigure = true;
