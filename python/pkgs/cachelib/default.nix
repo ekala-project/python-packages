@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cachelib";
-  version = "0.17.0";
+  version = "0.17.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pallets";
     repo = "cachelib";
     tag = finalAttrs.version;
-    hash = "sha256-egAg0X4xpbvtiAXU6Cu/IIs8/GJAy5i73gLIkdnvOmc=";
+    hash = "sha256-nMzvP6DaIgYzJ85XaJalfLLf2kDy2mou7dqpft3BfG4=";
   };
 
   build-system = [ flit-core ];
