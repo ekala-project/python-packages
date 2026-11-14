@@ -2,22 +2,26 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  poetry-core,
+  hatchling,
+  uv-dynamic-versioning,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "aiolimiter";
-  version = "1.2.1";
+  version = "1.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mjpieters";
     repo = "aiolimiter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wgHR0GzaPXlhL4ErklFqmWNFO49dvd5X5MgyYHVH4Eo=";
+    hash = "sha256-kQ4FMmx5bQnEd0ms4Z89tMYlhub5xVfAcuH+/1mu1E4=";
   };
 
-  build-system = [ poetry-core ];
+  build-system = [
+    hatchling
+    uv-dynamic-versioning
+  ];
 
   pythonImportsCheck = [ "aiolimiter" ];
 
