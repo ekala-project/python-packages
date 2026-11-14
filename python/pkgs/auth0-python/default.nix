@@ -20,14 +20,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "auth0-python";
-  version = "6.4.0";
+  version = "6.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "auth0";
     repo = "auth0-python";
     tag = finalAttrs.version;
-    hash = "sha256-T3JxjDbaM/33fzywHJs9mfj3Qn7/v/yzeK9IcMAL4ys=";
+    hash = "sha256-8imxy1Du23SvMu1rTZ5aHE0iWzd+FmYvcP0IPlIpw0c=";
   };
 
   nativeBuildInputs = [
