@@ -3,21 +3,25 @@
   buildPythonPackage,
   fetchFromGitHub,
   setuptools,
+  setuptools-scm,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "cachetools";
-  version = "6.2.4";
+  version = "8.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tkem";
     repo = "cachetools";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LlDyrjiRYCD9btDl5NA0Seb3jk3hlpNhwu0jAQp9YZE=";
+    hash = "sha256-ItA8sX2Ti6lbZzfvXfpxAza+khd3MTc5+udddgY5a/s=";
   };
 
-  build-system = [ setuptools ];
+  build-system = [
+    setuptools
+    setuptools-scm
+  ];
 
   pythonImportsCheck = [ "cachetools" ];
 
