@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bx-python";
-  version = "0.15.1";
+  version = "0.16.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bxlab";
     repo = "bx-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2V05c7+kRBNq62DtRZpgyZKMlzveWDXOKrMUiOLzkRU=";
+    hash = "sha256-jSS5amnDy25oz9rKW5KFEqROYCdF0P30vtokxqwudIY=";
   };
 
   postPatch = ''
