@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "authlib";
-  version = "1.8.0";
+  version = "1.9.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "lepture";
     repo = "authlib";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/RfE5RKzQnZRe+V3ZTBu+890tV1Ybcd8SnazKMG0jQc=";
+    hash = "sha256-ReO3hDSj85KDsUF0HIjBQuSnez2YiNDx1A/MuAaTkFU=";
   };
 
   build-system = [ setuptools ];
