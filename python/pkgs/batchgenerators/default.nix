@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "batchgenerators";
-  version = "0.25.1";
+  version = "0.25.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "MIC-DKFZ";
     repo = "batchgenerators";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lvsen2AFRwFjLMgxXBQ9/xxmCOBx2D2PBIl0KpOzR70=";
+    hash = "sha256-Z4zeqFtYMB0l+kEtzQh++RvpAd6WSxXSzJOJ9NWPqnQ=";
   };
 
   build-system = [ setuptools ];
