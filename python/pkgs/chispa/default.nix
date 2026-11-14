@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "chispa";
-  version = "0.12.0";
+  version = "0.12.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "MrPowers";
     repo = "chispa";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-G65+3GbIGNwZVSFc89tXlYgPimtJPFo9ZK23fZgrCF4=";
+    hash = "sha256-pM+K7DMurFD9jKqwNwNUzU9K9ZlDOfaB1+cSXITx7bc=";
   };
 
   build-system = [ poetry-core ];
