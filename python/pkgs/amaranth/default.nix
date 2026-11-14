@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "amaranth";
-  version = "0.5.9";
+  version = "0.5.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "amaranth-lang";
     repo = "amaranth";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FwRraLPTzRKpdmzHpoAI0V/qTigT89VP+B3ue++t+Vg=";
+    hash = "sha256-AJmZBDMTGAq2i6xWpFoLjijJ+nycgJvTdNDrudjd/v0=";
   };
 
   pythonRelaxDeps = [ "pyvcd" ];
