@@ -2,35 +2,32 @@
   lib,
   buildPythonPackage,
   fetchPypi,
-  isPy3k,
   setuptools,
-  msrest,
-  msrestazure,
+  isodate,
+  typing-extensions,
   azure-common,
   azure-mgmt-core,
-  azure-mgmt-nspkg,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-devtestlabs";
-  version = "9.0.1";
+  version = "10.0.0b2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_devtestlabs";
     inherit (finalAttrs) version;
-    hash = "sha256-wdDN1joIwtp4stF8mFtJCo9dJhfQgi94UzLX2ukYLAM=";
+    hash = "sha256-Pw5kQOXuqVOYDBOagMkadZCU2HufeUyHx8KYJhRS5Qk=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [
-    msrest
-    msrestazure
+    isodate
+    typing-extensions
     azure-common
     azure-mgmt-core
-  ]
-  ++ lib.optionals (!isPy3k) [ azure-mgmt-nspkg ];
+  ];
 
   pythonNamespaces = [ "azure.mgmt" ];
 
