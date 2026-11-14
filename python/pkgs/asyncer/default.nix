@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "asyncer";
-  version = "0.0.18";
+  version = "0.0.20";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fastapi";
     repo = "asyncer";
     tag = finalAttrs.version;
-    hash = "sha256-PoIyE+Mv+Uo74R6mXv2unKU396UW3/8085zvR1jYVvQ=";
+    hash = "sha256-X7cWXvujMWvn5GIvGbQBBxx8KTQ0UuRnpgoup2jE6XM=";
   };
 
   build-system = [ pdm-backend ];
