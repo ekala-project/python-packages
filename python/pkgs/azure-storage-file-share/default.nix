@@ -11,13 +11,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-storage-file-share";
-  version = "12.27.1";
+  version = "12.28.0b1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_storage_file_share";
     inherit (finalAttrs) version;
-    hash = "sha256-vJcP6zuPpOOBlE3lFszqaX2T4ghnhAd15NwG/JFdCvE=";
+    hash = "sha256-afSYGe0A7bOvPNrG1h6IB16MEcsoeYAM7hUQt9tSf0I=";
   };
 
   build-system = [ setuptools ];
