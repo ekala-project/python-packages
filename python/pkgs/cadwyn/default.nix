@@ -25,14 +25,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cadwyn";
-  version = "7.2.0";
+  version = "9.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zmievsa";
     repo = "cadwyn";
     tag = finalAttrs.version;
-    hash = "sha256-Kf82lJS8c6f0m2DFrbhRcBOK5C8Qpz+KHob65VeIqn4=";
+    hash = "sha256-1OjYLPXcNMTq+PDyFbHdKvI+B8QvOMvnyjqGvj1iK4U=";
   };
 
   build-system = [ hatchling ];
