@@ -6,6 +6,7 @@
   fastapi,
   fetchFromGitHub,
   google-api-core,
+  googleapis-common-protos,
   grpcio-reflection,
   grpcio-tools,
   grpcio,
@@ -14,6 +15,7 @@
   httpx,
   json-rpc,
   opentelemetry-api,
+  packaging,
   opentelemetry-sdk,
   protobuf,
   pydantic,
@@ -34,14 +36,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "a2a-sdk";
-  version = "1.1.3";
+  version = "1.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "a2aproject";
     repo = "a2a-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2GeASVY9mBttimRWFMwWi38ld+aUtQrOpjvatTRmRjY=";
+    hash = "sha256-aos3BkqqGIP3BgfUEE4iTYUavPvw/V+xlIpfdypkMdw=";
   };
 
   build-system = [
@@ -49,16 +51,13 @@ buildPythonPackage (finalAttrs: {
     uv-dynamic-versioning
   ];
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "protobuf>=5.29.5,<7" "protobuf>=5.29.5"
-  '';
-
   dependencies = [
     google-api-core
+    googleapis-common-protos
     httpx
     httpx-sse
     json-rpc
+    packaging
     protobuf
     pydantic
   ];
