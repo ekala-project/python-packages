@@ -25,17 +25,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiobotocore";
-  version = "3.9.1";
+  version = "3.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aio-libs";
     repo = "aiobotocore";
     tag = finalAttrs.version;
-    hash = "sha256-VlQS47FmjFHq3Q2VGa4nGPPnG7qhFgEVxovhCuh7rxI=";
+    hash = "sha256-2gkSadlmFexPGRXCTkmHNabWVzh0QwCWVlUFVo49J0s=";
   };
 
-  pythonRelaxDeps = [ "botocore" ];
+  pythonRelaxDeps = [
+    "botocore"
+    "python-dateutil"
+  ];
 
   build-system = [
     hatchling

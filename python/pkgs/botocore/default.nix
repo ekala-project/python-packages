@@ -20,6 +20,8 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-avuv1uXKMeSr3SL+BI9XW8tDCQM/dlXFn590di3S03k=";
   };
 
+  pythonRelaxDeps = [ "python-dateutil" ];
+
   build-system = [
     setuptools
   ];
