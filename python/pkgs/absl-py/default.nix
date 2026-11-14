@@ -7,14 +7,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "absl-py";
-  version = "2.5.0";
+  version = "2.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "abseil";
     repo = "abseil-py";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BnR9QnZ5AaSlboQuQnX4UKGjAVVpyzMLZ68Do3VZrE0=";
+    hash = "sha256-2SCdJFXzUzsLlDO7PwmTDEqn1QShguN1EbukY5T0ZU8=";
   };
 
   build-system = [ hatchling ];
