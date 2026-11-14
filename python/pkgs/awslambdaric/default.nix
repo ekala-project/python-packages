@@ -15,14 +15,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "awslambdaric";
-  version = "4.0.2";
+  version = "4.2.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aws";
     repo = "aws-lambda-python-runtime-interface-client";
     tag = finalAttrs.version;
-    sha256 = "sha256-bEkaZUAAtilHLuUUvKloeF25DuesAr8RpKcxZq8Tqts=";
+    sha256 = "sha256-Ft+95JMqm9yPQp4NDX8tC9PXSHMWlH1Qk9J+7T4V7fg=";
   };
 
   dependencies = [
