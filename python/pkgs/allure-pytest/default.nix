@@ -10,17 +10,22 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "allure-pytest";
-  version = "2.15.3";
+  version = "2.16.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "allure-framework";
     repo = "allure-python";
     tag = finalAttrs.version;
-    hash = "sha256-06SKodvyoT0mYn4RmAIryZc+VyTI79KXFK+2/zuhzQ0=";
+    hash = "sha256-J3wcD/acV9vaGrfstxR2qU/OFCewi4PSTlQpJEJtXMc=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/allure-pytest";
+
+  postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail "setuptools_scm<10" "setuptools_scm"
+  '';
 
   pythonRelaxDeps = [ "allure-python-commons" ];
 
