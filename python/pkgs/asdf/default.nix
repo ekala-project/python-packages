@@ -24,14 +24,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "asdf";
-  version = "5.4.0";
+  version = "6.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "asdf-format";
     repo = "asdf";
     tag = finalAttrs.version;
-    hash = "sha256-kvo53BT/jCnMj772GiwI2v0KTQcRVQqbYTRIOyS7PRM=";
+    hash = "sha256-YmWsdIApr2se4Nshs4lF+mmJ8bTiarL7GSDPN0DC97Q=";
   };
 
   build-system = [
