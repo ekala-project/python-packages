@@ -11,7 +11,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "catppuccin";
-  version = "2.5.0";
+  version = "3.0.0";
 
   pyproject = true;
 
@@ -19,13 +19,8 @@ buildPythonPackage (finalAttrs: {
     owner = "catppuccin";
     repo = "python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wumJ8kpr+C2pdw8jYf+IqYTdSB6Iy37yZqPKycYmOSs=";
+    hash = "sha256-7zyCF0Fg/q0EZBZ11jMurYgbB5jhuAxsQGEu0UbB13c=";
   };
-
-  patches = [
-    # https://github.com/catppuccin/python/pull/130
-    ./matplotlib-3.11.patch
-  ];
 
   build-system = [ hatchling ];
 
