@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "atlassian-python-api";
-  version = "5.0.4";
+  version = "5.0.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "atlassian-api";
     repo = "atlassian-python-api";
     tag = finalAttrs.version;
-    hash = "sha256-htzeUsJzGYldqyFitzwjE3PmPRFXd3+2ZVXnmRKRSEU=";
+    hash = "sha256-U3QsKYYkEBR5JAkeCns0me2EnHvzjkdUOtz1BTkk2NE=";
   };
 
   build-system = [ setuptools ];
