@@ -1,38 +1,34 @@
 {
   lib,
   aiohttp,
-  async-timeout,
   buildPythonPackage,
   fetchFromGitHub,
-  poetry-core,
   pytest-aiohttp,
   pytestCheckHook,
+  uv-build,
   yarl,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "aiohttp-middlewares";
-  version = "2.4.0";
+  version = "3.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "playpauseandstop";
     repo = "aiohttp-middlewares";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jUH1XhkytRwR76wUTsGQGu6m8s+SZ/GO114Lz9atwE8=";
+    hash = "sha256-vYYwUbAqIgwhipanaAIF8I5+d22nlUPF5KQFuo0R3o0=";
   };
-
-  pythonRelaxDeps = [ "async-timeout" ];
 
   postPatch = ''
     sed -i "/addopts/d" pyproject.toml
   '';
 
-  build-system = [ poetry-core ];
+  build-system = [ uv-build ];
 
   dependencies = [
     aiohttp
-    async-timeout
     yarl
   ];
 
