@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aws-xray-sdk";
-  version = "2.15.0";
+  version = "2.16.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aws";
     repo = "aws-xray-sdk-python";
     tag = finalAttrs.version;
-    hash = "sha256-Zu2+awB6Ynxp6hkY1bB1f6u+KpDvCcoGxDWanSH+yBY=";
+    hash = "sha256-sdMnJsjdVUA8g1TXrx0B2+uNaVqSJ3AF7Dbwsr0TzE4=";
   };
 
   nativeBuildInputs = [ setuptools ];
