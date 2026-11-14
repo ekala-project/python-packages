@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "blockbuster";
-  version = "1.5.27";
+  version = "1.5.29";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cbornet";
     repo = "blockbuster";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-r9UcyjBIZjnCxL/8RdMiGb5XiH0s8JnQ8fY9SIC4Hsw=";
+    hash = "sha256-RIy5xjTpw6Bsxo1oiKQ5fbrBpkL8eujOY85G2GW2lrI=";
   };
 
   build-system = [ hatchling ];
