@@ -7,14 +7,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "astroid";
-  version = "4.3.1";
+  version = "4.3.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PyCQA";
     repo = "astroid";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lFR9F/+RIQux40mT8pvfUnE5SNe7kVHI//5JuDYMuk4=";
+    hash = "sha256-+H7OZa5AxIzz+EhiutlW7YQQ6nR+c2AVb39DHL6xQ8o=";
   };
 
   build-system = [ setuptools ];
