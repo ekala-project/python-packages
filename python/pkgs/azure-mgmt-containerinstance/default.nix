@@ -4,30 +4,29 @@
   fetchPypi,
   # build-system
   setuptools,
-  msrest,
-  msrestazure,
-  azure-common,
+  # dependencies
+  isodate,
   azure-mgmt-core,
+  typing-extensions,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-containerinstance";
-  version = "10.2.0b2";
+  version = "11.0.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_containerinstance";
     inherit (finalAttrs) version;
-    hash = "sha256-Iw7ruTV1/8Zy2LEIg27IscLMMbDvURQPOJPREYvw9tI=";
+    hash = "sha256-mzzLDktKK70Fu8Mz3OOoKV9GpG7WWxY3ZJt/uq9EvIY=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [
-    msrest
-    msrestazure
-    azure-common
+    isodate
     azure-mgmt-core
+    typing-extensions
   ];
 
   # has no tests
