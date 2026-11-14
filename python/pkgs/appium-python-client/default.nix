@@ -8,17 +8,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "appium-python-client";
-  version = "6.0.0";
+  version = "6.1.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "appium";
     repo = "python-client";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ARpXFpBufMjboYXsru4I5PDWXNbqJJH3Pj8Oq1sVlMQ=";
+    hash = "sha256-5SS8PNnce7d7+EGlFMsDik716zcDeIxw3dJSJ5WUsxU=";
   };
 
   build-system = [ hatchling ];
+
+  # upstream requires selenium>=4.51.0
+  pythonRelaxDeps = [ "selenium" ];
 
   dependencies = [ selenium ];
 
