@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "canmatrix";
-  version = "1.2";
+  version = "1.3.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ebroecker";
     repo = "canmatrix";
     tag = finalAttrs.version;
-    hash = "sha256-PfegsFha7ernSqnMeaDoLf1jLx1CiOoiYi34dESEgBY=";
+    hash = "sha256-jFW/kxZBa5othr0xA3jsvGRStwwKw5+9jwcxAH4jO5g=";
   };
 
   build-system = [ setuptools ];
