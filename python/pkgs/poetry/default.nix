@@ -28,14 +28,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "poetry";
-  version = "2.5.1";
+  version = "2.5.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "python-poetry";
     repo = "poetry";
     tag = finalAttrs.version;
-    hash = "sha256-LlE5u6dyiLGQeMREDtZcCGdDtNjqm8hwlTPfx6UeF8U=";
+    hash = "sha256-boHy+eZOqam44xwXNqMLMhP+Plzeaomb8SCvK78zI6k=";
   };
 
   build-system = [ poetry-core ];
