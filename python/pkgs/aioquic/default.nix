@@ -13,12 +13,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioquic";
-  version = "1.8.0";
+  version = "1.9.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-oXvyNHy5+Sxcy5P9iL5lVQ5H2yp24IZgKyJiWfgUsRE=";
+    hash = "sha256-3aqSqYN4sqOQn/xhzWLDnexpDn95k0X+AGFswONuX38=";
   };
 
   build-system = [ setuptools ];
