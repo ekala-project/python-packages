@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiosonos";
-  version = "0.2.0";
+  version = "0.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "music-assistant";
     repo = "aiosonos";
     tag = finalAttrs.version;
-    hash = "sha256-bc1zNBqXPgonmRucZxLbI6xb0vnBTysukQ2SPHPfOog=";
+    hash = "sha256-pjymQKdP+zfx4iqROPiz47AizXr6bA4NF1FY/SHiE0w=";
   };
 
   postPatch = ''
