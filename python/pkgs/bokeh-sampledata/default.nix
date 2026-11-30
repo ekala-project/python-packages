@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bokeh-sampledata";
-  version = "2026.2";
+  version = "2026.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bokeh";
     repo = "bokeh_sampledata";
     tag = finalAttrs.version;
-    hash = "sha256-u/3E2KXSXKiYtf/EI02kGX/a6a5DmbeUtwXc8b+yWg8=";
+    hash = "sha256-14EDAjQEisk3MmQg3OHCaV51v162a8vSnYQa3E1hqEc=";
   };
 
   postPatch = ''
