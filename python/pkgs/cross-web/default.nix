@@ -25,20 +25,15 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cross-web";
-  version = "0.7.0";
+  version = "0.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "usecross";
     repo = "cross-web";
     tag = finalAttrs.version;
-    hash = "sha256-JxwzTU17jCQMFNCtmcZVAZQnwDZjHNxCGNdKhkCMoPs=";
+    hash = "sha256-zINaeqiFHOqWpUA1saQnmF/rkxNGPexDq6i19OnRKmc=";
   };
-
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail 'version = "0.6.0"' 'version = "${finalAttrs.version}"'
-  '';
 
   build-system = [ hatchling ];
 
