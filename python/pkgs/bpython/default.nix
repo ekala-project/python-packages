@@ -1,7 +1,7 @@
 {
   lib,
   buildPythonPackage,
-  fetchFromGitHub,
+  fetchPypi,
   fetchpatch,
   curtsies,
   cwcwidth,
@@ -15,7 +15,6 @@
   setuptools,
   urwid,
   watchdog,
-  gitUpdater,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -23,11 +22,9 @@ buildPythonPackage (finalAttrs: {
   version = "0.26";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "bpython";
-    repo = "bpython";
-    tag = "${finalAttrs.version}-release";
-    hash = "sha256-NmWM0fdzS9n5FSnNJOCdS1JE5ZHrmJXqCuHa54rT8GU=";
+  src = fetchPypi {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-95CD4eNyO+m0nJmUrR3ToZzLTQ1Pmm9bOnO++LwydDM=";
   };
 
   patches = [
@@ -37,11 +34,6 @@ buildPythonPackage (finalAttrs: {
       hash = "sha256-z55EkLT51ulz/V3XgjP1cbQza9ztb5YHu1UlXlbaWTQ=";
     })
   ];
-
-  postPatch = ''
-    substituteInPlace setup.py \
-      --replace-fail 'version = "unknown"' 'version = "${finalAttrs.version}"'
-  '';
 
   build-system = [ setuptools ];
 
@@ -72,10 +64,6 @@ buildPythonPackage (finalAttrs: {
   ++ lib.concatAttrValues finalAttrs.optional-dependencies;
 
   pythonImportsCheck = [ "bpython" ];
-
-  passthru.updateScript = gitUpdater {
-    rev-suffix = "-release";
-  };
 
   meta = {
     description = "Fancy curses interface to the Python interactive interpreter";
