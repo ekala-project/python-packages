@@ -16,20 +16,23 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "declinate";
-  version = "0.0.6";
+  version = "0.0.7";
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "ternaris";
     repo = "declinate";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JEO/GtbG/yQuj8vJJaWex9mGy6qpWOPHGlKrdG9vt28=";
+    hash = "sha256-GkIg9PcH3VexwFdHLLDiM3yQfV8ryyBMprBNUSAC2L0=";
   };
 
   build-system = [
     setuptools
     setuptools-scm
   ];
+
+  # ty is not packaged and is not used at runtime by the library
+  pythonRemoveDeps = [ "ty" ];
 
   dependencies = [
     typing-extensions
