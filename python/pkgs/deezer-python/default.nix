@@ -3,7 +3,7 @@
   buildPythonPackage,
   environs,
   fetchFromGitHub,
-  httpx,
+  httpx2,
   setuptools,
   pytest-asyncio,
   pytest-cov-stub,
@@ -15,19 +15,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "deezer-python";
-  version = "7.4.0";
+  version = "8.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "browniebroke";
     repo = "deezer-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-i9zq96imTNWF43DQoTkXCgNusfdVDNOKEN5ELS6R5YU=";
+    hash = "sha256-Hintj7AB/Wr29Whn1R2Vskjzv5eiWjW5b9G9fZwbyIY=";
   };
 
   build-system = [ setuptools ];
 
-  dependencies = [ httpx ];
+  dependencies = [ httpx2 ];
 
   nativeCheckInputs = [
     environs
