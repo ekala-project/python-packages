@@ -29,14 +29,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioesphomeapi";
-  version = "46.30.1"; # must track the major version that home-assistant pins
+  version = "46.33.0"; # must track the major version that home-assistant pins
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "esphome";
     repo = "aioesphomeapi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wMrD4/mGD0gSYFgporUEHVyCQ8v7ynOqU1QOSszW34k=";
+    hash = "sha256-Nm0q6WHjGSHOv5pwtjF+F9SE9jxStOwIYYck1+NxcwE=";
   };
 
   postPatch = ''
