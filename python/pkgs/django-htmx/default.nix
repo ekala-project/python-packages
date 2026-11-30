@@ -6,22 +6,27 @@
   fetchFromGitHub,
   pytest-django,
   pytestCheckHook,
-  setuptools,
+  uv-build,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "django-htmx";
-  version = "1.28.0";
+  version = "1.29.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "adamchainz";
     repo = "django-htmx";
     tag = finalAttrs.version;
-    hash = "sha256-24TVOaV0VKFq506XSJ9q86sYifKOjNHeAjSskyhcst0=";
+    hash = "sha256-cyb1y3HhGoF1ZwWO7g8f7X/BXmop7Wd8/0EBNLFCbt4=";
   };
 
-  build-system = [ setuptools ];
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail '"uv-build>=0.12.1,<0.13"' '"uv-build"'
+  '';
+
+  build-system = [ uv-build ];
 
   buildInputs = [ django ];
 
