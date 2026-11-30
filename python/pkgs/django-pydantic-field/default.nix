@@ -18,19 +18,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-pydantic-field";
-  version = "0.5.4";
+  version = "0.6.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "surenkov";
     repo = "django-pydantic-field";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pnB6kYfN67102Z3R41BHIWnWoJQgd/ixyT+bbtY9PC8=";
+    hash = "sha256-ehIRHuH9Gu2/bALjk9KZXH67xOxwb6o08ZXUvZhMBew=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.9.17,<0.10.0" uv_build
+      --replace-fail "uv_build>=0.13.6,<0.14.0" uv_build
   '';
 
   build-system = [ uv-build ];
