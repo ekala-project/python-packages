@@ -9,13 +9,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cli-helpers";
-  version = "2.15.3";
+  version = "2.15.5";
   pyproject = true;
 
   src = fetchPypi {
     pname = "cli_helpers";
     inherit (finalAttrs) version;
-    hash = "sha256-/eR9FJXkmJes0+CE2TYA26WIWnkHO4nq0UxA0oxhDBk=";
+    hash = "sha256-9bHsbEm0TDWlgfdmCyDwn9TSMytfk09vWOPg/Wkd+PM=";
   };
 
   build-system = [ setuptools ];
