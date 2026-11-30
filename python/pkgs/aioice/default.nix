@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioice";
-  version = "0.13.0";
+  version = "0.15.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aiortc";
     repo = "aioice";
     tag = finalAttrs.version;
-    hash = "sha256-9igQu2ayGE8HcE+ojs9NduMZoblFKmzSlJe72nsm/NA=";
+    hash = "sha256-HDWcCzetcHioIVf7clc+i5lqvnkhAuK+Ql67ZwWPVBI=";
   };
 
   build-system = [
