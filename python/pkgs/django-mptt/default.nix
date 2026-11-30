@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-mptt";
-  version = "0.18";
+  version = "0.22";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "django-mptt";
     repo = "django-mptt";
     tag = finalAttrs.version;
-    hash = "sha256-UJQwjOde0DkG/Pa/pd2htnp4KEn5KwYAo8GP5A7/h+I=";
+    hash = "sha256-FxrZQaQRkq3GIDCDiNEHoi8DJW7iDAQLIHdvEvmpKSw=";
   };
 
   build-system = [ hatchling ];
