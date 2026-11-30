@@ -7,22 +7,24 @@
   pytest-django,
   pytestCheckHook,
   pytest-cov-stub,
-  pdm-backend,
+  setuptools,
+  setuptools-scm,
 }:
 buildPythonPackage (finalAttrs: {
   pname = "django-recurrence";
-  version = "1.14";
+  version = "1.15.1";
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "jazzband";
+    owner = "django-commons";
     repo = "django-recurrence";
     tag = finalAttrs.version;
-    hash = "sha256-Hw9QebQuQfhooa6rhJ1+y7DTgPgaVF9kZzQ9H7NshmM=";
+    hash = "sha256-NSrk8joTEoY7rq82D7ZhwovdssGdNraDykayURFZ884=";
   };
 
   build-system = [
-    pdm-backend
+    setuptools
+    setuptools-scm
   ];
 
   dependencies = [
@@ -40,7 +42,7 @@ buildPythonPackage (finalAttrs: {
 
   meta = {
     description = "Utility for working with recurring dates in Django";
-    homepage = "https://github.com/jazzband/django-recurrence";
+    homepage = "https://github.com/django-commons/django-recurrence";
     license = lib.licenses.bsd3;
   };
 })
