@@ -24,14 +24,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cohere";
-  version = "7.1.0";
+  version = "7.07";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cohere-ai";
     repo = "cohere-python";
     tag = finalAttrs.version;
-    hash = "sha256-7dkU2M9v7JbQU9OMUQA1yLzbCmRPuOzUmB6KBpO7EG0=";
+    hash = "sha256-VirCeOI8m/+W6cG8J2DCO7qzrlW49h+KI1qn4mh4LaA=";
   };
 
   build-system = [ poetry-core ];
