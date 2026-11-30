@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-iothub";
-  version = "5.0.0b4";
+  version = "5.0.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_iothub";
     inherit (finalAttrs) version;
-    hash = "sha256-bRyfCFbJNB4yRr3hr0D+hwdxkc6QF5eO7DH0L9jsHuY=";
+    hash = "sha256-WPLCSTjBlbMsBaKaOKw64WH01Le6aI4Pd1JfooXKJds=";
   };
 
   build-system = [ setuptools ];
