@@ -6,7 +6,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pdfium-binaries";
-  version = "8165";
+  version = "8179";
 
   src =
     let
@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
     fetchzip {
       url = "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium%2F${finalAttrs.version}/pdfium-${system}.tgz";
       hash = selectSystem {
-        x86_64-linux = "sha256-gfhAy9Nxmtj1H5mr2JM0fvScDybzAZOrjQ6rpV8v1Ec=";
+        x86_64-linux = "sha256-+I0UiTYKi2/O2zKE+sPfO0dPB+e4Ffc5YN700JDcaw0=";
         aarch64-linux = "sha256-h7JJxmCg9GIaVMajNZb+AeClIeX8w9XWM2RYqGhPoUY=";
         aarch64-darwin = "sha256-rJqrpCo+5bzqyUsRubGOsBZ8orV1dSuXfjADFJmxBOw=";
       };
