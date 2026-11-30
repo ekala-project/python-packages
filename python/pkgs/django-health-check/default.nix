@@ -22,14 +22,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-health-check";
-  version = "4.5.1";
+  version = "4.11.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "codingjoe";
     repo = "django-health-check";
     tag = finalAttrs.version;
-    hash = "sha256-PbimG445XclS7A4SBAZ+9W0WpoerhpqOI4A36Vyqscc=";
+    hash = "sha256-Z0tqCrPNmnjUxMV3y7d5YsXCeyjy+twr85eIYR68Sbc=";
   };
 
   build-system = [
@@ -40,6 +40,7 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     django
     dnspython
+    httpx
   ];
 
   optional-dependencies = {
@@ -48,11 +49,7 @@ buildPythonPackage (finalAttrs: {
     kafka = [ confluent-kafka ];
     rabbitmq = [ aio-pika ];
     redis = [ redis ];
-    rss = [
-      httpx
-      feedparser
-    ];
-    atlassian = [ httpx ];
+    rss = [ feedparser ];
   };
   pythonImportsCheck = [ "health_check" ];
   preInstallCheck = ''
