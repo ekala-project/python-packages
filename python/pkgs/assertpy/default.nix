@@ -2,22 +2,22 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  setuptools,
+  hatchling,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "assertpy";
-  version = "1.1";
+  version = "2.36.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "assertpy";
     repo = "assertpy";
-    tag = finalAttrs.version;
-    hash = "sha256-TmDnwYvOQIpjwBpMCCn+qg68HnKc0qzVP9fjygqBzkI=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-qN9HN9wKnuy7f8polHF5kvYfEYM5yywL2WrpNvx+2T0=";
   };
 
-  build-system = [ setuptools ];
+  build-system = [ hatchling ];
 
   pythonImportsCheck = [ "assertpy" ];
 
