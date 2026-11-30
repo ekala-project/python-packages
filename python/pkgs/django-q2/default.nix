@@ -1,32 +1,30 @@
 {
   lib,
-  arrow,
   bson,
   buildPythonPackage,
   django,
   django-picklefield,
   fetchFromGitHub,
-  poetry-core,
+  uv-build,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "django-q2";
-  version = "1.10.0";
+  version = "1.11.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "django-q2";
     repo = "django-q2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VwB3pvDAGsMvcKblRnmCYHzvEBCz8E13Qov4LjWEqxc=";
+    hash = "sha256-GiheD09kKNhD2bhf/DTf7xTTQ9CSs1DbCiQ1bySpl+c=";
   };
 
   build-system = [
-    poetry-core
+    uv-build
   ];
 
   dependencies = [
-    arrow
     bson # required for mongodb but undocumented
     django
     django-picklefield
