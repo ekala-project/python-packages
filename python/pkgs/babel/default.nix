@@ -5,20 +5,26 @@
   isPyPy,
 
   # build-system
-  setuptools,
+  hatchling,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "babel";
-  version = "2.18.0";
+  version = "2.19.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-uAuZoUvQhfys+hXJFl9lH7s0BuZsxgOr8RxXUJN8mS0=";
+    hash = "sha256-/d0su7rHwpmvPCiAviNgnDMb2U8JErrKbLCr/gVN/Cc=";
   };
 
-  build-system = [ setuptools ];
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail '"hatchling~=1.27.0"' '"hatchling"'
+  '';
+
+  build-system = [ hatchling ];
+
   pythonImportsCheck = [ "babel" ];
 
   meta = {
