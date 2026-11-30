@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "anyconfig";
-  version = "0.16.0";
+  version = "0.16.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ssato";
     repo = "python-anyconfig";
     tag = "RELEASE_${finalAttrs.version}";
-    hash = "sha256-jPvcttCYiVlesM0pRbAVFNNSLK1tPvpclCQzw8MJ8vM=";
+    hash = "sha256-w4HVv0DjpSLHp5G6NCZSqy40Fows96DH7R1LxGW7fYg=";
   };
 
   postPatch = ''
