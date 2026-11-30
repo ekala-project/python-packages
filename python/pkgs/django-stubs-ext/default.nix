@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-stubs-ext";
-  version = "5.2.9";
+  version = "6.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "typeddjango";
     repo = "django-stubs";
     tag = finalAttrs.version;
-    hash = "sha256-42FluS2fmfgj4qk2u+Z/7TGhXY4WKUc0cI00go6rnGc=";
+    hash = "sha256-LRKC1ns7WvZVKiIVY3a55h9i0V8rp6e5GmfZg9DMKjg=";
   };
 
   postPatch = ''
@@ -28,7 +28,7 @@ buildPythonPackage (finalAttrs: {
     ln -s ../scripts
 
     substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.9.9,<0.10.0" uv_build
+      --replace-fail "uv_build>=0.12.0,<0.13.0" uv_build
   '';
 
   build-system = [ uv-build ];
