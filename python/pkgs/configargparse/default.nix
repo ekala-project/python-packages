@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "configargparse";
-  version = "1.9.0";
+  version = "1.10.2";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-SNnCKv/krEGbTdBpH6kp11nh+ZV0vkGCZ4Xy2/PaY6U=";
+    hash = "sha256-LesLPW1G/24yGPzTUBJ1B8XjwR4hyAcqn7JFMd/JvUo=";
   };
 
   build-system = [
