@@ -9,25 +9,32 @@
   aiohttp,
   certifi,
   cryptography,
+  fastapi,
   httpx,
   httpx-sse,
+  opentelemetry-sdk,
+  pydantic,
+  pyyaml,
   requests,
   rich,
+  tenacity,
+  tiktoken,
   typer,
   typing-extensions,
+  uvicorn,
   websocket-client,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "dashscope";
-  version = "1.27.4";
+  version = "2.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "dashscope";
     repo = "dashscope-sdk-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-oLg/ghUllfsS/2Aqu6QrkBnQYxsBshZlWPHg+UZp6Yw=";
+    hash = "sha256-EO24XO5SuAcFp6i3xPrVB0z67rOWm+9W0YXp26SiOEU=";
   };
 
   build-system = [ setuptools ];
@@ -36,12 +43,19 @@ buildPythonPackage (finalAttrs: {
     aiohttp
     certifi
     cryptography
+    fastapi
     httpx
     httpx-sse
+    opentelemetry-sdk
+    pydantic
+    pyyaml
     requests
     rich
+    tenacity
+    tiktoken
     typer
     typing-extensions
+    uvicorn
     websocket-client
   ];
 
