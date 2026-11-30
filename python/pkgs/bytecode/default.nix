@@ -4,23 +4,23 @@
   fetchPypi,
 
   # build-system
-  setuptools,
-  setuptools-scm,
+  hatchling,
+  hatch-vcs,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "bytecode";
-  version = "0.19.1";
+  version = "0.19.2";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-9ZpqUamAA39kGWRIUE0S+wSTeujcuYCUMmXnma8pQ64=";
+    hash = "sha256-86Wa+2A4+hwWaJyv8pWK0gFXdCwqJUeP1oG8BXrWYUI=";
   };
 
   build-system = [
-    setuptools
-    setuptools-scm
+    hatchling
+    hatch-vcs
   ];
 
   pythonImportsCheck = [ "bytecode" ];
