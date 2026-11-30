@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioairzone";
-  version = "1.1.1";
+  version = "1.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Noltari";
     repo = "aioairzone";
     tag = finalAttrs.version;
-    hash = "sha256-GQZNFsnjBGPYqxtd+UxcxBR4NJDJu6HXh5Ai5w3oRIw=";
+    hash = "sha256-AcG/9VxeG8I5GRKfzHquV/5z5sX+nTB8pv3N1aDWtYw=";
   };
 
   build-system = [ setuptools ];
