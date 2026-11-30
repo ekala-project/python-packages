@@ -12,7 +12,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "dedupe-levenshtein-search";
-  version = "1.4.5";
+  version = "1.4.5ci";
   pyproject = true;
 
   # NOTE: This is a fork of mattandahalfew/Levenshtein_search created for MIT licensing.
@@ -21,7 +21,7 @@ buildPythonPackage (finalAttrs: {
     owner = "dedupeio";
     repo = "Levenshtein_search";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YhsZA28H4OUkQEBtJ+9OXJld4Z/PJbOPqAQQ9qaXSjk=";
+    hash = "sha256-VwGEcYQFtz+oYsV5vSCu28DSXDLfaE9+cf1GCdHni9s=";
   };
 
   build-system = [
