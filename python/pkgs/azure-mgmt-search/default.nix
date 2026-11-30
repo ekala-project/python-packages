@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-search";
-  version = "10.0.0b1";
+  version = "10.0.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_search";
     inherit (finalAttrs) version;
-    hash = "sha256-mtiAjukojtK5hqYfmzTNz142ul6R6qPbfQ5mQpvtsaQ=";
+    hash = "sha256-f1jCZ7IgadOjhAc6g67RNeGj4/Ze838kX6vs3fVn3Ks=";
   };
 
   build-system = [ setuptools ];
