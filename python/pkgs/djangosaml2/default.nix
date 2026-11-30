@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "djangosaml2";
-  version = "1.12.0";
+  version = "1.13.0-1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "IdentityPython";
     repo = "djangosaml2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ei65WadTOR7eiRFo817HPSiKCSOOunFJRcpIQstPQ+A=";
+    hash = "sha256-QSBHcByVZ6sv9JaacojzR6ThgjRmBDwW7Qvh1CrXFHs=";
   };
 
   build-system = [ setuptools ];
