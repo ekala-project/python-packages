@@ -12,13 +12,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-cognitiveservices";
-  version = "15.0.0b1";
+  version = "15.0.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_cognitiveservices";
     inherit (finalAttrs) version;
-    hash = "sha256-3ydbAI1IkiIuwnQbd6829kZv9IgFkqTFwG155l58JFQ=";
+    hash = "sha256-JdwYgSHAsH/iHKSGrE/vXnZngNMUgp9DOwgwWQX7/ig=";
   };
 
   build-system = [ setuptools ];
