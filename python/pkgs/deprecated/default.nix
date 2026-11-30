@@ -2,23 +2,23 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  setuptools,
+  hatchling,
   wrapt,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "deprecated";
-  version = "1.3.1";
+  version = "3.0.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tantale";
     repo = "deprecated";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1mB9aRZOsaW7Mqcu1SWIYTusQ7MlMvUucdTyfu++Nx8=";
+    hash = "sha256-cW2KHJ5MPyxWtZ792H/Whk0nIcUo1PDNkIzMMQ5d+ao=";
   };
 
-  build-system = [ setuptools ];
+  build-system = [ hatchling ];
 
   dependencies = [ wrapt ];
 
