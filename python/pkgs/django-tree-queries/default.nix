@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-tree-queries";
-  version = "0.24";
+  version = "0.30.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "feincms";
     repo = "django-tree-queries";
     tag = finalAttrs.version;
-    hash = "sha256-VPJU/0tnnLSayJhuOO0YOtqegULF6CB6ve8/1ytFydA=";
+    hash = "sha256-Bo5S5ceSYPmKU+iNqz17zCrDy61fIRm+VLPZguEXUP4=";
   };
 
   build-system = [
