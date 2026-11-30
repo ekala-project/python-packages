@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "asyncclick";
-  version = "8.3.0.5";
+  version = "8.4.2.1+async";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "python-trio";
     repo = "asyncclick";
-    tag = "${finalAttrs.version}+async";
-    hash = "sha256-gKtxwI/vDB2pDrhiA+e1TClwW5nXvBRCMF3oCNoLaDo=";
+    tag = "${finalAttrs.version}";
+    hash = "sha256-KTWNftj/nYoknBPyFfz//S2AwJNp1RCUT2QsTU3DISg=";
   };
 
   build-system = [ flit-core ];
