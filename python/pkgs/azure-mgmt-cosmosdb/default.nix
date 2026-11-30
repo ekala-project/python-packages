@@ -11,13 +11,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-cosmosdb";
-  version = "10.1.0b1";
+  version = "10.1.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_cosmosdb";
     inherit (finalAttrs) version;
-    hash = "sha256-GPMz4CMiPN++iPiOHDjiQwr3XGzFlcLCZcGQZk7nPvs=";
+    hash = "sha256-x4HUKmVeYHF6E0rBTyvCSvbwDNhiB9P+k97u+yTKQKk=";
   };
 
   build-system = [ setuptools ];
