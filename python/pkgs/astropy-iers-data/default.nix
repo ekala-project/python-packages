@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "astropy-iers-data";
-  version = "0.2026.9.7.0.56.14";
+  version = "0.2026.11.30.0.36.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "astropy";
     repo = "astropy-iers-data";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RaThvAPhoC3TdbNDVXeDRH9o6Nvbi7SlqTlXiVcDqoI=";
+    hash = "sha256-kB1hgVnHwQSuesVhxFC1bc03uonD60uAcg5DQSmFmHI=";
   };
 
   build-system = [
