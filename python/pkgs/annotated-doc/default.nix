@@ -7,14 +7,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "annotated-doc";
-  version = "0.0.6";
+  version = "0.0.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fastapi";
     repo = "annotated-doc";
     tag = finalAttrs.version;
-    hash = "sha256-9Pz44qpvyrLMMZkGeS+FPIXshBd39Hp9B3VlY0aukuc=";
+    hash = "sha256-AZjaLiRIm0SQ7giUOfofq+XrvCQNp93g2ufoOvU8Zuk=";
   };
 
   build-system = [ pdm-backend ];
