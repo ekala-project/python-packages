@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "awscrt";
-  version = "0.38.1";
+  version = "0.38.2";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-Dc6/qnDPB5EzzSNSEZ49Bem4yh0WIXNs+1TAPz1f7w8=";
+    hash = "sha256-51jO5OJzs/VZZ3RQ32X1yJPv22V/56xrE8PglgJZqcI=";
   };
 
   requiredSystemFeatures = [ "big-parallel" ];
