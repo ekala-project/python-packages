@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-anymail";
-  version = "15.2";
+  version = "15.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "anymail";
     repo = "django-anymail";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ITCFmw4oZXWgFBMiKUcJPgxEp9t/Jg+sOFTMw/kcDac=";
+    hash = "sha256-pf812nPqcbFzzy/JxFVLGW7zLTewFtZLkNjYMrNuIWs=";
   };
 
   build-system = [ hatchling ];
