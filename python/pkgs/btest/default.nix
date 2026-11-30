@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "btest";
-  version = "1.3";
+  version = "2.0-docs";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zeek";
     repo = "btest";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-hd/o79GFlmSS4u1IeEkK6l+apw8pinINxPkAZUe8U9U=";
+    tag = "beta-${finalAttrs.version}";
+    hash = "sha256-rWnUvXhgijEPuG2r2rNyJC23NKC8F+LV/7pVseYFLzM=";
   };
 
   build-system = [ setuptools ];
