@@ -6,6 +6,7 @@
   pkgs,
 
   # dependencies
+  cloudpickle,
   pyarrow,
   typing-extensions,
 }:
@@ -15,7 +16,7 @@ let
 in
 buildPythonPackage (finalAttrs: {
   pname = "datafusion";
-  version = "53.0.0";
+  version = "55.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -24,12 +25,12 @@ buildPythonPackage (finalAttrs: {
     repo = "datafusion-python";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-3plgAJuh2rrnvzkQVy3gUgEoHHT4FSjDp5DZx1keD+g=";
+    hash = "sha256-IMCMdqOrenmHA06V2Cb/wuQw95Vg+5ozGrG96lxkTuc=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname src version;
-    hash = "sha256-kHGlUaPNSs1Nh3HCU+yUVQq/IXp9PUwpDmfAon8eRBk=";
+    hash = "sha256-l1c/drkxnFjYc3PztSP62rTcTM3EH1rDcxaR7nSVkmI=";
   };
 
   nativeBuildInputs = with rustPlatform; [
@@ -43,6 +44,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   dependencies = [
+    cloudpickle
     pyarrow
     typing-extensions
   ];
