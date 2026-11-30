@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "debtcollector";
-  version = "3.1.0";
+  version = "3.2.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-J4pFYIzxbnnArhCFHYaRhca3j4ZhDfjyekUaGMH+xzI=";
+    hash = "sha256-jpDDURkAnDXpTwxbEB9h0euRxhRlXOTdW5xvULuPCQ8=";
   };
 
   build-system = [
