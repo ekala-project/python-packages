@@ -30,14 +30,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "datasette";
-  version = "0.65.3";
+  version = "0.65.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "simonw";
     repo = "datasette";
     tag = finalAttrs.version;
-    hash = "sha256-2YID5Y8gRppYAKBk8x0oHnxTxkeXrWDKL6olX3+uutA=";
+    hash = "sha256-vT8ebI0n6ZMC6tKnyOw1jr2z8BYeOuFGLFwOQxAskUQ=";
   };
 
   postPatch = ''
