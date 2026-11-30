@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   django,
-  fetchFromGitHub,
+  fetchPypi,
   icalendar,
   pytestCheckHook,
   pytest-django,
@@ -13,14 +13,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-scheduler";
-  version = "0.11.0";
+  version = "0.12.0";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "llazzaro";
-    repo = "django-scheduler";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-VdnKXyXGNPlOH50s8vPmF1A6BinntC1i+8v5gup7mts=";
+  src = fetchPypi {
+    pname = "django_scheduler";
+    inherit (finalAttrs) version;
+    hash = "sha256-qcKAvU/Xl46oXEsmXRemkHAhO6mbdhkugKFDgFJZ0qE=";
   };
 
   build-system = [ setuptools ];
