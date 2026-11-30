@@ -11,18 +11,18 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cachecontrol";
-  version = "0.14.4";
+  version = "0.15.0";
   pyproject = true;
   src = fetchFromGitHub {
     owner = "ionrock";
     repo = "cachecontrol";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-627SqJocVOO0AfI8vswPqOr15MA/Lx7RLAdRAXzWu84=";
+    hash = "sha256-NT+XHQmRC0uDrwi3ia1SumcHjcLqxOvtvZOCnUjf1Tw=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail 'requires = ["uv_build>=0.9.6,<0.10.0"]' 'requires = ["flit_core>=3.2,<4"]' \
+      --replace-fail 'requires = ["uv_build>=0.9.6,<0.14.0"]' 'requires = ["flit_core>=3.2,<4"]' \
       --replace-fail 'build-backend = "uv_build"' 'build-backend = "flit_core.buildapi"'
 
     # flit-core derives module name from project name (CacheControl) but the
