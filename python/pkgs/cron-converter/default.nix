@@ -8,14 +8,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "cron-converter";
-  version = "2.0.1";
+  version = "2.0.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Sonic0";
     repo = "cron-converter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bf25BccSCvx5p9U57DZEJ3pv9K15XuH5As832W1fXws=";
+    hash = "sha256-5fFp5SCCHUXO/IfS82rfOn0Mfth30ppbXtOOCJRoc10=";
   };
 
   postPatch = ''
