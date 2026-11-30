@@ -3,6 +3,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   setuptools,
+  setuptools-scm,
   twisted,
   wrapt,
   pytestCheckHook,
@@ -10,24 +11,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "crochet";
-  version = "2.1.1";
+  version = "2.2.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "itamarst";
     repo = "crochet";
     tag = finalAttrs.version;
-    hash = "sha256-grymhvCC9zDBKhNnQC0o07hdLPV5KMWb6HSz/ntSbq8=";
+    hash = "sha256-9ixXulAMcNohLjKfDTw3YPCrl9imAfW+Y68qFpG66mw=";
   };
 
-  # fix for python>=3.12
-  postPatch = ''
-    substituteInPlace versioneer.py \
-      --replace-fail "SafeConfigParser()" "ConfigParser()" \
-      --replace-fail "parser.readfp" "parser.read_file"
-  '';
-
-  build-system = [ setuptools ];
+  build-system = [
+    setuptools
+    setuptools-scm
+  ];
 
   dependencies = [
     twisted
