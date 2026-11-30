@@ -27,7 +27,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "copier";
-  version = "9.18.1";
+  version = "9.19.1";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -38,7 +38,7 @@ buildPythonPackage (finalAttrs: {
     postFetch = ''
       rm $out/tests/demo/doc/ma*ana.txt
     '';
-    hash = "sha256-SuFGuiBsTOFcCBBWrYVuqtzKed2QDsn5GK1Ow7MFHKI=";
+    hash = "sha256-ekxe6pnbbAf5Lp1MfZyhAYtQoMtQPaBdgNLjxs9DXm0=";
   };
 
   env.POETRY_DYNAMIC_VERSIONING_BYPASS = finalAttrs.version;
