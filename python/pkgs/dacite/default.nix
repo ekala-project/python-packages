@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "dacite";
-  version = "1.9.2";
+  version = "1.9.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "konradhalas";
     repo = "dacite";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mAPqWvBpkTbtzHpwtCSDXMNkoc8/hbRH3OIEeK2yStU=";
+    hash = "sha256-0hemRPKQvCmRts68zsfKZSL/yKK2g+F/6B97iDryles=";
   };
 
   postPatch = ''
