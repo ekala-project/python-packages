@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "curated-tokenizers";
-  version = "2.0.0";
+  version = "2.0.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "explosion";
     repo = "curated-tokenizers";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-VkDV/9c5b8TzYlthCZ38ufbrne4rihtkmkZ/gyAQXLE=";
+    tag = "release-v${finalAttrs.version}";
+    hash = "sha256-8wEgraTkZLAHSpqSWNJJnv0HtZ1nKqaqiIczAwwpnGA=";
     fetchSubmodules = true;
   };
 
@@ -28,6 +28,10 @@ buildPythonPackage (finalAttrs: {
     # Fix Cython 3.3.0 crash in OptimizeBuiltinCalls on vocab.items()
     substituteInPlace curated_tokenizers/_bbpe.pyx \
       --replace-fail "def __init__(self, vocab: Dict[str, int], " "def __init__(self, vocab, "
+
+    # Upstream caps cython <3.2 due to the crash worked around above
+    substituteInPlace pyproject.toml \
+      --replace-fail '"cython>=3.0,<3.2"' '"cython>=3.0"'
   '';
 
   build-system = [
