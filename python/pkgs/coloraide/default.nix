@@ -7,7 +7,7 @@
   typing-extensions,
 }:
 let
-  version = "8.12.1";
+  version = "8.17";
 in
 buildPythonPackage {
   pname = "coloraide";
@@ -18,7 +18,7 @@ buildPythonPackage {
     owner = "facelessuser";
     repo = "coloraide";
     tag = version;
-    hash = "sha256-1DQmrOceRz0j9qSTafH93AfCWurE4RrzbkbIXP2A9dY=";
+    hash = "sha256-61m56GIllHMcxhzSjQJD9/VomAE5HvcHmZLbkJ5a3c4=";
   };
 
   build-system = [
