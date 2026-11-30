@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-mfa3";
-  version = "1.1.0";
+  version = "1.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "xi";
     repo = "django-mfa3";
     tag = finalAttrs.version;
-    hash = "sha256-J31NiqOysOS6FFDCaCiPAJUBvD0Xu99sIykLxfk0M3U=";
+    hash = "sha256-D/ESe2QbEGUxUfL1Dp6JlphqbixtJTC4PWq+9tU6oyw=";
   };
 
   build-system = [ setuptools ];
