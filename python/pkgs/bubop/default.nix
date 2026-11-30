@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bubop";
-  version = "0.2.4a0";
+  version = "0.2.4a";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bergercookie";
     repo = "bubop";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KHK84jDNPqp7lHs35Vo4jidNb5fqI3FVglGUHb2jq2g=";
+    hash = "sha256-hVYIT7DjfhpmD903SIqur9/OvVrO2FuH6Kkh1GPDbfw=";
   };
 
   pythonRelaxDeps = [ "python-dateutil" ];
