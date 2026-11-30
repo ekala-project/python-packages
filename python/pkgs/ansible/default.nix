@@ -23,7 +23,7 @@
 
 let
   pname = "ansible";
-  version = "15.0.0b1";
+  version = "15.0.0";
 in
 buildPythonPackage {
   inherit pname version;
@@ -31,7 +31,7 @@ buildPythonPackage {
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-Z/5Yo+PdsqdejF+1YyPFTKC3UMHasZLnD6SmjUFEXC8=";
+    hash = "sha256-KHGPwICnUOtPq6qH6DfOj79pL4zn6Sn5P40p38hTDEM=";
   };
 
   # we make ansible-core depend on ansible, not the other way around,
