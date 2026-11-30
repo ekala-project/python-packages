@@ -6,26 +6,28 @@
   setuptools,
   bidict,
   dbus-fast,
+  immutabledict,
   packaging,
   typing-extensions,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "desktop-notifier";
-  version = "6.2.0";
+  version = "6.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SamSchott";
     repo = "desktop-notifier";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VVbBKhGCtdsNOfRJPpDk9wwsTtdEwbTSZjheXLydO70=";
+    hash = "sha256-b4y3o49eWqynhf3+dyWOzsBkg0ukJf1BQZ+bVRigCkk=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [
     bidict
+    immutabledict
     packaging
     typing-extensions
   ]
