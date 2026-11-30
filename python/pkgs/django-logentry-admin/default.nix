@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-logentry-admin";
-  version = "1.1.0";
+  version = "1.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "yprez";
     repo = "django-logentry-admin";
     tag = "v${finalAttrs.version}";
-    sha256 = "1bndxgvisw8kk52zfdifvly6dl4833wqilxf77pg473172yaf5gq";
+    sha256 = "sha256-ixAtIonURbDKELVV9p6/fhbzz3X6e8zHhWfhqEz5GAU=";
   };
 
   build-system = [ setuptools ];
