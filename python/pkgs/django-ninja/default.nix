@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-ninja";
-  version = "1.7.0";
+  version = "1.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "vitalik";
     repo = "django-ninja";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rfusPDZj056NX3lOs+hImuedknGR08Fkv+EuN9sTcIE=";
+    hash = "sha256-iy4PoZeuqxUzGm7o6bOaWviKh4CMCMu2HY99GQVpYFU=";
   };
 
   build-system = [ flit-core ];
