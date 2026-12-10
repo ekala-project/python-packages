@@ -9,12 +9,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "gpsoauth";
-  version = "3.0.0";
+  version = "3.0.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-6gbP6uMqc5HIeKsdJ1wCTAfDwyvFmbKf0o+AyCsxODU=";
+    hash = "sha256-v66Ea2wxBAY+rM3yV6thxttpY+RmQVvfH3sNN2rDUBQ=";
   };
 
   build-system = [ poetry-core ];
