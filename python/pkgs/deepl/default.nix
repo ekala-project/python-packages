@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "deepl";
-  version = "2.0.0";
+  version = "2.0.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-SvzNGYMomWr9E4CMHYORSr62kCMN7DFW+NaLsG5PP+4=";
+    hash = "sha256-5KMvlFSLhknBkJSb51IfXUOrQeoJQaTvpTKMV8hl+xU=";
   };
 
   nativeBuildInputs = [ poetry-core ];
