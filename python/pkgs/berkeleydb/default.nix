@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "berkeleydb";
-  version = "18.1.20";
+  version = "18.1.21";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-SrFv6sk/35NRuJVInZoKUkUSAhtwIiRRRwXnZl3uisQ=";
+    hash = "sha256-dWmfM9FymwDyiWsOUZSU2KM1tZ9eqeQhkTVSd20av4c=";
   };
 
   build-system = [ setuptools ];
