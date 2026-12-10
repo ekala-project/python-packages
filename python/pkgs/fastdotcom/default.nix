@@ -2,34 +2,30 @@
   lib,
   buildPythonPackage,
   fetchPypi,
-  icmplib,
-  requests,
-  setuptools,
+  aiohttp,
+  hatchling,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "fastdotcom";
-  version = "0.0.7";
+  version = "0.1.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "fastdotcom";
     inherit (finalAttrs) version;
-    hash = "sha256-ozQ0d1CIIsMOdvK9UhRnr2c2fmIzkZcpjZrjZjfnknI=";
+    hash = "sha256-jcm1e+iMINc+6YpoNtFZY0LXH3n8ZlyXwEathyYziMc=";
   };
 
-  build-system = [ setuptools ];
+  build-system = [ hatchling ];
 
-  dependencies = [
-    icmplib
-    requests
-  ];
+  dependencies = [ aiohttp ];
 
   # Project has no tests
   pythonImportsCheck = [ "fastdotcom" ];
 
   meta = {
-    description = "Python API for testing internet speed on Fast.com";
+    description = "Async Python API and CLI for testing internet speed on Fast.com";
     homepage = "https://github.com/nkgilley/fast.com";
     license = lib.licenses.mit;
   };
