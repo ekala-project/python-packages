@@ -11,13 +11,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "grpcio-status";
-  version = "1.85.1";
+  version = "1.86.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "grpcio_status";
     inherit (finalAttrs) version;
-    hash = "sha256-P2umCQ15S3FIsj8DNVrd1WvuK3gXShJ4TE2bTijIko4=";
+    hash = "sha256-p9Jhu0ksmie6a54urKreAZ50ILFsS/i/Jq0SNeeGvGA=";
   };
 
   build-system = [ setuptools ];
