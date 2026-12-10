@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "herepy";
-  version = "3.7.0";
+  version = "3.7.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "abdullahselek";
     repo = "HerePy";
     tag = finalAttrs.version;
-    hash = "sha256-I8ayZA+5mdZlmNH0VopEXJGslP5OXuXC4STFE9D7stg=";
+    hash = "sha256-eOLXrNxfkuLTsbZaW5CKR+0OINPQjruT7jRXMQG2mwE=";
   };
 
   build-system = [ hatchling ];
