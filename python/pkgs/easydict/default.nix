@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "easydict";
-  version = "1.14";
+  version = "1.15";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-BiRWU4GvBgzYeP/9pMQhZPXecjeX8emYoKhmJ3q63LY=";
+    hash = "sha256-TxPmbby5X77w8J2wSsfvMCNIQ/lpP0VqYLWza3/s8wc=";
   };
 
   build-system = [
