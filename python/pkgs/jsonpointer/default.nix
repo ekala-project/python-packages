@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "jsonpointer";
-  version = "3.2.1";
+  version = "3.12";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-R8hGUTs6TsRu7O8RBSB/ugdeKjZZBI42K9fa/w/DM0I=";
+    hash = "sha256-ej3MEbZAU+qpxUnoXkE/jUCgdSFfeTozG+2RgqFCUa4=";
   };
 
   build-system = [ setuptools ];
