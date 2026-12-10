@@ -9,13 +9,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "json-rpc";
-  version = "1.15.0";
+  version = "1.15.3";
   pyproject = true;
 
   src = fetchPypi {
-    pname = "json-rpc";
+    pname = "json_rpc";
     inherit (finalAttrs) version;
-    hash = "sha256-5kQdVsHc1UJByTfQotzRk73wvcU5tTFlJHE/VUt/hbk=";
+    hash = "sha256-UIiEWe+TeCnEzxO9/fc0Fj0uiSfdVB8EW3ljilb61FA=";
   };
 
   build-system = [ setuptools ];
