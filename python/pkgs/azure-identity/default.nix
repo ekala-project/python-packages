@@ -12,13 +12,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-identity";
-  version = "1.27.0";
+  version = "1.27.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_identity";
     inherit (finalAttrs) version;
-    hash = "sha256-akxQ4l6OmkezJKla0CSJflbLPGJB4AlOk7Emor9x7cU=";
+    hash = "sha256-J/K6sLErFZEo6p2MO0r+tLFSVPBC2JNfAx+VOydFTiM=";
   };
 
   build-system = [ setuptools ];
