@@ -13,13 +13,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "google-cloud-dataform";
-  version = "0.11.5";
+  version = "0.11.7";
   pyproject = true;
 
   src = fetchPypi {
     pname = "google_cloud_dataform";
     inherit (finalAttrs) version;
-    hash = "sha256-EbiytjJOsI/KWqxDSiMNDcIj6+E5kFb6CwBANj7AcYc=";
+    hash = "sha256-zemCJTIDY9s7b+j1qUe6oXbpPKgpj1yGW5vAjVkr+6c=";
   };
 
   build-system = [ setuptools ];
