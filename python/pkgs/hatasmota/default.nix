@@ -1,17 +1,16 @@
 {
   lib,
   aiohttp,
-  attrs,
   buildPythonPackage,
   fetchFromGitHub,
   pythonOlder,
   setuptools,
-  voluptuous,
+  probatio,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "hatasmota";
-  version = "0.10.2";
+  version = "0.11.0";
   pyproject = true;
 
   disabled = pythonOlder "3.13";
@@ -20,15 +19,16 @@ buildPythonPackage (finalAttrs: {
     owner = "emontnemery";
     repo = "hatasmota";
     tag = finalAttrs.version;
-    hash = "sha256-IIOXpgBlXzeOUCvyEYAuEYzvoCKzhWSud1GbgTpa8wU=";
+    hash = "sha256-IEwyRGpokP5JCPgc04dyCf143GmDCH7yDro3oLPPodI=";
   };
 
   build-system = [ setuptools ];
 
+  pythonRelaxDeps = [ "aiohttp" ];
+
   dependencies = [
     aiohttp
-    attrs
-    voluptuous
+    probatio
   ];
 
   # Project has no tests
