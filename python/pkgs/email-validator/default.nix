@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "email-validator";
-  version = "2.3.0";
+  version = "2.4.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "email_validator";
     inherit (finalAttrs) version;
-    hash = "sha256-n8BcN/L2z0Of9BT4/EbZF5KZdKgiRMIOsQIxumDFRCY=";
+    hash = "sha256-vkh7xQvDvYMqmFFaVaFWSdm+wG2VT6F4ZjGQcUtsTuE=";
   };
 
   build-system = [ setuptools ];
