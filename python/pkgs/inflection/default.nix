@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "inflection";
-  version = "0.5.1";
+  version = "0.6.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    sha256 = "1a29730d366e996aaacffb2f1f1cb9593dc38e2ddd30c91250c6dde09ea9b417";
+    sha256 = "sha256-iuX5O7D8fFKvrRmI83MLPYxWzenbwW7/zZuHQxDj/dM=";
   };
 
   build-system = [ setuptools ];
