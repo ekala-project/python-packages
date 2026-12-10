@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioruckus";
-  version = "0.46.3";
+  version = "0.49";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ms264556";
     repo = "aioruckus";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-17vcYdggtoeAtGShshseBMB4PSiIOf00nRNIHOAP9Jw=";
+    hash = "sha256-z3OmAwnm+3DUhsD7bD4fuMzy0+uN56xO9WYajteqtyw=";
   };
 
   build-system = [

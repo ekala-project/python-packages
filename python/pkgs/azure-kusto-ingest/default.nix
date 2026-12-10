@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-kusto-ingest";
-  version = "6.0.4";
+  version = "6.0.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Azure";
     repo = "azure-kusto-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iggsVxLmDbP6+oSPaIiujPLsZAWwm5VLZSl+HYm0DIQ=";
+    hash = "sha256-5IZ5fPsS8irNs+nplWWcy84EvI4bX8raxODvb5L428k=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pname}";

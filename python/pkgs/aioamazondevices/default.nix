@@ -1,5 +1,6 @@
 {
   aiohttp,
+  anyio,
   beautifulsoup4,
   buildPythonPackage,
   fetchFromGitHub,
@@ -7,28 +8,34 @@
   langcodes,
   lib,
   orjson,
-  poetry-core,
   pytest-cov-stub,
   pytestCheckHook,
   python-dateutil,
+  setuptools,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "aioamazondevices";
-  version = "15.1.0";
+  version = "18.0.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "chemelli74";
     repo = "aioamazondevices";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sx10iI7k5nMt6OmgLrNcEmQDOoPEuCOiSYAL5ctc+Xs=";
+    hash = "sha256-BNJQ5UOMZtRwWq/buiG9Dv7/WUVUNjQ4G7hFVKnJkLc=";
   };
 
-  build-system = [ poetry-core ];
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail '"setuptools>=84.2.1", "wheel"' '"setuptools"'
+  '';
+
+  build-system = [ setuptools ];
 
   dependencies = [
     aiohttp
+    anyio
     beautifulsoup4
     httpx
     langcodes
@@ -36,6 +43,11 @@ buildPythonPackage (finalAttrs: {
     python-dateutil
   ]
   ++ httpx.optional-dependencies.http2;
+
+  pythonRelaxDeps = [
+    "aiohttp"
+    "orjson"
+  ];
 
   pythonImportsCheck = [ "aioamazondevices" ];
 

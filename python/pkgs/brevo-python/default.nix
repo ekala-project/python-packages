@@ -2,49 +2,56 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  setuptools,
-  certifi,
-  python-dateutil,
-  six,
-  urllib3,
+  poetry-core,
+  aiohttp,
+  httpx,
+  httpx-aiohttp,
+  pydantic,
+  pydantic-core,
+  typing-extensions,
   pytestCheckHook,
+  pytest-asyncio,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "brevo-python";
-  version = "1.2.0";
+  version = "5.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "getbrevo";
     repo = "brevo-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VYj1r69pgKgNCXzxRqvwlj5w+y3IIu21bsZJAe/7zf8=";
+    hash = "sha256-WYcqX+aip0NCSlBay76vvwi/ZkYuhxo3s0c2FFj507U=";
   };
 
-  build-system = [ setuptools ];
+  build-system = [ poetry-core ];
 
   dependencies = [
-    certifi
-    python-dateutil
-    six
-    urllib3
+    httpx
+    pydantic
+    pydantic-core
+    typing-extensions
   ];
+
+  optional-dependencies = {
+    aiohttp = [
+      aiohttp
+      httpx-aiohttp
+    ];
+  };
 
   nativeCheckInputs = [
     pytestCheckHook
+    pytest-asyncio
   ];
 
-  disabledTestPaths = [
-    # broken import; https://github.com/getbrevo/brevo-python/issues/2
-    "test/test_configuration.py"
-  ];
-
-  pythonImportsCheck = [ "brevo_python" ];
+  pythonImportsCheck = [ "brevo" ];
 
   meta = {
     description = "Fully-featured Python API client to interact with Brevo";
     homepage = "https://github.com/getbrevo/brevo-python";
+    changelog = "https://github.com/getbrevo/brevo-python/blob/${finalAttrs.src.tag}/changelog.md";
     license = lib.licenses.mit;
   };
 })

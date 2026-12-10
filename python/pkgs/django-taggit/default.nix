@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-taggit";
-  version = "6.1.0";
+  version = "7.0.0-2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jazzband";
     repo = "django-taggit";
     tag = finalAttrs.version;
-    hash = "sha256-QLJhO517VONuf+8rrpZ6SXMP/WWymOIKfd4eyviwCsU=";
+    hash = "sha256-6b3qdRKzNxkEQlXxkzd7QQ9lwYAyJJ2b2NGkiP8YEik=";
   };
 
   build-system = [ setuptools ];

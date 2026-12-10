@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-servicebus";
-  version = "7.15.0b2";
+  version = "7.15.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_servicebus";
     inherit (finalAttrs) version;
-    hash = "sha256-HsPFicWRz7UfBuWDKT5+D6OxxJ1snBXY9qie7cvFZF8=";
+    hash = "sha256-Ysc/PZ77rwCJo3Wtxe+ZL/5tfQsSGLhGImWqMK01LD4=";
   };
 
   build-system = [ setuptools ];

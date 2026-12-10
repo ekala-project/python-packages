@@ -10,12 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "binance-connector";
-  version = "3.12.0";
+  version = "3.13.0";
   pyproject = true;
 
   src = fetchPypi {
-    inherit (finalAttrs) pname version;
-    hash = "sha256-M78DBS4vG+PO0RlqNsUac2pQqq4H95ImQMfrwBfGAR8=";
+    pname = "binance_connector";
+    inherit (finalAttrs) version;
+    hash = "sha256-hBpYm4HF7ah0tUFDoNQ20C7N+B3P8abiO2OAZiCZwAQ=";
   };
 
   build-system = [ setuptools ];

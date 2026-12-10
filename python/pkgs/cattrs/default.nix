@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cattrs";
-  version = "26.2.0";
+  version = "26.2.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "python-attrs";
     repo = "cattrs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YJYmPpvZ6B/0zniwLZPSIRAz0afqrQP74JfY/hgrogw=";
+    hash = "sha256-MgG6Plq/IPIRpiQ6Uk1VqS0FV9++jBjiFeakQTeuMuA=";
   };
 
   build-system = [

@@ -3,24 +3,28 @@
   fetchFromGitHub,
   buildPythonPackage,
   setuptools,
+  babel,
   typing-extensions,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "cron-descriptor";
-  version = "2.1.0";
+  version = "2.3.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Salamek";
     repo = "cron-descriptor";
     tag = finalAttrs.version;
-    hash = "sha256-EdOcAuheCV1I/dQu4FpQ3DYx4TfPy5TyuSSmivQGy3w=";
+    hash = "sha256-Upz4Whh3ufjVf2/zmg/GwqiApm75F3A68P1rzcU5uO0=";
   };
 
   build-system = [ setuptools ];
 
-  dependencies = [ typing-extensions ];
+  dependencies = [
+    babel
+    typing-extensions
+  ];
   pythonImportsCheck = [ "cron_descriptor" ];
 
   meta = {

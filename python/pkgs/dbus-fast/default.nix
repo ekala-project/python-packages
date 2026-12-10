@@ -15,34 +15,15 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "dbus-fast";
-  version = "5.0.22";
+  version = "5.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Bluetooth-Devices";
     repo = "dbus-fast";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tYgsaXOo1zYjWebcWZyGIIbYHCJApwhRnuYcHOP+ZUs=";
+    hash = "sha256-Evm8YTTcVIcMNknJ7GMNVgE8kHd+PO747OqSlHIFK9k=";
   };
-
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "Cython>=3,<3.3.0" Cython
-
-    # Fix Cython 3.3.0 'buf' redeclared error
-    substituteInPlace src/dbus_fast/_private/marshaller.py \
-      --replace-fail "buf: bytearray = self._buf" "buf = self._buf"
-
-    # Fix Cython 3.3.0 'result', 'body' and 'signature' redeclared errors
-    substituteInPlace src/dbus_fast/_private/unmarshaller.py \
-      --replace-fail "result: Variant | None = None" "result = None" \
-      --replace-fail "body: list[Any] = []" "body = []" \
-      --replace-fail "signature: str = header_signature" "signature = header_signature"
-
-    # Fix Cython 3.3.0 'Signature not compatible with previous declaration'
-    substituteInPlace src/dbus_fast/message_bus.py \
-      --replace-fail "self, interfaces: dict[str, ServiceInterface], msg: _Message" "self, interfaces: dict, msg: _Message"
-  '';
 
   # The project can build both an optimized cython version and an unoptimized
   # python version. This ensures we fail if we build the wrong one.

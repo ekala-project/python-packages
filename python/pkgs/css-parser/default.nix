@@ -7,13 +7,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "css-parser";
-  version = "1.1.1";
+  version = "1.1.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "css_parser";
     inherit (finalAttrs) version;
-    hash = "sha256-k8f7CM8W1Fu7i5ZLT0iZpOs22b5v/vF/ma0oD0A0s2w=";
+    hash = "sha256-UUEMmWnBESh6IAn5SGoSCHJRlLJ9d7qcMiSg8cog0vU=";
   };
 
   build-system = [ setuptools ];

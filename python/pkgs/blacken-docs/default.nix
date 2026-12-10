@@ -4,22 +4,27 @@
   fetchFromGitHub,
   lib,
   pytestCheckHook,
-  setuptools,
+  uv-build,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "blacken-docs";
-  version = "1.20.0";
+  version = "1.21.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "adamchainz";
     repo = "blacken-docs";
     tag = finalAttrs.version;
-    hash = "sha256-A8hSpywuhdS+RNm3QQJ11ofWrYZgiOFRwIoD3mlwc4k=";
+    hash = "sha256-9Q5wm60lNg9LirTwrLAT9Fjy2mCOpkTGqU5X1npc/WE=";
   };
 
-  build-system = [ setuptools ];
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail '"uv-build>=0.12.1,<0.13"' '"uv-build"'
+  '';
+
+  build-system = [ uv-build ];
 
   dependencies = [ black ];
 

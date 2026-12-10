@@ -2,7 +2,9 @@
   lib,
   fetchFromGitHub,
   buildPythonPackage,
+  setuptools,
   setuptools-scm,
+  asgiref,
   django,
   django-ipware,
   pytest-cov-stub,
@@ -11,19 +13,30 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-axes";
-  version = "8.3.2";
+  version = "9.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jazzband";
     repo = "django-axes";
     tag = finalAttrs.version;
-    hash = "sha256-jH/A3ZuuBI/S9xZ1VmOoB/8NnxSa5NgnSzY9N02GmD0=";
+    hash = "sha256-nD9JSSkW1LdL+8VywC6qUQwaLahu36/RW0YGDcxvDXQ=";
   };
 
-  build-system = [ setuptools-scm ];
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail '"setuptools>=84.2.1"' '"setuptools"'
+  '';
 
-  dependencies = [ django ];
+  build-system = [
+    setuptools
+    setuptools-scm
+  ];
+
+  dependencies = [
+    asgiref
+    django
+  ];
   env.DJANGO_SETTINGS_MODULE = "tests.settings";
 
   pythonImportsCheck = [ "axes" ];

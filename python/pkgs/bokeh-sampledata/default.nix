@@ -9,18 +9,19 @@
   # dependencies
   icalendar,
   pandas,
+  shapely,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "bokeh-sampledata";
-  version = "2025.0";
+  version = "2026.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bokeh";
     repo = "bokeh_sampledata";
     tag = finalAttrs.version;
-    hash = "sha256-gAiiNm9t+4z0aFO6pr8FfYGF04pO7u6Wjsbou+I2blk=";
+    hash = "sha256-14EDAjQEisk3MmQg3OHCaV51v162a8vSnYQa3E1hqEc=";
   };
 
   postPatch = ''
@@ -36,6 +37,7 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     icalendar
     pandas
+    shapely
   ];
 
   pythonImportsCheck = [

@@ -3,6 +3,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   hatchling,
+  cadwyn-core,
   fastapi,
   issubclass,
   jinja2,
@@ -25,19 +26,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cadwyn";
-  version = "7.2.0";
+  version = "9.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zmievsa";
     repo = "cadwyn";
     tag = finalAttrs.version;
-    hash = "sha256-Kf82lJS8c6f0m2DFrbhRcBOK5C8Qpz+KHob65VeIqn4=";
+    hash = "sha256-DusxOHl/sNdmH6/bh5qYzKvGVzH4oNjing+8HR3G7kM=";
   };
 
   build-system = [ hatchling ];
 
   dependencies = [
+    cadwyn-core
     fastapi
     issubclass
     jinja2

@@ -5,19 +5,19 @@
   rustPlatform,
 }:
 let
-  version = "0.8.2";
+  version = "0.9.0";
 
   src = fetchFromGitHub {
     owner = "kylebarron";
     repo = "arro3";
     tag = "py-v${version}";
-    hash = "sha256-NhK5LIoFg0AGiUNlhH5Kaal4WCiX4Z6MVTgM8vblW6I=";
+    hash = "sha256-xCCzzReeFhT4On75bFPAGZP4IIOoeiHBisZMjJ9OS8E=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit version src;
     pname = "arro3-vendor";
-    hash = "sha256-LEyQ3yWPA9QY69vqh0g6yq3MoFfQxcO3U9GvNe9z0BA=";
+    hash = "sha256-AHGwM4jdqLi9eU3MTQha0pXOygz/u+ZotDFn5JMFJfc=";
   };
 
   commonMeta = {

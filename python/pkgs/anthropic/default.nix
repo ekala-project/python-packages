@@ -28,14 +28,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "anthropic";
-  version = "2.8.0";
+  version = "2.14.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "anthropics";
     repo = "anthropic-sdk-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-oY39Butkm7hnMxxg7QwiA7fepGBI95mvTK2edXNjyWo=";
+    hash = "sha256-K4wum0HR0Y4VPI9y4C0E8gz0wZXEmPVrLUJ7ObHX5jk=";
   };
 
   postPatch = ''

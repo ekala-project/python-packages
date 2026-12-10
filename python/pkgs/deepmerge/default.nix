@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "deepmerge";
-  version = "4.0.0";
+  version = "4.0.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-lIVl8ryc20Elmkoj0mY45YQMnghKNDqyef/T7c/fdNM=";
+    hash = "sha256-IC3fMdtyURsUmZ86gOIGfEEO5WoyogMDFqn+UpttdDg=";
   };
 
   build-system = [

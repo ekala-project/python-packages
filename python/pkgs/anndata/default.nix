@@ -21,14 +21,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "anndata";
-  version = "0.13.2";
+  version = "0.13.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "scverse";
     repo = "anndata";
     tag = finalAttrs.version;
-    hash = "sha256-Iw8LJklySaJGcyvtv6nl81xC63+bALtmH83H+LidHkQ=";
+    hash = "sha256-jGC6W2BtMC20Egpd3lM4iAv+MT4xovNfel5BHAvadFk=";
   };
 
   build-system = [

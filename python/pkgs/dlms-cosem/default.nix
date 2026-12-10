@@ -15,20 +15,15 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "dlms-cosem";
-  version = "25.1.0";
+  version = "2026.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pwitab";
     repo = "dlms-cosem";
     tag = finalAttrs.version;
-    hash = "sha256-ZsF+GUVG9bZNZE5daROQJIZZgqpjAkB/bFyre2oGu+E=";
+    hash = "sha256-HlOU/yOED7HqjeYDIsXA6nWBBrywKdLaWe/uan57jIw=";
   };
-
-  postPatch = ''
-    substituteInPlace setup.py \
-      --replace-fail 'VERSION = "24.1.0"' 'VERSION = "${finalAttrs.version}"'
-  '';
 
   build-system = [ setuptools ];
 

@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-ai-vision-imageanalysis";
-  version = "41.6.0";
+  version = "41.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Azure";
     repo = "azure-sdk-for-python";
     tag = "azure-mgmt-containerservice_${finalAttrs.version}";
-    hash = "sha256-VS+qpcoviyqxAHKM7DdbXopNK9DB2baRRB9rH0j8p4U=";
+    hash = "sha256-S+nj8P1kNTOe6cM1hWJpwPQnDliyerJkhhepvqAMnDo=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/sdk/vision/azure-ai-vision-imageanalysis";

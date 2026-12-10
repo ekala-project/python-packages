@@ -8,16 +8,16 @@
   sphinx,
 }:
 
-buildPythonPackage {
+buildPythonPackage (finalAttrs: {
   pname = "breathe";
-  version = "4.36.0";
+  version = "5.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "breathe-doc";
     repo = "breathe";
-    rev = "9711e826e0c46a635715e5814a83cab9dda79b7b"; # 4.35.0 lacks sphinx 7.2+ compat
-    hash = "sha256-Ie+8RLWeBgbC4s3TC6ege2YNdfdM0d906BPxB7EOwq8=";
+    rev = "v${finalAttrs.version}"; # 4.35.0 lacks sphinx 7.2+ compat
+    hash = "sha256-is1vuqWhbpKgaet8ID7UEdp/CETLMxSySKk7IhQBmLo=";
   };
 
   build-system = [ flit-core ];
@@ -37,4 +37,4 @@ buildPythonPackage {
     homepage = "https://github.com/breathe-doc/breathe";
     license = lib.licenses.bsd3;
   };
-}
+})

@@ -4,18 +4,19 @@
   fetchFromGitHub,
   setuptools,
   aiohttp,
+  wakeonlan,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "aiowebostv";
-  version = "0.10.0";
+  version = "2.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-libs";
     repo = "aiowebostv";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LtQkuAoqC6ELlcz56m0J+v8IuGGJn9SAoQsUNoL76m0=";
+    hash = "sha256-yYOlr5AQZR+CpmuCRNUx8UE5P+gJiaQdN/JkN5GSaxA=";
   };
 
   postPatch = ''
@@ -25,7 +26,10 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ setuptools ];
 
-  dependencies = [ aiohttp ];
+  dependencies = [
+    aiohttp
+    wakeonlan
+  ];
 
   # Module doesn't have tests
 

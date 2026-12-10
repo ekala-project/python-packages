@@ -12,6 +12,7 @@
   pyarrow,
   pybreaker,
   pyjwt,
+  python-dateutil,
   sqlalchemy,
   thrift,
   requests,
@@ -20,19 +21,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "databricks-sql-connector";
-  version = "4.2.4";
+  version = "4.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "databricks";
     repo = "databricks-sql-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QoauhA2Zx2UvlCuKe9mxaOFJKpglVHQmPVVS56np4A0=";
+    hash = "sha256-DDb9lnGSyfGr7z0Gp/On3wyktYd8U8cjv0ZxdbA7V7A=";
   };
 
   pythonRelaxDeps = [
     "pandas"
     "pyarrow"
+    "python-dateutil"
     "thrift"
   ];
 
@@ -50,6 +52,7 @@ buildPythonPackage (finalAttrs: {
     pyarrow
     pybreaker
     pyjwt
+    python-dateutil
     sqlalchemy
     thrift
     requests

@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-hijack";
-  version = "3.7.8";
+  version = "3.8.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "django-hijack";
     repo = "django-hijack";
     tag = finalAttrs.version;
-    hash = "sha256-91ziHv39GmXrbswqOyVHmSv11LqKNT318/8mx5iIdHg=";
+    hash = "sha256-NaWbpZqrQir5gHp5eEYvJs5t9cW9BAWVUoLVv0PpMls=";
   };
 
   build-system = [

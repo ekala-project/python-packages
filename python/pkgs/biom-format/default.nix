@@ -20,21 +20,15 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "biom-format";
-  version = "2.1.17";
+  version = "2.1.18";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "biocore";
     repo = "biom-format";
     tag = finalAttrs.version;
-    hash = "sha256-FjIC21LoqltixBstbbANByjTNxVm/3YCxdWaD9KbOQ0=";
+    hash = "sha256-CrONCjg3m9Yz+O6L0+5h4bKrrICv1vVIsZ1MojlOqOE=";
   };
-
-  # https://numpy.org/doc/stable//release/2.4.0-notes.html#removed-numpy-in1d
-  postPatch = ''
-    substituteInPlace biom/table.py \
-      --replace-fail "np.in1d" "np.isin"
-  '';
 
   build-system = [
     cython

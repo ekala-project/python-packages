@@ -9,17 +9,17 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiormq";
-  version = "6.9.4";
+  version = "7.2.5";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-DnwBtmKAThzHrOmhd5TowRkqJ/wq+pYWI2Km5hro6O8=";
+    hash = "sha256-JQ3Jk4HABOC5w6WKOLD8BFZDOaoeBXQPzzqVeP6BD8I=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace "uv_build>=0.10.4,<0.11.0" uv_build
+      --replace-fail "uv_build>=0.12.19,<0.13" uv_build
   '';
 
   pythonRelaxDeps = [ "pamqp" ];

@@ -26,14 +26,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "djangorestframework";
-  version = "3.18.0";
+  version = "3.18.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "encode";
     repo = "django-rest-framework";
     tag = finalAttrs.version;
-    hash = "sha256-uepGCXZjXCZLCrQjcg06SSa3idiXwPenip5YvyVMl1A=";
+    hash = "sha256-D3A9fUBc8QhkAA8GyECifQh/VJa1Jxwx3W0usA3RoD4=";
   };
 
   build-system = [ setuptools ];

@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cython";
-  version = "3.3.0";
+  version = "3.3.2-1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cython";
     repo = "cython";
     tag = finalAttrs.version;
-    hash = "sha256-gIEqq8DAJF197gH1cMuq5JxI4rV/VHS70vg8hywXDqw=";
+    hash = "sha256-+27CYKdXCg8Jr3isyOV3AQxuiOu1L1/Su1Za5q6TcQw=";
   };
 
   build-system = [

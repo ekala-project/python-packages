@@ -4,6 +4,7 @@
   fetchFromGitHub,
   logfury,
   annotated-types,
+  certifi,
   hatchling,
   hatch-vcs,
   pytest-lazy-fixtures,
@@ -21,14 +22,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "b2sdk";
-  version = "2.12.0";
+  version = "2.13.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Backblaze";
     repo = "b2-sdk-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JzJ83+W9k5ys8dj0Q3X4MY+GH4m8/crvKmeQKOttspM=";
+    hash = "sha256-JrVmfGnDYKlMEN7QtXKlaUEOmONFS7AJgXHgEIWMnh0=";
   };
 
   build-system = [
@@ -36,8 +37,11 @@ buildPythonPackage (finalAttrs: {
     hatch-vcs
   ];
 
+  pythonRelaxDeps = [ "certifi" ];
+
   dependencies = [
     annotated-types
+    certifi
     logfury
     requests
   ]

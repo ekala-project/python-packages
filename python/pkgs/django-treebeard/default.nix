@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-treebeard";
-  version = "4.8.0";
+  version = "7.0.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "django-treebeard";
     repo = "django-treebeard";
     tag = finalAttrs.version;
-    hash = "sha256-DrjI0HlrJhNqrYul3SO0xkkFwjWRn94OgvTA/Z3wv84=";
+    hash = "sha256-7FdZ7U71srWa6JP2MWloH91OnrQ1y/z2ugfW+PyAJGc=";
   };
 
   build-system = [ setuptools ];

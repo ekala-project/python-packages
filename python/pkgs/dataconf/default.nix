@@ -3,15 +3,16 @@
   buildPythonPackage,
   fetchPypi,
   isodate,
-  poetry-core,
+  hatchling,
   pyhocon,
   pyparsing,
   python-dateutil,
   pyyaml,
+  tomli-w,
 }:
 let
   pname = "dataconf";
-  version = "3.7.0";
+  version = "4.0.0";
 in
 buildPythonPackage {
   inherit pname version;
@@ -24,13 +25,14 @@ buildPythonPackage {
     pyparsing
     python-dateutil
     pyyaml
+    tomli-w
   ];
 
-  build-system = [ poetry-core ];
+  build-system = [ hatchling ];
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-YUt1iLQ7zSnYGbJMWCvl2MZ82k2XR8gccwrnynnuDqo=";
+    hash = "sha256-7irNGJ3yKLjjbNh9fnkXQKwbxrqUAoRPuWlUNtaiKag=";
   };
 
   pythonImportsCheck = [ "dataconf" ];

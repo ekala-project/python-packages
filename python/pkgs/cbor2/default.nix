@@ -12,12 +12,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cbor2";
-  version = "6.2.1";
+  version = "6.3.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-CGwViL1AekZznacEte59FSJdyZjZWCoFGfxsmhFLJfc=";
+    hash = "sha256-/U1rNTPpZu7D+zPODxfpJfwJtRJQCrd3CGfr7H19XcE=";
   };
 
   cargoRoot = "rust";

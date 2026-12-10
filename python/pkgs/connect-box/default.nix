@@ -7,24 +7,24 @@
   fetchFromGitHub,
   pytest-asyncio,
   pytestCheckHook,
-  setuptools,
+  hatchling,
   pytest-vcr,
   syrupy,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "connect-box";
-  version = "0.4.0";
+  version = "0.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-ecosystem";
     repo = "python-connect-box";
     tag = finalAttrs.version;
-    hash = "sha256-zUvZRnxVzg9izvUbp7QVcyu6Bw3dUXHOr0kOQRWEZVc=";
+    hash = "sha256-lQfa/GP9XSQJrPBIIR7PZR8F0cmDueTcFDIJTbopRv4=";
   };
 
-  nativeBuildInputs = [ setuptools ];
+  build-system = [ hatchling ];
 
   dependencies = [
     aiohttp

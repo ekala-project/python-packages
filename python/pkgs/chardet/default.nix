@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "chardet";
-  version = "7.6.0";
+  version = "7.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "chardet";
     repo = "chardet";
     tag = finalAttrs.version;
-    hash = "sha256-7xloMYaoAB1uwj4/5KK8PFd/mjXTgMFjS0SGW7Rrynw=";
+    hash = "sha256-AwyQ5+vNMINdkJBHHq8dBa4br3TA4hpYMK9E82zrC6U=";
   };
 
   build-system = [

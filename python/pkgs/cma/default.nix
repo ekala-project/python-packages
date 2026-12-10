@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cma";
-  version = "4.4.4";
+  version = "4.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "CMA-ES";
     repo = "pycma";
     tag = "r${finalAttrs.version}";
-    hash = "sha256-GQ4aXkfohVAeMjyf24g37ExhDrGSi6ZVXGhw6NYEAuk=";
+    hash = "sha256-qpPtqFHmAzAdNdDenPXGoFMeEv+MUi5WeRjkWE4UBik=";
   };
 
   # setuptools.errors.PackageDiscoveryError:

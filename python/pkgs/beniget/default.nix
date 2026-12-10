@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "beniget";
-  version = "0.5.0";
+  version = "0.5.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-568R+o7H3j0+s9mLHnItFdRAF9izXYqhHVT2cZsxLyI=";
+    hash = "sha256-l21AxvImUNEzsAKR5v46uOmFCoO6Eh2DTqXHTbf2bA0=";
   };
 
   build-system = [ setuptools ];

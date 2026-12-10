@@ -11,13 +11,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-containerregistry";
-  version = "15.1.0b1";
+  version = "16.0.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_containerregistry";
     inherit (finalAttrs) version;
-    hash = "sha256-h7sN4yuZ4aSTqlLUz083PvDaFoHdjmmhH4dhvpNAkLE=";
+    hash = "sha256-UpwE3rPONXXarR0OtDgVdqNQxMgSXELBd0Rq50RAY6o=";
   };
 
   build-system = [ setuptools ];

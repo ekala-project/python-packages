@@ -23,14 +23,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "av";
-  version = "18.1.0";
+  version = "19.0.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PyAV-Org";
     repo = "PyAV";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RZdGDTIIPNptT8KKU1o4WXZfbGTPM6MpQ5wuvZzm+O4=";
+    hash = "sha256-vCrlozqBMevKIszzH9bngyL2i810YJBPrO40kd0Q/vA=";
   };
 
   build-system = [

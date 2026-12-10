@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ciso8601";
-  version = "2.3.3";
+  version = "2.4.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "closeio";
     repo = "ciso8601";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-14HiCn8BPALPaW53k118lHb5F4oG9mMNN6sdLdKB6v0=";
+    hash = "sha256-h2hgzzjnUw+LiHXlONAiy/gG+7nP+Ci2Unhi4pA8Wqw=";
   };
 
   build-system = [ setuptools ];

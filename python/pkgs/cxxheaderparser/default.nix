@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cxxheaderparser";
-  version = "1.8.1";
+  version = "2.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "robotpy";
     repo = "cxxheaderparser";
     tag = finalAttrs.version;
-    hash = "sha256-l81b/M6ir3aWnycrl8RfuN3JQYkcRcTFRhejBWXGgb4=";
+    hash = "sha256-N21KZNROHFhg6ulJQyob38pFHbLssJIlbe2scr6LT0w=";
   };
 
   postPatch = ''

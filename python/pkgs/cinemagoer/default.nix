@@ -8,16 +8,16 @@
   python,
 }:
 
-buildPythonPackage {
+buildPythonPackage (finalAttrs: {
   pname = "cinemagoer";
-  version = "2026.08.20";
+  version = "2026.11.29";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cinemagoer";
     repo = "cinemagoer";
-    rev = "aca62692b6f0ca7ed9c70871bafd8b558c6ba6ec"; # No tag
-    hash = "sha256-Aelgi+Wz2rxLBkJ3YoHJMfno0QoEKESIpwwrJUzAAF0=";
+    rev = "${finalAttrs.version}"; # No tag
+    hash = "sha256-MOYTT8KTpjyyCwhFCdu8/0kvxSIQBMih3/94JUrqYiQ=";
   };
 
   pythonRelaxDeps = [
@@ -45,4 +45,4 @@ buildPythonPackage {
     homepage = "https://cinemagoer.github.io/";
     license = lib.licenses.gpl2Only;
   };
-}
+})

@@ -12,12 +12,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "dm-env";
-  version = "1.6";
+  version = "2.0";
   pyproject = true;
 
   src = fetchPypi {
-    inherit (finalAttrs) pname version;
-    hash = "sha256-pDbrHGVMOeDJhqUWzuIYvqcUC1EPzv9j+X60/P89k94=";
+    pname = "dm_env";
+    inherit (finalAttrs) version;
+    hash = "sha256-TAGPaEzUFzAoyKCOsfYlSKHq+balc7IUYchvaXc2nnI=";
   };
 
   build-system = [ setuptools ];

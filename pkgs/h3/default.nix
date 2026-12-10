@@ -5,15 +5,15 @@
   fetchFromGitHub,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "h3";
-  version = "4.5.0";
+  version = "4.6.0";
 
   src = fetchFromGitHub {
     owner = "uber";
     repo = "h3";
-    tag = "v4.4.1";
-    hash = "sha256-tKonXauTJiOb5DV56tOmnvba7eNYcWTnOvCSokheVsY=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-2Y4Gmt4maBIaHOtVLHVWNKzCdLJ/GzR42yRQlF7J448=";
   };
 
   outputs = [
@@ -43,4 +43,4 @@ stdenv.mkDerivation {
     license = lib.licenses.asl20;
     platforms = lib.platforms.all;
   };
-}
+})

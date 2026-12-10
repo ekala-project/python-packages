@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bdffont";
-  version = "0.0.40";
+  version = "0.0.42";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "TakWolf";
     repo = "bdffont";
     tag = finalAttrs.version;
-    hash = "sha256-gIdnkHA0TWOOgQv3BNl9lf0KKkdLSa9PeQJhf99fsGo=";
+    hash = "sha256-PV383Da/yAtpfoBm7nj3l+EgZ8kt9AI/XAn1aNIh0+M=";
   };
 
   build-system = [ uv-build ];

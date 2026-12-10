@@ -5,24 +5,24 @@
   datasette,
   fetchFromGitHub,
   # build-system
-  setuptools,
+  uv-build,
   pytest-mock,
   pytestCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "datasette-publish-fly";
-  version = "1.3.1";
+  version = "1.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "simonw";
     repo = "datasette-publish-fly";
     tag = finalAttrs.version;
-    hash = "sha256-diaxr+fNNgkJvLGkLo+lK0ThTsXYDePFsvTetMbDRMk=";
+    hash = "sha256-mnfmcKeUp3AlnN92qL7UBvhFLcDSXT3AYOjvwI9x5M8=";
   };
 
-  build-system = [ setuptools ];
+  build-system = [ uv-build ];
 
   dependencies = [ datasette ];
 

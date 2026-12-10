@@ -17,19 +17,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "djangorestframework-stubs";
-  version = "3.16.8";
+  version = "3.18.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "typeddjango";
     repo = "djangorestframework-stubs";
     tag = finalAttrs.version;
-    hash = "sha256-I7+XMUB87+bIyQMQZUm5hUTsJ+2wA3F6qyjJQeWeQdo=";
+    hash = "sha256-lqPe0+1i/URZoFWwrZB4nLnozQ6XVYLacHqXuyBQmEw=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.8.19,<0.10.0" "uv_build"
+      --replace-fail "uv_build>=0.13.0,<0.14.0" "uv_build"
   '';
 
   build-system = [ uv-build ];

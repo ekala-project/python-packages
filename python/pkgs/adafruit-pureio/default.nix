@@ -7,13 +7,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "adafruit-pureio";
-  version = "1.1.12";
+  version = "1.1.13";
   pyproject = true;
 
   src = fetchPypi {
     pname = "adafruit_pureio";
     inherit (finalAttrs) version;
-    hash = "sha256-HruEFlKP9xBXD7CtMh/tiF1QvsdIzM0pNen9azNsHQg=";
+    hash = "sha256-lTUcgaLvfrTTdNlQrHCl9b9jWpdlm7OmTOjPYARdqYc=";
   };
 
   build-system = [ setuptools-scm ];

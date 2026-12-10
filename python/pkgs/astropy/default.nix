@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "astropy";
-  version = "8.0.1";
+  version = "8.0.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "astropy";
     repo = "astropy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-q6GZp7gIDilSflUnFiBXhzlIBXsCPeUa/vGop3JXbK4=";
+    hash = "sha256-OHjzXb6Mv/4yCutHFJ+pSDE7JpZT1e4TW1a/AvcDRks=";
   };
 
   env = lib.optionalAttrs stdenv.cc.isClang {
@@ -36,6 +36,10 @@ buildPythonPackage (finalAttrs: {
     setuptools
     setuptools-scm
   ];
+
+  # The minimum astropy-iers-data version is bumped on every release, even
+  # though older data still works at runtime
+  pythonRelaxDeps = [ "astropy-iers-data" ];
 
   dependencies = [
     astropy-iers-data

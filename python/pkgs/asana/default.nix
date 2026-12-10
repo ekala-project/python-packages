@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "asana";
-  version = "5.3.0";
+  version = "5.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "asana";
     repo = "python-asana";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cKRDcpTfbIB7dnm+EhSHA1G0vCQmnCTeFVSvt0unKbM=";
+    hash = "sha256-KHuuI02Bql41EX/kvYT0mBEu6sNSNbkWqSe7e7yTfZY=";
   };
 
   build-system = [ setuptools ];

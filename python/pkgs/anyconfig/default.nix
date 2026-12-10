@@ -9,18 +9,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "anyconfig";
-  version = "0.14.0";
+  version = "0.16.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ssato";
     repo = "python-anyconfig";
     tag = "RELEASE_${finalAttrs.version}";
-    hash = "sha256-ngXj/KzErz81T09j6tlV9OYDX3DqW5I8xo/ulLNokpQ=";
+    hash = "sha256-w4HVv0DjpSLHp5G6NCZSqy40Fows96DH7R1LxGW7fYg=";
   };
 
   postPatch = ''
-    sed -i '/addopts =/d' setup.cfg
+    substituteInPlace pyproject.toml \
+      --replace-fail '"tox-uv",' ""
+    sed -i '/^addopts =/d' pyproject.toml
   '';
 
   build-system = [ setuptools ];

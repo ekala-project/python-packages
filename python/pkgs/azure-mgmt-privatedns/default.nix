@@ -11,13 +11,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-privatedns";
-  version = "2.0.0";
+  version = "2.1.0b1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_privatedns";
     inherit (finalAttrs) version;
-    hash = "sha256-4GTSIhFTgkk8dr4QluTYMA6zGp70XBmKoZGZM8uQoSQ=";
+    hash = "sha256-8j8y0s1cC1WeP19E+JadDVO6L6PktmPCXckfdFxDZSc=";
   };
 
   build-system = [ setuptools ];

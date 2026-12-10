@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cryptoparser";
-  version = "1.2.1";
+  version = "1.6.0";
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "coroner";
     repo = "cryptoparser";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-thhpXfLH5yB3pMUKFrMUJ8+8IGchF813ApKUrN+UuZA=";
+    hash = "sha256-vOTH4QDP2mkyWxBvBhd7iLHW5myJm++vQlzUXbOR0oA=";
   };
 
   patches = [

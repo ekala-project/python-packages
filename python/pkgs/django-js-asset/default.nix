@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-js-asset";
-  version = "4.0.1";
+  version = "5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "matthiask";
     repo = "django-js-asset";
     tag = finalAttrs.version;
-    hash = "sha256-TmoT+WuOw92wWW82CpKLy0Lr+oSKf+c2diG8Gs5rWg4=";
+    hash = "sha256-nKl/G3gCNNH4njDTb6jR5gGKDvDVV/rpDY40JcLtSuU=";
   };
 
   build-system = [ hatchling ];

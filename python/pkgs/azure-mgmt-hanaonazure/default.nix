@@ -3,34 +3,29 @@
   buildPythonPackage,
   fetchPypi,
   setuptools,
-  msrest,
-  msrestazure,
-  azure-common,
+  isodate,
   azure-mgmt-core,
-  azure-mgmt-nspkg,
-  isPy3k,
+  typing-extensions,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-hanaonazure";
-  version = "1.0.1";
+  version = "1.1.0b2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_hanaonazure";
     inherit (finalAttrs) version;
-    hash = "sha256-kJb/Z0sKo52A4usdZaMot5OgdrxlODV6KyKuVrSs6GQ=";
+    hash = "sha256-XxWhF8vB5ujNZFxjlNa9f7yOm8IKzOyxpqrdW8ZB5hA=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [
-    msrest
-    msrestazure
-    azure-common
+    isodate
     azure-mgmt-core
-  ]
-  ++ lib.optionals (!isPy3k) [ azure-mgmt-nspkg ];
+    typing-extensions
+  ];
 
   # has no tests
 

@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bottleneck";
-  version = "1.6.0";
+  version = "1.6.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-Ao1G7ksCWtmrTXmSQROBb4JfYrF7h8nh0NjOFEpKDjE=";
+    hash = "sha256-2H/YjgETK3IRExw9EsJC5vMONvyVeGyX2Xx0ribUxCE=";
   };
 
   build-system = [

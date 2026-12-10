@@ -13,20 +13,15 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-bootstrap5";
-  version = "26.1";
+  version = "26.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zostera";
     repo = "django-bootstrap5";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kLq1BHN4PKwtAH/TqHn8B697K9Nk5mNMpjUsW5cCrj4=";
+    hash = "sha256-ikP7T99rz1BrSyGqmQGKPShjrcjNXSjOn+U1n2GrIOk=";
   };
-
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.9.6,<0.10.0" uv_build
-  '';
 
   build-system = [ uv-build ];
 

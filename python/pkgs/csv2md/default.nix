@@ -2,22 +2,22 @@
   lib,
   fetchFromGitHub,
   buildPythonPackage,
-  setuptools,
+  poetry-core,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "csv2md";
-  version = "1.7.1";
+  version = "1.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "lzakharov";
     repo = "csv2md";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UgX05ObIG3+Cucb0lC/+5w1WRB8eZbOeBpJoYHTotiw=";
+    hash = "sha256-4B1+Z6d1ozbDtRo7hzx+SdldmY3fdYQU4mJJ7mACPOk=";
   };
 
-  build-system = [ setuptools ];
+  build-system = [ poetry-core ];
 
   pythonImportsCheck = [ "csv2md" ];
 

@@ -76,20 +76,20 @@ let
     ;
   inherit (lib.trivial) flip;
 
-  version = "4.13.0";
+  version = "5.1.0";
 
   src = fetchFromGitHub {
     owner = "opencv";
     repo = "opencv";
     tag = version;
-    hash = "sha256-h9gpSf+xf/OafQSCYq3JYBt/ShnxafSG7WbxesTjM/A=";
+    hash = "sha256-36KmbxhKCerIrpItFGyQL7duGKS9AQB75+cGqSI/y74=";
   };
 
   contribSrc = fetchFromGitHub {
     owner = "opencv";
     repo = "opencv_contrib";
     tag = version;
-    hash = "sha256-8YRCq1H9afb1a0pVevH0x61SMW4dTpLAno/P9A6bOIg=";
+    hash = "sha256-aOl0AiU0JNMxs/ehUae1GjFmNwdlt29RHOac4MonsZY=";
   };
 
   buildContrib = enableContrib;
@@ -422,7 +422,7 @@ stdenv.mkDerivation {
 
   postInstall = ''
     sed -i "s|{exec_prefix}/$out|{exec_prefix}|;s|{prefix}/$out|{prefix}|" \
-      "$out/lib/pkgconfig/opencv4.pc"
+      "$out/lib/pkgconfig/opencv5.pc"
     mkdir "$cxxdev"
   ''
   + ''

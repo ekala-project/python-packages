@@ -5,27 +5,27 @@
   setuptools,
   click,
   prompt-toolkit,
-  six,
+  typing-extensions,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "click-repl";
-  version = "0.3.0";
+  version = "0.4.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "click-contrib";
     repo = "click-repl";
     tag = finalAttrs.version;
-    hash = "sha256-xCT3w0DDY73dtDL5jbssXM05Zlr44OOcy4vexgHyWiE=";
+    hash = "sha256-tUt6wGUGvFU7jmgZSDA+xIBrRfbq8VUABWOzdm1RPJw=";
   };
 
-  nativeBuildInputs = [ setuptools ];
+  build-system = [ setuptools ];
 
   dependencies = [
     click
     prompt-toolkit
-    six
+    typing-extensions
   ];
 
   pythonImportsCheck = [ "click_repl" ];

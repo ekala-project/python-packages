@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "banks";
-  version = "2.5.0";
+  version = "2.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "masci";
     repo = "banks";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qKf4HPrKaqgyjHekpe4FMP+XmcPBh30hxQZ0P8O9n60=";
+    hash = "sha256-+8TDRnZGPYDG0WFDVvr7Fj+JKT4+/RRjNEs+dqPHtAw=";
   };
 
   env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";

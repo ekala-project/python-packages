@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cwcwidth";
-  version = "0.1.12";
+  version = "0.1.13";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-v8FlMdEkbdJVjrmzpjqjepl4ZyuVaGDcVCbaI0Pr82Y=";
+    hash = "sha256-qqrhYpC+G+tFFRYBrRxHPbQMTkG4OAdqkl3tjx5qrj8=";
   };
 
   build-system = [

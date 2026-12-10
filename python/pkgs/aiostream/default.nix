@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiostream";
-  version = "0.8.1";
+  version = "0.8.2";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-MtGAtKsB67L8We2n+ln0lolaTQezL8V1N9Ha3iUUqKE=";
+    hash = "sha256-wp7v4hT+JxnCEeLlfTAbmT7akV72+aj8T/g/9le/SPw=";
   };
 
   build-system = [ setuptools ];

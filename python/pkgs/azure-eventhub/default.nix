@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-eventhub";
-  version = "5.15.0";
+  version = "41.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Azure";
     repo = "azure-sdk-for-python";
-    tag = "azure-eventhub_${finalAttrs.version}";
-    hash = "sha256-zpj1DUeFCXgVw44LcBCYtuFcQtA9BnrDKAxKSYzu4ts=";
+    tag = "azure-mgmt-containerservice_${finalAttrs.version}";
+    hash = "sha256-S+nj8P1kNTOe6cM1hWJpwPQnDliyerJkhhepvqAMnDo=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/sdk/eventhub/azure-eventhub";

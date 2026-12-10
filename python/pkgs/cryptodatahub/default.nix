@@ -8,6 +8,7 @@
   pyfakefs,
   pytestCheckHook,
   python-dateutil,
+  pyyaml,
   setuptools,
   setuptools-scm,
   urllib3,
@@ -15,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cryptodatahub";
-  version = "1.2.1";
+  version = "1.6.0";
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "coroner";
     repo = "cryptodatahub";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Zu8E3k6jHFK+IIHWOalmdv/mPGhT7JjgjFkGiLxA4iI=";
+    hash = "sha256-FcOk+iSuakJz3+vd6OHs7ZnnPG7bFzC2ZxGXCzGrdTg=";
   };
 
   build-system = [
@@ -34,6 +35,7 @@ buildPythonPackage (finalAttrs: {
     asn1crypto
     attrs
     python-dateutil
+    pyyaml
     urllib3
   ];
 

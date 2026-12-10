@@ -7,12 +7,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bracex";
-  version = "3.2.2";
+  version = "3.2.4";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-0Yl2Fgs7oBpX1cU6XIw6olBu+p4KOmJGclH4K49WP94=";
+    hash = "sha256-weZ+tZ+BRF3uFbLFiLfIE1K2l8+9bEkxopQ+prceteo=";
   };
 
   build-system = [ hatchling ];

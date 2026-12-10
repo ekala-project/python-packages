@@ -9,20 +9,23 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aio-pika";
-  version = "9.6.2";
+  version = "10.2.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mosquito";
     repo = "aio-pika";
     tag = finalAttrs.version;
-    hash = "sha256-N5MjFIolMRTTn4aV1NskBwonB/8FSuEZETumUrAa02Y=";
+    hash = "sha256-UGYyx6Uu1eLBWEIAzwsS3DvPpcJ5DHWaHKlNpr+qq+Q=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.9.26,<0.10.0" uv_build
+      --replace-fail "uv_build>=0.9.26,<0.12" uv_build
   '';
+
+  # aio-pika 10.x requires aiormq>=7.2.4; aiormq is still at 6.x here.
+  pythonRelaxDeps = [ "aiormq" ];
 
   build-system = [ uv-build ];
 

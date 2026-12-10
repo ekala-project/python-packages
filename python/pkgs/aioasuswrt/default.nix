@@ -1,6 +1,7 @@
 {
   lib,
   asyncssh,
+  bcrypt,
   buildPythonPackage,
   fetchFromGitHub,
   pytest-cov-stub,
@@ -12,19 +13,22 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioasuswrt";
-  version = "1.5.4";
+  version = "2.2.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "kennedyshead";
     repo = "aioasuswrt";
-    tag = "V${finalAttrs.version}";
-    hash = "sha256-tsvtOe3EX/Z7g6Z0MM2npYOTEJoKV9wUbhkhcROILxE=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-vMeVkAx5d/ro/wHvDaAVxZMPmnMYItZZzJnyHsUcXFM=";
   };
 
   build-system = [ setuptools ];
 
-  dependencies = [ asyncssh ];
+  dependencies = [
+    asyncssh
+    bcrypt
+  ];
 
   nativeCheckInputs = [
     pytest-asyncio

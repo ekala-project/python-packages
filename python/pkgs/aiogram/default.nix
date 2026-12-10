@@ -21,14 +21,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiogram";
-  version = "3.31.0";
+  version = "3.34.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aiogram";
     repo = "aiogram";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bW21mt1Vs4nDHopvd/fW7okRVI124CntXOxv1QCFWaY=";
+    hash = "sha256-m6bAKcjuUY0luhhoDMJuQr4vLo5haae4hvmwfJ0Y2vw=";
   };
 
   build-system = [ hatchling ];

@@ -18,14 +18,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "category-encoders";
-  version = "2.10.0";
+  version = "2.12.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "scikit-learn-contrib";
     repo = "category_encoders";
-    tag = finalAttrs.version;
-    hash = "sha256-NMFMVteOW5kGVxw/S1FdMfYM/jQcpxSTQTRzn95bqGE=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-o3532i/huCpvg2FCLI7RwxBTgXX0LraESYzsY9oy6/A=";
   };
 
   build-system = [

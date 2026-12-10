@@ -10,14 +10,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "django-probes";
-  version = "1.8.0";
+  version = "1.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "painless-software";
     repo = "django-probes";
     tag = finalAttrs.version;
-    hash = "sha256-opto5AAUPhEsWbYh7nItUw7qNoUfOFFZ7tw5agWGBSg=";
+    hash = "sha256-6FYrQgAQiKz4bWBpAWRohV+aBpt4NKWhetrifksx9I0=";
   };
 
   build-system = [

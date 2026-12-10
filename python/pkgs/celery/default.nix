@@ -33,14 +33,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "celery";
-  version = "5.6.3";
+  version = "5.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "celery";
     repo = "celery";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5YPM8/AnCSjeDDMQ30kTNjPr6QdlUiqzzBadtmjqoNg=";
+    hash = "sha256-kdtTubITu+Zq/GV+txf7abCBKbsR4UiKPgdte3ckxB4=";
   };
 
   patches = lib.optionals (!withAmqpRepl) [
@@ -48,6 +48,11 @@ buildPythonPackage (finalAttrs: {
   ];
 
   build-system = [ setuptools ];
+
+  pythonRelaxDeps = [
+    "kombu"
+    "python-dateutil"
+  ];
 
   dependencies = [
     billiard

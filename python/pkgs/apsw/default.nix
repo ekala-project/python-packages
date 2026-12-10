@@ -6,25 +6,25 @@
 }:
 
 let
-  sqliteVersion = "3530400";
+  sqliteVersion = "3540100";
   sqliteAmalgamation = fetchurl {
     url = "https://sqlite.org/2026/sqlite-autoconf-${sqliteVersion}.tar.gz";
-    hash = "sha256-DpSDkA6SzV3o/UjRa/kgAUWmH3/VvlQqWsgdipUW65w=";
+    hash = "sha256-km740+q5P79uBgEZASc+7AdrJVlKThza3VDJh/T21k4=";
   };
 in
 
 buildPythonPackage (finalAttrs: {
   pname = "apsw";
-  version = "3.53.4.0";
+  version = "3.54.1.0";
   pyproject = true;
 
   # https://github.com/rogerbinns/apsw/issues/548
   src = fetchurl {
     url = "https://github.com/rogerbinns/apsw/releases/download/${finalAttrs.version}/apsw-${finalAttrs.version}.tar.gz";
-    hash = "sha256-zVn2szMJS6zYArXleW8Xn1/WE2T5HniAdBGbXsZtxGs=";
+    hash = "sha256-BDdfCM8d+AlJ7reZIK0c3eCOYXp/0+VEKkUk7xw/Lsg=";
   };
 
-  # apsw 3.53.4.0 requires SQLite 3.53 which is newer than nixpkgs sqlite;
+  # apsw requires a SQLite version which is newer than nixpkgs sqlite;
   # use the amalgamation so apsw statically compiles the matching SQLite
   postPatch = ''
     tar xf ${sqliteAmalgamation} --strip-components=1 -C . sqlite-autoconf-${sqliteVersion}/sqlite3.c sqlite-autoconf-${sqliteVersion}/sqlite3.h

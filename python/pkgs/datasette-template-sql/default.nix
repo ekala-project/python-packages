@@ -4,22 +4,22 @@
   datasette,
   fetchFromGitHub,
   # build-system
-  setuptools,
+  uv-build,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "datasette-template-sql";
-  version = "1.0.2";
+  version = "1.0.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "simonw";
     repo = "datasette-template-sql";
     tag = finalAttrs.version;
-    hash = "sha256-VmdIEDk3iCBFrTPMm6ud00Z5CWqO0Wk707IQ4oVx5ak=";
+    hash = "sha256-QTuzNYK1ZxmioLttmdDi+s1QccJJZbCz01p+eMX9A6I=";
   };
 
-  build-system = [ setuptools ];
+  build-system = [ uv-build ];
 
   dependencies = [ datasette ];
 

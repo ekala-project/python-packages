@@ -20,19 +20,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bleak";
-  version = "3.0.2";
+  version = "3.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "hbldh";
     repo = "bleak";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-I+nN3/KKF0PC9TO8SULXX1oOGUokYa2tlPVfEJ/0mbY=";
+    hash = "sha256-txoBoCWLDCnmrSpnF+2YDJnKMgYduDj68LLXgq1RNDo=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail 'requires = ["uv_build>=0.10.9,<0.11.0"]' 'requires = ["uv_build"]' \
+      --replace-fail 'requires = ["uv_build>=0.10.9,<0.12.0"]' 'requires = ["uv_build"]' \
       --replace-fail "ignore:Couldn't import C tracer:coverage.exceptions.CoverageWarning" ""
   ''
   # bleak checks BlueZ's version with a call to `bluetoothctl --version`

@@ -27,14 +27,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "confluent-kafka";
-  version = "2.15.0";
+  version = "2.16.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "confluentinc";
     repo = "confluent-kafka-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZKeIHfFSI4o2hXttveS8rclEH3wMkl8wJiy7HFjScww=";
+    hash = "sha256-ehC5EGH5EoA96UeV24OC/78v17L5o3tQ5tS/k0Dbe/g=";
   };
 
   buildInputs = [ rdkafka ];

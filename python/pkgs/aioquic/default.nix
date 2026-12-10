@@ -13,12 +13,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioquic";
-  version = "1.7.2";
+  version = "1.9.2";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-Te98sKaS3BLJlcw5epP0G3jMMLe/B4dpw6O7G6nc82I=";
+    hash = "sha256-utvlErxp9F5SQUFZoFAUDqsPe6P5GqsijlXfpC9AlQQ=";
   };
 
   build-system = [ setuptools ];
@@ -28,13 +28,13 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     certifi
     cryptography
-    # aioquic >= 1.5 requires pylsqpack >= 1.0; only consumer in this repo
+    # aioquic >= 1.8 requires pylsqpack >= 1.1.1; only consumer in this repo
     (pylsqpack.overridePythonAttrs (old: rec {
-      version = "1.1.0";
+      version = "1.1.1";
       src = fetchPypi {
         pname = "pylsqpack";
         inherit version;
-        hash = "sha256-CL8maJPcrtgX1yrBRQaglcl7MJ9orlemlGmdGGZgRQ4=";
+        hash = "sha256-0g2SDMrIqsX/osZfooFrdvbRHEe5sBFFrXhvwjmcGzs=";
       };
     }))
     pyopenssl

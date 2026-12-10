@@ -13,19 +13,17 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bubop";
-  version = "0.2.3";
+  version = "0.2.4a";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bergercookie";
     repo = "bubop";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NXA3UDOkCoj4dm3UO/X0w2Mpx4bw3yFO6oyOzsPgtrU=";
+    hash = "sha256-hVYIT7DjfhpmD903SIqur9/OvVrO2FuH6Kkh1GPDbfw=";
   };
 
-  postPatch = ''
-    # Those versions seems to work with `bubop`.
-  '';
+  pythonRelaxDeps = [ "python-dateutil" ];
 
   build-system = [
     poetry-core

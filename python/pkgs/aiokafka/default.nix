@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiokafka";
-  version = "0.14.0";
+  version = "0.15.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aio-libs";
     repo = "aiokafka";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GkMIaMK6q8S0QcIcSQbiYPXGCLBS6V+rFZd5AYZlKbM=";
+    hash = "sha256-sJ67RwWkm6AyxTFvpRaZrWXRkkRrLB1fHmi6ZhhLtSE=";
   };
 
   build-system = [

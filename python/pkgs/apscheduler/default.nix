@@ -5,19 +5,22 @@
   fetchFromGitHub,
   setuptools_80,
   setuptools-scm,
+  anyio,
+  attrs,
+  tenacity,
   tzlocal,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "apscheduler";
-  version = "3.11.3";
+  version = "4.0.0a6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "agronholm";
     repo = "apscheduler";
     tag = finalAttrs.version;
-    hash = "sha256-a1EeDOMYH9O5tRBQigZSLp6kBPp81+6biI0s0N79Sck=";
+    hash = "sha256-1Gv8Cm0YA6/z2onJu1pSJj0v4lrBLeEfGo+qkJLUwWY=";
   };
 
   postPatch = ''
@@ -30,8 +33,12 @@ buildPythonPackage (finalAttrs: {
   ];
 
   dependencies = [
+    anyio
+    attrs
+    tenacity
     tzlocal
   ];
+
   pythonImportsCheck = [ "apscheduler" ];
 
   meta = {

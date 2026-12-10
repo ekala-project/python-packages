@@ -7,12 +7,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bottle";
-  version = "0.13.4";
+  version = "0.13.5";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-eH54Mn4SsieTjeAiSDM9eIz+RZh+3Kc1+PiOA0csP0c=";
+    hash = "sha256-HBm95Peo7FHXl8wBaGwvQQ19nLppSwAKHpnR+s+dVI8=";
   };
 
   build-system = [ setuptools ];

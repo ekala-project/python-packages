@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-widget-tweaks";
-  version = "1.5.1";
+  version = "1.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jazzband";
     repo = "django-widget-tweaks";
     tag = finalAttrs.version;
-    hash = "sha256-ymjBuNGfndUwQdBU2xnc9CA51oOaEPA+RaAspJMKQ04=";
+    hash = "sha256-lPWUSnp33KUFtmKDA4NucZw+DotUcZMa7V63krhyRBA=";
   };
 
   build-system = [ setuptools-scm ];

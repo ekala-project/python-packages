@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-search-documents";
-  version = "11.5.2";
+  version = "41.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Azure";
     repo = "azure-sdk-for-python";
-    tag = "azure_search_documents_${finalAttrs.version}";
-    hash = "sha256-RcVdqI50lsYed9L6Kz7faNLec1Y9zq685SGnwaEw6Qc=";
+    tag = "azure-mgmt-containerservice_${finalAttrs.version}";
+    hash = "sha256-S+nj8P1kNTOe6cM1hWJpwPQnDliyerJkhhepvqAMnDo=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/sdk/search/azure-search-documents";

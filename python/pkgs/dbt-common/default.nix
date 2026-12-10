@@ -49,6 +49,7 @@ buildPythonPackage (finalAttrs: {
     "isodate"
     "pathspec"
     "protobuf"
+    "python-dateutil"
   ];
 
   dependencies = [

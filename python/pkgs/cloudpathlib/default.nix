@@ -26,14 +26,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cloudpathlib";
-  version = "0.25.0";
+  version = "0.26.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "drivendataorg";
     repo = "cloudpathlib";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HgAqUWvFNv7UKhOfeN6nZaU9NyYCyKYCaSiLWtEJFEw=";
+    hash = "sha256-M6Kc/iawWFnNy1gIGOq+L+JV/v3PaWCCJ6agPfvBCWQ=";
   };
 
   postPatch =
