@@ -11,12 +11,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fontmath";
-  version = "0.10.0";
+  version = "0.11.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-ews5M22D1/wD+53DxmLvfSaywVNVo0xkPRz70D+J+3Q=";
+    hash = "sha256-XYv8Dm6Jj78QPxtsiW3QkO30LeQBOO5B/rX63f2/NNU=";
   };
 
   build-system = [ setuptools ];
