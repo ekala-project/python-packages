@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "dbt-adapters";
-  version = "1.24.6";
+  version = "1.25.0";
   pyproject = true;
 
   # missing tags on GitHub
   src = fetchPypi {
     pname = "dbt_adapters";
     inherit (finalAttrs) version;
-    hash = "sha256-7lhUcBlijJfLwPdp841ypuk/NWnhFwuUSEPMQvnsh+s=";
+    hash = "sha256-EsA1pf74eiFCCo+C+Gtn4qaw/tkh6sew1mWucjVBZic=";
   };
 
   build-system = [ hatchling ];
