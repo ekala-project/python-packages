@@ -8,13 +8,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "configupdater";
-  version = "4.1.1";
+  version = "4.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "configupdater";
     inherit (finalAttrs) version;
-    hash = "sha256-XlY4P9BTZ/QgSp1GvyCxu7iLRSV8uTOTj/b4e8FwV+c=";
+    hash = "sha256-sa5ysJhwNloA/IkGjSM0BOrWW5z5C3XqIZhAj+JLSnY=";
   };
 
   build-system = [
