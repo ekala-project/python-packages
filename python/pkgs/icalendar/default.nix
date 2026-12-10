@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "icalendar";
-  version = "7.3.0";
+  version = "7.3.3";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-e9AByOZIIF4b3lxqW3cJZZjo0Ik9z1d1XGxZdjViATI=";
+    hash = "sha256-gWp0NgrWeck9LB2wCkTTDO9JD0w9jWLk0OQL1dHNUII=";
   };
 
   build-system = [
