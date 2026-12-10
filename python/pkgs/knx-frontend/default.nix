@@ -7,14 +7,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "knx-frontend";
-  version = "2026.9.29.213422";
+  version = "2026.12.3.95500";
   pyproject = true;
 
   # TODO: source build, uses yarn.lock
   src = fetchPypi {
     pname = "knx_frontend";
     inherit (finalAttrs) version;
-    hash = "sha256-BlHcIvAA4DIxITAOGTnFOi/OfiE/ZTuMZ6x9eS7RLow=";
+    hash = "sha256-zFvu7fIc8miwxpiXF+6xmp+ni4I4m4hFv7ZTp2saJTw=";
   };
 
   build-system = [ setuptools ];
