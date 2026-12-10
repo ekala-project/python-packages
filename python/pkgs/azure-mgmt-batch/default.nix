@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-batch";
-  version = "19.0.0";
+  version = "20.0.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_batch";
     inherit (finalAttrs) version;
-    hash = "sha256-J1SD+jlAkzxzwipCtZ0bWwUxkdjwH2wsCa8O71LzGlw=";
+    hash = "sha256-0WP6nGpJy+DfBQhIBHQF8B+tMKY0tMwKRPsfyV55Ygk=";
   };
 
   nativeBuildInputs = [ setuptools ];
