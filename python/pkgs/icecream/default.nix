@@ -15,12 +15,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "icecream";
-  version = "2.2.0";
+  version = "2.3.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-nX8kQYfwChP0rHfRdpkOGH6cJ51srE91SOM4KRrZc0M=";
+    hash = "sha256-X8USssi4WOmy2vMvraM48fDCYV24ouOf1xxjOg3GyQc=";
   };
 
   build-system = [ setuptools ];
