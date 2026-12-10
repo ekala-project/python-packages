@@ -16,12 +16,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "limnoria";
-  version = "2026.10.4";
+  version = "2026.12.4";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-sh6Yasf5kFqWU9/5GdtG3p4nBo+otouHiyxXbN6rfHw=";
+    hash = "sha256-TZxKHcrAHQRFdnMA1E9kHLfBW2yKoJnlHzl3A4pHLZU=";
   };
 
   postPatch = ''
