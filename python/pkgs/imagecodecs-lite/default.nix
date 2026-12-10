@@ -38,6 +38,10 @@ buildPythonPackage (finalAttrs: {
     pytest
   '';
 
+  # 2022.9.26 is a wheel-only, empty deprecation stub that just depends on
+  # imagecodecs; stay on the last real release.
+  passthru.skipBulkUpdate = true;
+
   meta = {
     description = "Block-oriented, in-memory buffer transformation, compression, and decompression functions";
     homepage = "https://www.lfd.uci.edu/~gohlke/";
