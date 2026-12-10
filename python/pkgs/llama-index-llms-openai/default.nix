@@ -9,13 +9,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "llama-index-llms-openai";
-  version = "0.8.3";
+  version = "0.9.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "llama_index_llms_openai";
     inherit (finalAttrs) version;
-    hash = "sha256-onwXT7hnAglYFRPLWSKRUIBD8Qta/qUZhFRQGSGAi6Y=";
+    hash = "sha256-tk3AaA0n3ZkyLDvYG2cMoGOshmVPq7zeOBFSqI5bLlw=";
   };
 
   build-system = [ hatchling ];
