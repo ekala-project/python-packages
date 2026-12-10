@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "maxminddb";
-  version = "3.2.0";
+  version = "3.3.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-0o4Ac/0d1jfIuVlHvIZLViXsqfjy2xU4FF4zsqHNS5I=";
+    hash = "sha256-vw0DGuhTbD8lXbJndxLzKAKjB14ZxWOPs5ho5Dn9jf0=";
   };
 
   build-system = [
