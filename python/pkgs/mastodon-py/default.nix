@@ -20,14 +20,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mastodon-py";
-  version = "2.2.2";
+  version = "2.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "halcy";
     repo = "Mastodon.py";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/1oOouJjCCBCymfl9ps3eMDs099cqRY5f4j2jMKKBfE=";
+    hash = "sha256-6xRGSuGCX169c5jDOu/NXNUkimMp80xNKB1cf51pPZA=";
   };
 
   build-system = [ setuptools ];
