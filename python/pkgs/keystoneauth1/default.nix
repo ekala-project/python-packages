@@ -17,12 +17,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "keystoneauth1";
-  version = "5.18.1";
+  version = "5.20.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-iXD50QPzNcORUTZtcMAB0buZsA1zhF8D1Hgl6Nw1/3g=";
+    hash = "sha256-xypms8hUZgK+j9Hehv3ucTkLSYMYhInP/gSe1x4oN10=";
   };
 
   build-system = [ setuptools ];
