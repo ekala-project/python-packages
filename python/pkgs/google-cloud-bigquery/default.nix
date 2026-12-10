@@ -32,6 +32,8 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ setuptools ];
 
+  pythonRelaxDeps = [ "python-dateutil" ];
+
   dependencies = [
     google-api-core
     google-cloud-bigquery-storage

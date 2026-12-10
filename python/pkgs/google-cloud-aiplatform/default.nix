@@ -19,13 +19,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "google-cloud-aiplatform";
-  version = "2.8.0";
+  version = "2.12.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "google_cloud_aiplatform";
     inherit (finalAttrs) version;
-    hash = "sha256-P1iWYPVOC0AwYwRA0kczsOxcek6c55nMTzjBNzamD28=";
+    hash = "sha256-DstAE4ZMR334ohEDowhpVJAgjJghauVk48hSI7rOOcM=";
   };
 
   build-system = [ setuptools ];
