@@ -12,13 +12,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "google-cloud-bigquery-storage";
-  version = "2.43.0";
+  version = "2.44.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "google_cloud_bigquery_storage";
     inherit (finalAttrs) version;
-    hash = "sha256-YiDsOIpJqEdcGqY+N3jhvnud/e6+WRlR8cxWx5HRPv0=";
+    hash = "sha256-LvOyLk/s02etbQ3FwhZ6Z25pE7eMky+1JZohHgo1pCs=";
   };
 
   build-system = [ setuptools ];
