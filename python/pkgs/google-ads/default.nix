@@ -15,13 +15,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "google-ads";
-  version = "35.0.0";
+  version = "35.2.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "google_ads";
     inherit (finalAttrs) version;
-    hash = "sha256-6uBw3EbiwSEuuDUjE1J7D2Yyz8yJGcBlrD4A35KY3IU=";
+    hash = "sha256-YK8xYkuCaYnB0wtnxBJVFyjxBsSqeE4/tTkC71h4fEM=";
   };
 
   build-system = [ setuptools ];
