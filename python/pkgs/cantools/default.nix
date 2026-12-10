@@ -15,12 +15,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cantools";
-  version = "45.2.0";
+  version = "45.3.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-VdOA9gjEzOC0VSKwXuKjIgX//2y8TEzJo96FrCDtVek=";
+    hash = "sha256-h+O6Lmn4U2oWjbhDjlpgdvWVbV20mR+5kUSAbpACKuI=";
   };
 
   build-system = [
