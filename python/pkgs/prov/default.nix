@@ -12,12 +12,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "prov";
-  version = "3.3.0";
+  version = "3.3.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-mmdbO4X5jFXCq4Ew6RD6gc9KBpQmA9nyqTolnzSNjUc=";
+    hash = "sha256-soB/756/88AX3CdTenUCnifHz86raM3BovyOkqgctFg=";
   };
 
   build-system = [ setuptools ];
