@@ -2,24 +2,23 @@
   lib,
   buildPythonPackage,
   fetchPypi,
-  setuptools,
-  wheel,
+  poetry-core,
   requests,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "oauth2-client";
-  version = "1.4.2";
+  version = "1.4.4";
   pyproject = true;
 
   src = fetchPypi {
-    inherit (finalAttrs) pname version;
-    hash = "sha256-U4GQBEj/Gudi63xlxQEALqxGu1yi9JR3/f6vnplp8oQ=";
+    pname = "oauth2_client";
+    inherit (finalAttrs) version;
+    hash = "sha256-f2Km3Hn/hqqIHHG71Z+G1jinsH68jQm6YOI2E244p3I=";
   };
 
   build-system = [
-    setuptools
-    wheel
+    poetry-core
   ];
 
   dependencies = [
