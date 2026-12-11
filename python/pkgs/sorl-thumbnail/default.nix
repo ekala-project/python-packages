@@ -9,13 +9,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "sorl-thumbnail";
-  version = "13.4.0";
+  version = "13.5.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "sorl_thumbnail";
     inherit (finalAttrs) version;
-    hash = "sha256-nq+nvjxnhbBnUGM6NrIBEQBbfj79pzX3cODuEBkI7Ts=";
+    hash = "sha256-fPN+ZoRJIs9FTQRkAHJ0DerHzkqY2132Ls1bxNnGGTc=";
   };
 
   build-system = [
