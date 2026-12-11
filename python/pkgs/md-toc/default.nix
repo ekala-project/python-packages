@@ -5,22 +5,22 @@
   fpyutils,
   pyfakefs,
   pytestCheckHook,
-  setuptools,
+  hatchling,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "md-toc";
-  version = "9.0.0";
+  version = "9.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "frnmst";
     repo = "md-toc";
     tag = finalAttrs.version;
-    hash = "sha256-YVDFYxxKMKOrHyymewLTTkmBgg6YVqWou4hTKHJmbOg=";
+    hash = "sha256-dgbAAaQDxeOkJV+XI9ZTaHPhrLUrm7v5zFr9LVT48ow=";
   };
 
-  nativeBuildInputs = [ setuptools ];
+  build-system = [ hatchling ];
 
   dependencies = [ fpyutils ];
 
@@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
 
   # Only run the real unit-test module; the over-broad glob also collected
   # md_toc/tests/fuzzer.py, which imports the unpackaged `atheris` engine.
-  # https://github.com/frnmst/md-toc/blob/9.0.0/md_toc/tests/fuzzer.py#L22
+  # https://github.com/frnmst/md-toc/blob/9.1.0/md_toc/tests/fuzzer.py#L22
   enabledTestPaths = [ "md_toc/tests/tests.py" ];
 
   pythonImportsCheck = [ "md_toc" ];
