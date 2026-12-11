@@ -1,17 +1,15 @@
-diff --git a/piptools/scripts/compile.py b/piptools/scripts/compile.py
-index 195faa7..3e69437 100755
 --- a/piptools/scripts/compile.py
 +++ b/piptools/scripts/compile.py
-@@ -9,7 +9,7 @@ from pathlib import Path
- from typing import IO, Any, BinaryIO, cast
-
+@@ -8,7 +8,7 @@
+ from pathlib import Path
+ 
  import click
 -from build import BuildBackendException
 +from build import BuildException
- from click.utils import LazyFile, safecall
  from pip._internal.req import InstallRequirement
- from pip._internal.req.constructors import install_req_from_line
-@@ -369,6 +369,6 @@ def cli(
+ from pip._internal.utils.misc import redact_auth_from_url
+ 
+@@ -397,7 +397,7 @@
                      isolated=build_isolation,
                      quiet=log.verbosity <= 0,
                  )
