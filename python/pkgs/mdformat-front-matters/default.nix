@@ -19,14 +19,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mdformat-front-matters";
-  version = "2.0.0";
+  version = "2.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "kyleking";
     repo = "mdformat-front-matters";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nfthUgOmKI57d+xLMmzveYPugzvvwkIzA//+CgvJGRw=";
+    hash = "sha256-96rvYVH6st89O2FX9uhrNz/i8NFCINRuy8barF8dIzA=";
   };
 
   postPatch = ''
