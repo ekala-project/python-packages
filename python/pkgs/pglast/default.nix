@@ -9,7 +9,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pglast";
-  version = "7.13";
+  version = "8.9";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -17,13 +17,11 @@ buildPythonPackage (finalAttrs: {
     repo = "pglast";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-q5QiP8UPQQnG2Ehgj9hngXnhCKvZyCy8mKA0rzWM7EY=";
+    hash = "sha256-pqKwN/fCHp2E0dQSXJtBfL6MaoG6WBUwmq7n00Hjr0c=";
   };
 
   postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail cython==3.2.3 cython \
-      --replace-fail setuptools==80.9.0 setuptools
+    sed -i -E 's/"(cython|setuptools)==[^"]*"/"\1"/' pyproject.toml
   '';
 
   build-system = [
