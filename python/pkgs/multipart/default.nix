@@ -7,12 +7,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "multipart";
-  version = "2.0.1";
+  version = "2.0.2";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-Xf6nzkJg4QqeYgNpRJ59QcJpqU4ZLbnqSvGgBZzd03A=";
+    hash = "sha256-S/SJQ5tbl9fhtGlKDXsTF5ZXwjxIF4vmxeTNPF0SvU4=";
   };
 
   build-system = [ flit-core ];
