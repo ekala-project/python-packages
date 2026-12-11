@@ -1,45 +1,45 @@
 {
   lib,
+  pkgs,
   buildPythonPackage,
   fetchFromGitLab,
-  replaceVars,
-  graphviz,
   setuptools,
   markdown,
+  mkdocs,
+  pyyaml,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "mkdocs-graphviz";
-  version = "1.5";
+  version = "2.0.2";
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "rod2ik";
     repo = "mkdocs-graphviz";
-    tag = finalAttrs.version;
-    hash = "sha256-5pc5RpOrDSONZcgIQMNsVxYwFyJ+PMcIt0GXDxCEyOg=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-6s7lpH28wapxm+EHdjOAZzbm2fjVi0GA32CnWvyy6+I=";
   };
 
-  patches = [
-    # Replace the path to the `graphviz` commands to use the one provided by Nixpkgs.
-    (replaceVars ./replace-path-to-dot.patch {
-      command = "\"${graphviz}/bin/\" + command";
-    })
-  ];
+  # Use the `dot` binary provided by Nixpkgs.
+  postPatch = ''
+    substituteInPlace src/mkdocs_graphviz/renderer.py \
+      --replace-fail 'args = ["dot",' 'args = ["${lib.getExe' pkgs.graphviz "dot"}",'
+  '';
 
   build-system = [ setuptools ];
 
   dependencies = [
     markdown
+    mkdocs
+    pyyaml
   ];
 
   pythonImportsCheck = [ "mkdocs_graphviz" ];
 
-  # Tests are not available in the source code.
-
   meta = {
     description = "Configurable Python markdown extension for graphviz and Mkdocs";
     homepage = "https://gitlab.com/rod2ik/mkdocs-graphviz";
-    license = lib.licenses.gpl3Only;
+    license = lib.licenses.gpl3Plus;
   };
 })
