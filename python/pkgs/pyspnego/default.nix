@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyspnego";
-  version = "0.12.4";
+  version = "0.13.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-rLMU1spcnOh5lLHuu+LYtofg1WT51lCzBq+0yPnC/9U=";
+    hash = "sha256-PO77pATx6GHQvFscSrZQoC0Fx0/dzcJg1CTqvy41H/o=";
   };
 
   build-system = [ setuptools ];
