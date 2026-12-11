@@ -11,12 +11,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "qbittorrent_api";
-  version = "2026.10.1";
+  version = "2026.11.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-cKZqvzgRcCViQOGIyCVjSEn9AusuxAv24Vei349dSEs=";
+    hash = "sha256-3KByc9QLjKsTkyDOA/BsfIefgTWeJXj4nrkac22/FNg=";
   };
 
   build-system = [
