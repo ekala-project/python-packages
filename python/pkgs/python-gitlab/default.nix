@@ -9,13 +9,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-gitlab";
-  version = "8.6.0";
+  version = "9.0.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "python_gitlab";
     inherit (finalAttrs) version;
-    hash = "sha256-0WAhZPtYqygM7vRg+vAVzsbn2Duy2cuuRLpEittVaO8=";
+    hash = "sha256-5JTTtyfPbKSjmOZbcSK4Z8dpu9LQoq5dy+MzFRHFjII=";
   };
 
   build-system = [ setuptools ];
