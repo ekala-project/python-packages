@@ -23,14 +23,14 @@ in
 
 buildPythonPackage (finalAttrs: {
   pname = "pytest-codspeed";
-  version = "5.0.3";
+  version = "5.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "CodSpeedHQ";
     repo = "pytest-codspeed";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qlv7iCT1q/U8fWbXGYQyw2mcR7GS9w41FlRQvRxnHh8=";
+    hash = "sha256-QrhWAS99Jcdew8exWt1A02tu4sEWP9iyq1HMaTe+04g=";
   };
 
   postPatch = ''
