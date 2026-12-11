@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pytest_check";
-  version = "3.0.3";
+  version = "3.2.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-4qqQtni2ouD0K1/gNAUcmGdFDJmz5hOTBwpOSAwyulc=";
+    hash = "sha256-/6vETA35o/6F5Ysr0FiVZ30qnAoyKY4WtrmwEDz5w8M=";
   };
 
   build-system = [ hatchling ];
