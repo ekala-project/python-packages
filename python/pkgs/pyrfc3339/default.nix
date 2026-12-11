@@ -9,12 +9,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyrfc3339";
-  version = "2.1.1";
+  version = "2.1.2";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-sUTWOBm9TB6/nLV+EvTLpWf88j1ujy+Cm6nHgQ6kuVE=";
+    hash = "sha256-h6jIVn2pa2GOVgTpqem/bqqpz2dhgbeO22PSmgDxEPk=";
   };
 
   build-system = [
