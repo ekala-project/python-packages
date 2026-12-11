@@ -8,13 +8,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-engineio";
-  version = "4.15.1";
+  version = "4.15.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "python_engineio";
     inherit (finalAttrs) version;
-    hash = "sha256-GkEueYqQxk+r57IHmJOa5tSgPzTaijPVoholqLu8NhI=";
+    hash = "sha256-4OPlIpzAyqWGqXCZww7ppUdFi0665GNfcqbhccgqtJE=";
   };
 
   build-system = [ setuptools ];
