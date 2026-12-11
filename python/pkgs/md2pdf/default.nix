@@ -18,17 +18,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "md2pdf";
-  version = "3.1.1";
+  version = "5.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jmaupetit";
     repo = "md2pdf";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EZIiuyy2FhHgpCh95/KbYfQpxyPQfDHnB/Q5yo2xVac=";
+    hash = "sha256-Q6RZ1eKKhraDJnOqRuK9fCSIIRxeFYZKecGx+ehbziU=";
   };
 
   build-system = [ hatchling ];
+
+  # md2pdf only uses weasyprint's stable HTML/CSS API
+  pythonRelaxDeps = [ "weasyprint" ];
 
   dependencies = [
     jinja2
