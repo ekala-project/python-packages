@@ -11,13 +11,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pkg-about";
-  version = "2.5.1";
+  version = "2.5.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "pkg_about";
     inherit (finalAttrs) version;
-    hash = "sha256-TvtV6p2+F2vWMdaIRJMHm8rPske1hXaP1haEG5ufLBA=";
+    hash = "sha256-fAIeOGKHbqeGJLu+cW4oCIBPDgpJy5lXC3D4Kbw7Ia0=";
   };
 
   # Unnecessarily requires the newest versions available for these
