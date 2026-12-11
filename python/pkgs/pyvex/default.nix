@@ -12,12 +12,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyvex";
-  version = "10.0.6";
+  version = "10.0.8";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-1ilB61Fb/9yQ+oUjgaNtZE/SIW/YogWVVhhLPRumk8g=";
+    hash = "sha256-B9SAbUxLr/mb9q/x8dAoqtvEgBVAn/7/wpwWFFr2mOY=";
   };
 
   build-system = [
