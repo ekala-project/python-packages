@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pytest-httpserver";
-  version = "1.1.5";
+  version = "1.2.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "csernazs";
     repo = "pytest-httpserver";
     tag = finalAttrs.version;
-    hash = "sha256-6GU7LwCy5BacgdT1owrzN1NYazRE4zHSVl4hxPhrYSo=";
+    hash = "sha256-1KU+mEZLeR4VEAkgeXHFpLa9MTdJxDbH2kUpOwRX1G4=";
   };
 
   nativeBuildInputs = [ poetry-core ];
