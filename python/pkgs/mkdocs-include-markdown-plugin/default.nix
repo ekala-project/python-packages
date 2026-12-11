@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mkdocs-include-markdown-plugin";
-  version = "7.3.1";
+  version = "7.3.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "mkdocs_include_markdown_plugin";
     inherit (finalAttrs) version;
-    hash = "sha256-1h8NUANRcbpFJKw2z1UilXfntiv7LSOgudszl/WdP3E=";
+    hash = "sha256-1q2on841RqH8JzUOepMi87SzsVEWZjsm+pS5ZAFmwGo=";
   };
 
   build-system = [
