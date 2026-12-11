@@ -2,7 +2,6 @@
   lib,
   buildPythonPackage,
   fetchPypi,
-  fetchpatch,
   # build-system
   setuptools,
   webtest,
@@ -12,24 +11,16 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyramid-mako";
-  version = "1.1.0";
+  version = "1.2";
   pyproject = true;
 
   src = fetchPypi {
-    inherit (finalAttrs) pname version;
-    sha256 = "0066c863441f1c3ddea60cee1ccc50d00a91a317a8052ca44131da1a12a840e2";
+    pname = "pyramid_mako";
+    inherit (finalAttrs) version;
+    sha256 = "sha256-6cjaVaIjXQrNhcSTAbHJ3d4iXQv1Ovz4gKCNhEEl7B4=";
   };
 
   build-system = [ setuptools ];
-
-  patches = [
-    # Fix tests with pyramid >= 2.0
-    # https://github.com/Pylons/pyramid_mako/pull/54
-    (fetchpatch {
-      url = "https://github.com/Pylons/pyramid_mako/commit/c0f9e7e0146a7f94e35a9401b1519ac8b7765f5b.patch";
-      sha256 = "15swfm0a07bdl32s85426rmjh72jwfasjcrl849ppg035z75q9fx";
-    })
-  ];
 
   buildInputs = [ webtest ];
   dependencies = [
