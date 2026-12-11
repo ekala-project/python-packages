@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  flit-core,
+  uv-build,
   mdformat,
   mdit-py-plugins,
   pytestCheckHook,
@@ -10,17 +10,17 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mdformat-admon";
-  version = "2.1.1";
+  version = "2.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "KyleKing";
     repo = "mdformat-admon";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-y0TNyje2OXBY4oo9kBePlqSZAU36vbQQKZUPm/u6DAc=";
+    hash = "sha256-ATF339amkQ5KxtPc+7vlBpNhiS9lJbQozgc0ZRqNrXw=";
   };
 
-  nativeBuildInputs = [ flit-core ];
+  build-system = [ uv-build ];
 
   dependencies = [
     mdformat
