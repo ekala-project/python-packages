@@ -7,17 +7,17 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "roman";
-  version = "5.2";
+  version = "5.3.post0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-J1/p9GKQ99D/rqHDMlG5K45GOs4jZgUIzu9SLnWHy28=";
+    hash = "sha256-3ugPMRZBYCs1YvBpPxWld+o4eiTHJGBQJamroLwdxvc=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail '"setuptools >= 78.1.1,< 81"' '"setuptools"'
+      --replace-fail '"setuptools >= 78.1.1,< 82"' '"setuptools"'
   '';
 
   build-system = [ setuptools ];
@@ -27,6 +27,6 @@ buildPythonPackage (finalAttrs: {
   meta = {
     description = "Integer to Roman numerals converter";
     homepage = "https://pypi.org/project/roman/";
-    license = lib.licenses.psfl;
+    license = lib.licenses.zpl21;
   };
 })
