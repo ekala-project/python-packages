@@ -9,13 +9,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "oslo-context";
-  version = "6.5.0";
+  version = "6.6.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) version;
     pname = "oslo_context";
-    hash = "sha256-fh+wPGqXFnlZ832TAwAVTg7oN+zbhXmMK76IeLVsqq8=";
+    hash = "sha256-Vih0aa11gZqb7d/OF7xCUP7j8OlJhC+e5FpwcYzDFV8=";
   };
 
   postPatch = ''
