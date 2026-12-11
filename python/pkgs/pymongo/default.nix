@@ -14,13 +14,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pymongo";
-  version = "4.19.0";
+  version = "4.20.2";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) version;
     pname = "pymongo";
-    hash = "sha256-PFEN08XZs5LTszu10qWUdYrP6PAm/KZUJT+UfOCvnUA=";
+    hash = "sha256-tkB8EVF22a72RZRjC4956hDYonLcLfWGsVhTTX4VLhY=";
   };
 
   build-system = [
