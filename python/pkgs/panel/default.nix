@@ -21,7 +21,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "panel";
-  version = "1.10.0";
+  version = "1.11.2";
 
   format = "wheel";
 
@@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
   src = fetchPypi {
     inherit (finalAttrs) pname version;
     format = "wheel";
-    hash = "sha256-Fcnyu1hWep42oiOWyzh3bfd+sMxSzZqZzrt4QksDY8A=";
+    hash = "sha256-cPhdh6mZJ76reoRJR0Ys4C2+ZBzA6vrO1o5Qbla0K/U=";
     dist = "py3";
     python = "py3";
   };
