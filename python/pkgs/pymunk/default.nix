@@ -9,12 +9,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pymunk";
-  version = "7.3.1";
+  version = "7.4.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-028QrHg1W19HmNWxfjIQChoSMCWLHzcAj3eOznLdtxk=";
+    hash = "sha256-VcrjPGBSPpEgrJAEoHTqRyrzb3oL5yvE9Lk7JXh8Vok=";
   };
 
   nativeBuildInputs = [ cffi ];
