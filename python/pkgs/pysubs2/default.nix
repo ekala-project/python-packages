@@ -2,22 +2,22 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  setuptools,
+  hatchling,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pysubs2";
-  version = "1.8.0";
+  version = "1.9.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tkarabela";
     repo = "pysubs2";
     tag = finalAttrs.version;
-    hash = "sha256-fKSb7MfBHGft8Tp6excjfkVXKnHRER11X0QxbR1zD4I=";
+    hash = "sha256-C5bgL6wXAOVy/XinkPEGRhc81eCojhyWMXcOolsiNh4=";
   };
 
-  nativeBuildInputs = [ setuptools ];
+  build-system = [ hatchling ];
 
   pythonImportsCheck = [ "pysubs2" ];
 
