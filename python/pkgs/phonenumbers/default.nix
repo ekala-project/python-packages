@@ -7,12 +7,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "phonenumbers";
-  version = "9.0.43";
+  version = "9.0.45";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-1OUIq4AMPlziGbFL4znes9VaCrga+C/qRHSfyr0B6Qg=";
+    hash = "sha256-ll3m/fEPX28ieBVK1GFxMgT3Xhl/n6gkRxDFKAikh5Q=";
   };
 
   build-system = [ setuptools ];
