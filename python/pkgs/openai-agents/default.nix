@@ -15,13 +15,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "openai-agents";
-  version = "0.24.0";
+  version = "0.27.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) version;
     pname = "openai_agents";
-    hash = "sha256-S0soX0/tgf3xtKxCapEBZY2c0ptPsaru4Y9jm3fnBOM=";
+    hash = "sha256-AVbNso82Owl7E/yXUyMybTn6FcEDDHtdD70BQN8YnsM=";
   };
 
   build-system = [
