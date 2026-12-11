@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pg8000";
-  version = "1.31.6";
+  version = "1.31.8";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-VTskAlbUstjwrSryjQffH5mAJH90rJjSwrVzdi7B/xs=";
+    hash = "sha256-FXCK9zbJTzlJWVs0ABr/tjt+OxaP+TPQGfvE4FgtutM=";
   };
 
   build-system = [
