@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pytest-asyncio";
-  version = "1.4.0"; # N.B.: when updating, tests bleak and aioesphomeapi tests
+  version = "1.5.0"; # N.B.: when updating, tests bleak and aioesphomeapi tests
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pytest-dev";
     repo = "pytest-asyncio";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MuTLCRHCuD9TwJkMiFIC5Xv5Xz6NL8j4JZpW8BA45SI=";
+    hash = "sha256-np9SwI2s6GWQjRCXbB6O7iOAOwYFwq7YqKDVU4n6abk=";
   };
 
   outputs = [
