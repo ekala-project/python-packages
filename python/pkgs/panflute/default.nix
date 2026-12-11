@@ -9,12 +9,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "panflute";
-  version = "2.3.1";
+  version = "3.0.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-XxvQKjTvOYLuAl7FtY+zpu7fwx2ZS4rjnY3JkVotjx8=";
+    hash = "sha256-eTNTihdE9DS+LYimKE3cxlNkKqL00fgTalb2Pcslryo=";
   };
 
   build-system = [ setuptools ];
