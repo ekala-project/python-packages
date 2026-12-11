@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pdf2image";
-  version = "1.17.0";
+  version = "1.17.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-6qlZvBFrQg3X7EFfyuSbmBAN2j3RjNL9+obQnxEvbVc=";
+    hash = "sha256-i3hAGlU295TaZmofQAK+/C1YmL1MFLgZoFzKFoZUJcg=";
   };
 
   build-system = [ setuptools ];
