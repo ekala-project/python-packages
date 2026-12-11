@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "partial-json-parser";
-  version = "0.2.1.post1";
+  version = "0.2.1.1.post7";
   pyproject = true;
 
   src = fetchPypi {
     pname = "partial_json_parser";
     inherit (finalAttrs) version;
-    hash = "sha256-4W+GStbixThNOpF5WYm0e4Uyk5cxh2oyO8qsiX32ixI=";
+    hash = "sha256-hlkOG6a8tnOaLfwX0jI/Aoy1iE9MbOI9s3aZkTLJqSI=";
   };
 
   build-system = [ pdm-backend ];
