@@ -3,22 +3,29 @@
   buildPythonPackage,
   fetchFromGitHub,
   setuptools,
+  packaging,
+  pip,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pipcl";
-  version = "11";
+  version = "13";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ArtifexSoftware";
     repo = "pipcl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Gefz+BUWojruztnb1zEJWqBNU3HzdPjl/pw9lce+R7Y=";
+    hash = "sha256-QL55Jglm/QUAEp4J8nma0oBq5hJRMp8nOAtNxis5j4c=";
   };
 
   build-system = [
     setuptools
+  ];
+
+  dependencies = [
+    packaging
+    pip
   ];
 
   pythonImportsCheck = [
