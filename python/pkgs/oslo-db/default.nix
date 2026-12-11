@@ -17,13 +17,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "oslo-db";
-  version = "18.1.1";
+  version = "18.2.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "oslo_db";
     inherit (finalAttrs) version;
-    hash = "sha256-Ujm6BZuUw4HGG1q+YHrc0V6u6N8RXerduKNtyzZuRPo=";
+    hash = "sha256-JA92it9tdqNAK4hkLiV6QCkbIFqb3k7gwSuHfW6z2Gk=";
   };
 
   build-system = [
