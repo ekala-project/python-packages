@@ -14,13 +14,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "oslo-config";
-  version = "10.8.0";
+  version = "10.8.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "oslo_config";
     inherit (finalAttrs) version;
-    hash = "sha256-ziQ+x6SU5DHcemrFqgbN9a03EQ7gSHb1BeDiOH1UPuo=";
+    hash = "sha256-ULT3GYd53nCNE4nrFhIav/5fYLJFJxeyU9D8V8X+vZ0=";
   };
 
   postPatch = ''
