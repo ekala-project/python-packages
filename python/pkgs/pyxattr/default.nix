@@ -9,12 +9,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyxattr";
-  version = "0.8.1";
+  version = "0.9.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-SMV47PjqC9Q1GxdSRw4wGpCjdhx8IfAPlT3PbW+m7lo=";
+    hash = "sha256-nkWfkSaLyX2qbM1J8/ls/RGJ5S0HLMpmy2hca989dRY=";
   };
 
   build-system = [ setuptools ];
