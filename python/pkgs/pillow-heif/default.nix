@@ -31,14 +31,14 @@ in
 
 buildPythonPackage (finalAttrs: {
   pname = "pillow-heif";
-  version = "1.7.0";
+  version = "1.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bigcat88";
     repo = "pillow_heif";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OATq+z6lQLEYh3tFCcW5WRTdAFrjjnZ4yNig8NPiUTM=";
+    hash = "sha256-2UrxNbJ9P3bm1LVzfE6sErOBh2k37SjQdNfd2+OPYjE=";
   };
 
   postPatch = ''
