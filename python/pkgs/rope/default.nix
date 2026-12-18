@@ -7,12 +7,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "rope";
-  version = "1.15.2";
+  version = "1.16.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-fOMEqoY1DZRUUztoF9DHwBMBsKT601bYNytdd981dW8=";
+    hash = "sha256-OWiW/oL1jA86+OiGRhvnfmV0bkNlvMDPz+JafABxWKI=";
   };
 
   build-system = [ setuptools ];

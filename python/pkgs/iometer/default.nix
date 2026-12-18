@@ -13,12 +13,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "iometer";
-  version = "1.0.2";
+  version = "1.0.3";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-Go3C3Nmo9vVATZmdWM9GPG0PbfqHHhB9fUel38UgD98=";
+    hash = "sha256-m1nUt80G+OPuoQEpDVF35LsENxlzHRYrZrH2j66jbZI=";
   };
 
   build-system = [ poetry-core ];

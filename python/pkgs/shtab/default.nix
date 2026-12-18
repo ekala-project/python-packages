@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "shtab";
-  version = "1.13.0";
+  version = "1.14.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-Clvp16srRUnpo4JSq81ez17GgT7NgMawb6hRv/VaUIU=";
+    hash = "sha256-sF02uD9KyIh++uScci9P6qW1UpxwDDZWRu14l1zt0Xs=";
   };
 
   build-system = [

@@ -9,12 +9,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pylibacl";
-  version = "0.7.3";
+  version = "0.8.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-nZ/7WA4MWC1d5ZgIf3X2lARYsjgQxhVSkUPGGxcr+SI=";
+    hash = "sha256-zawRMbGiO1+MBlJckXOWeugxEyObGjyGQE31KudMsC0=";
   };
 
   build-system = [ setuptools ];

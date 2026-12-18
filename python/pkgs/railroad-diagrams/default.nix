@@ -3,19 +3,23 @@
   fetchPypi,
   buildPythonPackage,
   setuptools,
+  kdl-py,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "railroad-diagrams";
-  version = "3.0.1";
+  version = "4.0.0";
   pyproject = true;
 
   src = fetchPypi {
-    inherit (finalAttrs) pname version;
-    hash = "sha256-qRMyuskAyzw2czH6m2mfCJe8+GtyZPZUWGdd9DDQTOM=";
+    pname = "railroad_diagrams";
+    inherit (finalAttrs) version;
+    hash = "sha256-XHeQtehvTMPRKFWM3wYVdnWLPBR4u+9ZfzdCozQCZAA=";
   };
 
   build-system = [ setuptools ];
+
+  dependencies = [ kdl-py ];
 
   pythonImportsCheck = [ "railroad" ];
 

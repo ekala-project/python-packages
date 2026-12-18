@@ -16,13 +16,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "google-cloud-pubsub";
-  version = "2.43.0";
+  version = "2.44.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "google_cloud_pubsub";
     inherit (finalAttrs) version;
-    hash = "sha256-mg4Bh2Ak7NXhAaPEHNZ/pQ7wxOOapW9TuBUkWZ+Q40Y=";
+    hash = "sha256-zFnJozGIy9l1csfjsKCVIX3UJ1a3c5zBj5+h8UrXnyw=";
   };
 
   build-system = [ setuptools ];

@@ -7,12 +7,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pika";
-  version = "1.4.4";
+  version = "1.5.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-jPyLM6XLFuczvWDP/KlzLA0ddh7NgKifNO198s041tY=";
+    hash = "sha256-2lPQmmg7z4AuA91v4cyAfTMXRwTt0nrZRYkIt+6JwdU=";
   };
 
   build-system = [ setuptools ];

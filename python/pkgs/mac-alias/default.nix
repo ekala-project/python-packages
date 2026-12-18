@@ -3,24 +3,30 @@
   buildPythonPackage,
   fetchPypi,
   setuptools,
+  setuptools-scm,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "mac-alias";
-  version = "2.2.3";
+  version = "2.2.4";
   pyproject = true;
 
   src = fetchPypi {
     pname = "mac_alias";
     inherit (finalAttrs) version;
-    hash = "sha256-HH+jZ2h9ZpefLOTRqLJxbPHJ+4EXQcqzzzyjVlVcK+s=";
+    hash = "sha256-pQWh0/W3wJGdt7mkm8wNC60ldRiQNCBqwuxyK5rNOZk=";
   };
 
   postPatch = ''
-    substituteInPlace pyproject.toml --replace-fail "setuptools==80.9.0" "setuptools"
+    substituteInPlace pyproject.toml \
+      --replace-fail '"setuptools==84.2.1"' '"setuptools"' \
+      --replace-fail '"setuptools_scm==10.3.4"' '"setuptools_scm"'
   '';
 
-  nativeBuildInputs = [ setuptools ];
+  build-system = [
+    setuptools
+    setuptools-scm
+  ];
 
   # pypi package does not include tests;
   # tests anyway require admin privileges to succeed

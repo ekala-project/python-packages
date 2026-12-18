@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mdformat-frontmatter";
-  version = "2.1.2";
+  version = "2.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "butler54";
     repo = "mdformat-frontmatter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AnSEaEbXm4n7FLwM/z/bv1k9EGSc02qF9lWehRSf3V4=";
+    hash = "sha256-RsHXvrNNlNpLcxl6SZFOK1YXtu7AsUh4+rapvf0dEsI=";
   };
 
   build-system = [ hatchling ];

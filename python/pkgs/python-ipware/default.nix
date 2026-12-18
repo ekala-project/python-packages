@@ -3,20 +3,24 @@
   buildPythonPackage,
   fetchPypi,
   hatchling,
+  hatch-fancy-pypi-readme,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "python-ipware";
-  version = "4.1.1";
+  version = "5.0.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "python_ipware";
     inherit (finalAttrs) version;
-    hash = "sha256-/WECBY50wpEStDdviruucYhSyV+N5pZYAd6IypeA0i8=";
+    hash = "sha256-e/xDuQ+BspQs71hu/ESRy8XE6Nh4HlaKRh6eg0Ln1oM=";
   };
 
-  build-system = [ hatchling ];
+  build-system = [
+    hatchling
+    hatch-fancy-pypi-readme
+  ];
 
   pythonImportsCheck = [ "python_ipware" ];
 

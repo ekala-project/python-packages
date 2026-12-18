@@ -9,13 +9,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "llama-index-node-parser-docling";
-  version = "0.5.0";
+  version = "0.6.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "llama_index_node_parser_docling";
     inherit (finalAttrs) version;
-    hash = "sha256-4xp1UKDaZn/wFjGTHjaKr5e3AGm7Ce19pDZkaMIT8H8=";
+    hash = "sha256-OOydqIQnD3prz+MLP0ON97ozXc45wtkKWYqQmbpLgMI=";
   };
 
   build-system = [ hatchling ];

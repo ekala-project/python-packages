@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "guessit";
-  version = "4.5.1";
+  version = "4.5.5";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-3wnyvW9Ksk63lgQiKSzCMyvnvX0zj/FFEbnRF0p444M=";
+    hash = "sha256-/h1qOIHRtfS8O0USV/zHtAX6WvlHhfdpa1RONgx5Nos=";
   };
 
   build-system = [ hatchling ];

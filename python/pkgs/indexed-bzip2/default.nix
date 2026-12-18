@@ -4,28 +4,30 @@
   cython,
   fetchPypi,
   setuptools,
+  wheel,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "indexed_bzip2";
-  version = "1.7.0";
+  version = "2.0.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-P8347fXYRsF9cgDAJNRHWBoHI7VXRtb9zGEIVqwz1Cs=";
+    hash = "sha256-25aYAD2K92DM+31HCNQ1gszMC/wibOghjxzR3nUlyoY=";
   };
 
-  # Upstream pins setuptools < 72 and cython < 3.1 for issues not affecting us
+  # Upstream pins setuptools < 81 and cython ~= 3.0 for issues not affecting us
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail '"setuptools >= 61.2, < 72"' '"setuptools >= 61.2"' \
-      --replace-fail '"cython >= 0.29.24, < 3.1"' '"cython >= 0.29.24"'
+      --replace-fail '"setuptools >= 61.2, < 81"' '"setuptools >= 61.2"' \
+      --replace-fail '"cython ~= 3.0"' '"cython >= 3.0"'
   '';
 
-  nativeBuildInputs = [
+  build-system = [
     cython
     setuptools
+    wheel
   ];
 
   # has no tests

@@ -13,13 +13,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "setuptools-rust";
-  version = "1.13.0";
+  version = "1.14.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "setuptools_rust";
     inherit (finalAttrs) version;
-    hash = "sha256-8q/PS67uaJkQzknPqKrU4IzOcvQXRJvMMokbhmT9xyY=";
+    hash = "sha256-UGvPpEMd/chktmniVMVXPjCa3OMIArLEGnNoBNBFATU=";
   };
 
   build-system = [

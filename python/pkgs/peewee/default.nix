@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "peewee";
-  version = "4.5.1";
+  version = "4.5.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "coleifer";
     repo = "peewee";
     tag = finalAttrs.version;
-    hash = "sha256-VT0WBsTs+mSMeJGwDEFQQrtYLsU3q9UlqxOoZiNYSr0=";
+    hash = "sha256-hBZITssTdjXg8zqJfvhyI7aHoPKYxnJ0E8AHHrrncT4=";
   };
 
   build-system = [ setuptools ];

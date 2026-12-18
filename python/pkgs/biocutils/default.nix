@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "biocutils";
-  version = "0.5.1";
+  version = "0.5.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "BiocPy";
     repo = "BiocUtils";
     tag = finalAttrs.version;
-    hash = "sha256-oPJEi8yoSlghiNkS4IWYMg2YfmGo0etiAsJ8YRq+jMM=";
+    hash = "sha256-RcGRU8LLM5nWdUhxJ1Oijj74T8p9r29H3lQ+D+CLIsg=";
   };
 
   build-system = [

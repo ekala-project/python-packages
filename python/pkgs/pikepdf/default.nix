@@ -18,7 +18,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pikepdf";
-  version = "10.12.0";
+  version = "10.18.4";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -28,7 +28,7 @@ buildPythonPackage (finalAttrs: {
     postFetch = ''
       rm "$out/.git_archival.txt"
     '';
-    hash = "sha256-xP5LAkpAGUTf7mzmWgFHp/VuPkEHlFdPu2jXLOhw6VI=";
+    hash = "sha256-X2M9ph3UbdrAvIxW2nec2PIbFQzPESvNLZgtIMsl/K4=";
   };
 
   patches = [

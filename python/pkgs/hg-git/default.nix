@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "hg-git";
-  version = "1.2.0";
+  version = "1.3.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "hg_git";
     inherit (finalAttrs) version;
-    hash = "sha256-Pr+rNkqBubVlsQCyqd5mdr8D357FzSd3Kuz5EWeez8M=";
+    hash = "sha256-Xz/yenGmQuYUTQfGI862t889XK2SS2nTMKQUeXl9feo=";
   };
 
   build-system = [
@@ -28,13 +28,6 @@ buildPythonPackage (finalAttrs: {
     dulwich
     mercurial
   ];
-
-  # the dulwich version we are using is ahead of the one used upstream by hg-git.
-  # the build was failing because it could not import 'ANNOTATED_TAG_SUFFIX' from
-  # 'dulwich.refs'.
-  patches = [ ./dulwich_ANNOTATED_TAG_SUFFIX_renamed.patch ];
-
-  pythonRelaxDeps = [ "dulwich" ];
 
   pythonImportsCheck = [ "hggit" ];
 

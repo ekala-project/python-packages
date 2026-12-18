@@ -24,13 +24,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "llama-cloud";
-  version = "2.19.0";
+  version = "2.21.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "llama_cloud";
     inherit (finalAttrs) version;
-    hash = "sha256-F82UVRHD9rwvZNc+xeoksx7X0kAbSQJqlNfQK5LF+/U=";
+    hash = "sha256-jBurojYlbbWK9Swy8xh4mFS/9wTkC0rneBAXvBQxD04=";
   };
 
   postPatch = ''

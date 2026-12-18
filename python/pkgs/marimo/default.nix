@@ -29,13 +29,13 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "marimo";
-  version = "0.25.2";
+  version = "0.26.1";
   pyproject = true;
 
   # The github archive does not include the static assets
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-PPo4rITGZiXh98t9yBpB69WSJEAA/+N+/7KKkXZQVrA=";
+    hash = "sha256-XCQB5HO4SXV5wdTI/48Y23zQ8ENPTRHg30wB9lh3ndY=";
   };
 
   build-system = [ uv-build ];

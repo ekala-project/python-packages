@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyotp";
-  version = "2.10.0";
+  version = "2.12.4";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-0B6XA0Q2FrA8V8cAtcv/1WofkpwbD48DExvHjB/KnT8=";
+    hash = "sha256-PsO47KUNvW1iMY8SRJ6if7KJxvONxLn2ni6q7he34hU=";
   };
 
   build-system = [

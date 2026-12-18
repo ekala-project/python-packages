@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pytest-httpx";
-  version = "0.36.0";
+  version = "0.36.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Colin-b";
     repo = "pytest_httpx";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-WuvfhLRKbfhVehyz/0PAUlIYbwfTYlQMRC8uTWD1T00=";
+    tag = "${finalAttrs.version}";
+    hash = "sha256-gPobYuKuEATAKvtqWaBEWVp0K60UH2G2nBkO1qiifbw=";
   };
 
   nativeBuildInputs = [

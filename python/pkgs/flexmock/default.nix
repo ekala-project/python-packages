@@ -7,12 +7,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "flexmock";
-  version = "0.13.0";
+  version = "0.14.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-aCnXoNf3Rtswh9qP2mL5JOUt9+zkBRwvWa1YbPWteXc=";
+    hash = "sha256-eHfh2otkiEnVIuenNXqIOuD6Ayy9ckjkCvwvJ6CsK/Q=";
   };
 
   build-system = [ poetry-core ];

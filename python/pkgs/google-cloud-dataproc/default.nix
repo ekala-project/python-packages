@@ -14,13 +14,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "google-cloud-dataproc";
-  version = "5.32.0";
+  version = "5.34.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "google_cloud_dataproc";
     inherit (finalAttrs) version;
-    hash = "sha256-HYJcjfZ8+ggINfQhzkm12dAB0/xt3NNNOyYjCwJU+zY=";
+    hash = "sha256-2Kojj91tELcEqp/ROCG0+JzYbmP3KeQ//eue8Zo4q+k=";
   };
 
   build-system = [ setuptools ];

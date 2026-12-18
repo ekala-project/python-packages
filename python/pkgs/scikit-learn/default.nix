@@ -23,13 +23,13 @@
 buildPythonPackage (finalAttrs: {
 
   pname = "scikit-learn";
-  version = "1.9.1";
+  version = "1.10.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "scikit_learn";
     inherit (finalAttrs) version;
-    hash = "sha256-Ypyto+M+K5vzds3HYUpHpBQLiu3B2DZXnjWXNvvYKXc=";
+    hash = "sha256-5p21eB2ibgKntiZTjKNXOANkMSOcoptFznw3qb3Cwhk=";
   };
 
   postPatch = ''
@@ -37,9 +37,9 @@ buildPythonPackage (finalAttrs: {
       "run_command('sklearn/_build_utils/version.py', check: true).stdout().strip()," \
       "'${finalAttrs.version}',"
     substituteInPlace pyproject.toml \
-      --replace-fail "meson-python>=0.17.1,<0.22.0" meson-python \
+      --replace-fail "meson-python>=0.17.1,<0.23.0" meson-python \
       --replace-fail "numpy>=2,<2.6.0" numpy \
-      --replace-fail "scipy>=1.10.0,<1.19.0" scipy \
+      --replace-fail "scipy>=1.12.0,<1.19.0" scipy \
       --replace-fail "cython>=3.1.2,<3.2.6" cython
   '';
 

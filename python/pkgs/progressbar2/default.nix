@@ -11,12 +11,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "progressbar2";
-  version = "4.7.0";
+  version = "4.7.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-9BIkObANykFCT3h+pRSEeGhdJldCB4wcfD7eMfBr0AE=";
+    hash = "sha256-5+HBtv5klQUcQcRPxQmAujf42HTeuU6mgFKLGgRC/xo=";
   };
 
   postPatch = ''

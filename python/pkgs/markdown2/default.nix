@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "markdown2";
-  version = "2.5.5";
+  version = "2.5.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "trentm";
     repo = "python-markdown2";
     tag = finalAttrs.version;
-    hash = "sha256-h0vzv59RsceTZSvFF9DX5D6YanAKMTG3cNc1napXMyI=";
+    hash = "sha256-wVRq7Pnc/hsI+iPWCuc5d/CuGueaEXI2XfUCkdS7nBI=";
   };
 
   build-system = [ setuptools ];

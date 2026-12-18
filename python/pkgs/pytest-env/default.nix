@@ -15,14 +15,21 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pytest-env";
-  version = "1.8.5";
+  version = "1.9.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "pytest_env";
     inherit (finalAttrs) version;
-    hash = "sha256-mSw379wb3i8Hg5dQgKxM3OqF82351v46g17dAafgZYQ=";
+    hash = "sha256-bqnNWDoXqfr08vWK5xlxhv5pat8jro93LN4N6fi9LaM=";
   };
+
+  # python-sbom is not packaged; it only generates an SBOM during the build
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail '"python-sbom[hatch]>=0.1.2",' "" \
+      --replace-fail 'build.hooks.python-sbom = {}' ""
+  '';
 
   build-system = [
     hatchling

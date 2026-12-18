@@ -5,13 +5,16 @@
   poetry-core,
   setuptools,
   defusedxml,
+  doclang,
   jsonref,
   jsonschema,
   latex2mathml,
   pandas,
   pillow,
   pydantic,
+  pydantic-settings,
   pyyaml,
+  requests,
   semchunk,
   tabulate,
   transformers,
@@ -22,14 +25,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "docling-core";
-  version = "2.73.0";
+  version = "2.110.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "docling-project";
     repo = "docling-core";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-aK+XHZjKsmFPgRv0oDed1CdBwZags/zcALumgcfQjjY=";
+    hash = "sha256-xJntt8uAztNJ2c2y3xNe1QRENv7kVVqV9D74mFGot3Q=";
   };
 
   build-system = [
@@ -45,13 +48,16 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [
     defusedxml
+    doclang
     jsonref
     jsonschema
     latex2mathml
     pandas
     pillow
     pydantic
+    pydantic-settings
     pyyaml
+    requests
     semchunk
     tabulate
     transformers

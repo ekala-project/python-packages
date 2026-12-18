@@ -2,20 +2,18 @@
   lib,
   buildPythonPackage,
   fetchPypi,
-  setuptools,
-  setuptools-scm,
+  hatchling,
   typing-extensions,
-  wheel,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pyee";
-  version = "16.0.1";
+  version = "16.1.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-vcbpIUQprl7BC4pRYEz2jDY7EcvBBePaciBPzowRHlk=";
+    hash = "sha256-/gktOipm8Paid/sieweNPYSTGNqanV0vZXYUMjboTkg=";
   };
 
   postPatch = ''
@@ -23,11 +21,7 @@ buildPythonPackage (finalAttrs: {
     sed -i '/addopts/d' pyproject.toml
   '';
 
-  nativeBuildInputs = [
-    setuptools
-    setuptools-scm
-    wheel
-  ];
+  build-system = [ hatchling ];
 
   dependencies = [ typing-extensions ];
 

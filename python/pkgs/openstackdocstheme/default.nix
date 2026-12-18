@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "openstackdocstheme";
-  version = "3.6.0";
+  version = "3.7.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-U6+ltUGULIsyA0cD8gY5aR1FBI2meSb9vvUl3zV84NA=";
+    hash = "sha256-RysoMfKly4kyg6u2bw8zNYwcdjWnZ6q3ccHNqc3Wkfc=";
   };
 
   postPatch = ''

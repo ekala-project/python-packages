@@ -20,13 +20,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "oslo-utils";
-  version = "10.2.0";
+  version = "10.3.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "oslo_utils";
     inherit (finalAttrs) version;
-    hash = "sha256-uoOd6iwetBXj7hUcTMaI9S4oP1m8H3fMhnchkKizQlk=";
+    hash = "sha256-JfTTObQsSX6uCNwKW4cnwiy6OfKmL7+Ekj0k78wM5zg=";
   };
 
   postPatch = ''

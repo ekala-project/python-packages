@@ -15,12 +15,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "osprofiler";
-  version = "4.4.0";
+  version = "4.5.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-bgjffu9q/A0tAngT1A5DyyKPDrPrNEHWFJXCgA6/oyA=";
+    hash = "sha256-rChTTv2mBuYFnz4XsmuhCgNFcs+fAWEWWUHmv0RxZBg=";
   };
 
   build-system = [ setuptools ];

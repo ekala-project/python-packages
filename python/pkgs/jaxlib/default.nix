@@ -12,7 +12,7 @@
 }:
 
 let
-  version = "0.11.1";
+  version = "0.12.1";
   inherit (python) pythonVersion;
 
   srcs =
@@ -72,7 +72,7 @@ let
       "3.14-x86_64-linux" = getSrcFromPypi {
         platform = "manylinux_2_27_x86_64";
         dist = "cp314";
-        hash = "sha256-c56teS3bhUyzyl3s/gCqsIpzETGrLL7tm3T0VFyS/QE=";
+        hash = "sha256-hQB79Nrbzf2EuVHNv+/TxBjC/yww6Tdg3IMWaEc0URI=";
       };
       "3.14-aarch64-linux" = getSrcFromPypi {
         platform = "manylinux_2_27_aarch64";

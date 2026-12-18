@@ -20,7 +20,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ipython";
-  version = "9.18.1";
+  version = "9.19.1";
   outputs = [
     "out"
     "man"
@@ -29,7 +29,7 @@ buildPythonPackage (finalAttrs: {
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-YxnA9TcsGWOXiZR55tsXg915N6uuBoFdExfo1dUaqq8=";
+    hash = "sha256-jXF+2+KTrcsbn96q18z7FXP2LZG8EPCuYmBNvzHmrKw=";
   };
 
   build-system = [ setuptools ];

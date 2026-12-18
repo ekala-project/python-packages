@@ -15,12 +15,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "diff_cover";
-  version = "11.0.5";
+  version = "12.0.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-lnE/sIenFMM8mpSuiCHKs5VLRbYw5k+znMqRbHO22pk=";
+    hash = "sha256-J4HWR/U/BXRf2m5CneTejUwhrKxCPaqZFMlLVk9dS4M=";
   };
 
   build-system = [ hatchling ];

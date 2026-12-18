@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "lit";
-  version = "23.1.5";
+  version = "23.1.7";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-Uy+shS+w7XNZ/uY5eOqSEsK7FVQfCWZiWn08m+Wp34k=";
+    hash = "sha256-BaYx47WtsaOChHMW1bis4BORPLB9fZ32/CFuOtEm6jY=";
   };
 
   nativeBuildInputs = [ setuptools ];

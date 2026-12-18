@@ -3,28 +3,30 @@
   buildPythonPackage,
   fetchFromGitHub,
   # build-system
-  setuptools,
+  hatchling,
   pytest,
   click,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pytest-click";
-  version = "1.1.0";
+  version = "2.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Stranger6667";
     repo = "pytest-click";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-A/RF+SgPu2yYF3eHEFiZwKJW2VwQ185Ln6S3wn2cS0k=";
+    hash = "sha256-jKTjdFQR/MKn97p8z7iPx6L+enBE4ir61L2WdASbCqA=";
   };
 
-  build-system = [ setuptools ];
+  build-system = [ hatchling ];
 
   buildInputs = [ pytest ];
 
   dependencies = [ click ];
+
+  pythonImportsCheck = [ "pytest_click" ];
 
   meta = {
     description = "Pytest plugin for click";

@@ -6,10 +6,8 @@
   hatch-fancy-pypi-readme,
   hatch-vcs,
   hatchling,
-  distro,
-  packaging,
+  scikit-build-core,
   setuptools,
-  wheel,
   # Test Inputs
   cmake,
   cython,
@@ -21,13 +19,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "scikit-build";
-  version = "0.19.1";
+  version = "1.0.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "scikit_build";
     inherit (finalAttrs) version;
-    hash = "sha256-uajQf8otXRDZMiC8V6aFFh1yrx/HYoXVXFZN2qhi5YQ=";
+    hash = "sha256-T9zSvnnDQTlKyKlHshvM9YCnFNxBEqvs1Di6upApA0I=";
   };
 
   # This line in the filterwarnings section of the pytest configuration leads to this error:
@@ -43,10 +41,8 @@ buildPythonPackage (finalAttrs: {
   ];
 
   dependencies = [
-    distro
-    packaging
+    scikit-build-core
     setuptools
-    wheel
   ];
   dontUseCmakeConfigure = true;
   meta = {

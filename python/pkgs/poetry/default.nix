@@ -28,14 +28,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "poetry";
-  version = "2.5.2";
+  version = "2.5.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "python-poetry";
     repo = "poetry";
     tag = finalAttrs.version;
-    hash = "sha256-boHy+eZOqam44xwXNqMLMhP+Plzeaomb8SCvK78zI6k=";
+    hash = "sha256-1euysW3jNAUcok4O0+G20j9KMgv5Dc18C+CGUKAKCE4=";
   };
 
   build-system = [ poetry-core ];
@@ -68,6 +68,7 @@ buildPythonPackage (finalAttrs: {
   ++ pbs-installer.optional-dependencies.install;
 
   pythonRelaxDeps = [
+    "cachecontrol"
     "findpython"
     "installer"
     "poetry-core"

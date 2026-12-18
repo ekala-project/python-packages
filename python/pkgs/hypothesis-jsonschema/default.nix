@@ -10,18 +10,22 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "hypothesis-jsonschema";
-  version = "0.23.1";
+  version = "0.23.2";
   pyproject = true;
 
   # no git tags
   src = fetchPypi {
-    inherit (finalAttrs) pname version;
-    hash = "sha256-9KwDICQ0KkFJoQJTmE9aVza4Kz/ir7CIjzg0oxFT8hU=";
+    pname = "hypothesis_jsonschema";
+    inherit (finalAttrs) version;
+    hash = "sha256-Q6XyHGf3zczW4+DRMAy1Jhvt5sBG4+/4pzwJS0r992E=";
   };
 
   build-system = [
     setuptools
   ];
+
+  # upstream requires hypothesis>=6.170.10
+  pythonRelaxDeps = [ "hypothesis" ];
 
   dependencies = [
     hypothesis

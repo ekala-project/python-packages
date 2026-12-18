@@ -1,30 +1,30 @@
 {
   lib,
-  azure-mgmt-common,
   azure-mgmt-core,
   buildPythonPackage,
   fetchPypi,
   isodate,
   setuptools,
+  typing-extensions,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-compute";
-  version = "39.0.0";
+  version = "39.1.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_compute";
     inherit (finalAttrs) version;
-    hash = "sha256-AYfdAor8urh9Q1SYzRafnlT7tXwIeFvNWQCKmgEoYfo=";
+    hash = "sha256-O2ocmu0T7bruGlT5CbIrx3aHUZTKDQlrq0aNdKJ83Ic=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [
-    azure-mgmt-common
     azure-mgmt-core
     isodate
+    typing-extensions
   ];
 
   pythonNamespaces = [ "azure.mgmt" ];

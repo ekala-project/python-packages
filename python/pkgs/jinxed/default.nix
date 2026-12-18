@@ -7,12 +7,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "jinxed";
-  version = "2.1.0";
+  version = "2.1.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-fnVbgx+qJEPUT7TOfAIC65w+05vVvxGTNliI9PYJK1Q=";
+    hash = "sha256-r39nuOX+YFWuXOTyTJU3+Sz6juWimmgyhM9Vj7HR7ug=";
   };
 
   build-system = [ setuptools ];

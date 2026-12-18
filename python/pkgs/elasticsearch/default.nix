@@ -15,12 +15,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "elasticsearch";
-  version = "9.5.1";
+  version = "9.6.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-mCEM2WwlbdmTb1jhx2KrqU2n23040Fi7D7r35LlWcUY=";
+    hash = "sha256-7sU8EjmsGqb4RdF669g4x9/x3O6wJunHam5UlaN7XgM=";
   };
 
   build-system = [ hatchling ];

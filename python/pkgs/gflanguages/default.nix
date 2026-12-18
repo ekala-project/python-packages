@@ -11,12 +11,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "gflanguages";
-  version = "0.7.11";
+  version = "0.7.12";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-Fl0eLXwbAwi5+rJIqWbvgWQFxxpBt5wd0KY4vxW0/OM=";
+    hash = "sha256-3n9A5ObORTuXRbatKhZsWcs37Ib9ePEwhH4x5xaiia0=";
   };
 
   # Relax the dependency on protobuf 3. Other packages in the Google Fonts

@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  poetry-core,
+  rustPlatform,
   pydantic,
   pytestCheckHook,
   pyyaml,
@@ -10,19 +10,31 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "hier-config";
-  version = "3.7.0";
+  version = "4.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "netdevops";
     repo = "hier_config";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PIQv3l6wookA+VtJHz6XFiMkk/lO76igZ+pWDuRHzEg=";
+    hash = "sha256-7tQTPpG8fgXsDNckFtcfhDtVboD2us+agL553cRyjk8=";
   };
 
-  build-system = [ poetry-core ];
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs) pname version src;
+    hash = "sha256-z/ldKdsVAlx1mN4Znpv1O54Io7O164oufJTfQ30Wsg0=";
+  };
+
+  nativeBuildInputs = with rustPlatform; [
+    cargoSetupHook
+    maturinBuildHook
+  ];
 
   dependencies = [ pydantic ];
+
+  optional-dependencies = {
+    yaml = [ pyyaml ];
+  };
 
   nativeCheckInputs = [
     pytestCheckHook

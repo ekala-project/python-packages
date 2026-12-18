@@ -7,12 +7,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "flatten_dict";
-  version = "0.5.0";
+  version = "0.6.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-yolmTQvJVS1SXudWcmtadVwX9ltb8j0KHweEHxgUKLc=";
+    hash = "sha256-56nN95/zDM8u5cn1g8AtFAqALpBJaJiiyka07RIAahY=";
   };
 
   build-system = [ poetry-core ];

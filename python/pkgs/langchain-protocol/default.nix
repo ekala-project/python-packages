@@ -12,13 +12,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "langchain-protocol";
-  version = "0.0.21";
+  version = "0.0.22";
   pyproject = true;
 
   src = fetchPypi {
     pname = "langchain_protocol";
     inherit (finalAttrs) version;
-    hash = "sha256-BLPoCFIjOo2zmznTrSQ42JJTHcDs1BRZ6FehOe4OYBw=";
+    hash = "sha256-YSZ7yfR4yd81zNr9n99VayaYQ1Iy1Z3vVLOAm7Alhbs=";
   };
 
   postPatch = ''

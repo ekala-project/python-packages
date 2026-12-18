@@ -20,14 +20,14 @@ let
 in
 buildPythonPackage (finalAttrs: {
   pname = "pip";
-  version = "26.1.2";
+  version = "26.3.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pypa";
     repo = "pip";
     tag = finalAttrs.version;
-    hash = "sha256-E53TU7LzGz+gpW1TCQUkSRMUif8mq702EgXdAVxtrGw=";
+    hash = "sha256-0G31LpfFb/r+z7BKgs4go9wRcPg41+pKioukWbkl2jQ=";
   };
 
   postPatch = ''

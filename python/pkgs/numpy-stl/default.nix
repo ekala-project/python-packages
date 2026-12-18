@@ -11,13 +11,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "numpy-stl";
-  version = "4.1.3";
+  version = "4.1.4";
   pyproject = true;
 
   src = fetchPypi {
     pname = "numpy_stl";
     inherit (finalAttrs) version;
-    hash = "sha256-KCD2S6Yyg7/lYIHzbrkIkZYUHQjrXgDs0bpQznju4Qc=";
+    hash = "sha256-05hVZMSaQOGrfwf4+F7o74vvkG92LyDO83fxzfaJXTY=";
   };
 
   build-system = [ uv-build ];

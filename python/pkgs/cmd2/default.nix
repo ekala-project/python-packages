@@ -13,12 +13,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cmd2";
-  version = "4.4.3";
+  version = "4.4.5";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-YVOij5sBnzHI/HhLGEie2t5YUmCckTz1+jbReb1YGmM=";
+    hash = "sha256-tSGq8Js8Rsfqv7Qgg2mqJ/XYyM+BmwuDBCe3j1OsfQ4=";
   };
 
   build-system = [ setuptools-scm ];

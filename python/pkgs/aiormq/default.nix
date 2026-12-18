@@ -9,12 +9,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiormq";
-  version = "7.2.5";
+  version = "7.2.6";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-JQ3Jk4HABOC5w6WKOLD8BFZDOaoeBXQPzzqVeP6BD8I=";
+    hash = "sha256-8xMdbkK8PC+4cSQsq0KjjxXTh+wEmT/7v1lLr1UVu4s=";
   };
 
   postPatch = ''

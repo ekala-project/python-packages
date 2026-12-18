@@ -16,12 +16,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "gidgethub";
-  version = "6.0.0";
+  version = "6.0.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-Tm74rNtFVxIi6m9+yQ7IypPfhHOR2qyVAlYngPGYg2k=";
+    hash = "sha256-WktFFX4ewHNndCCnk9TBGS1KXhNzgXd59DKKuv02XT0=";
   };
 
   build-system = [ pdm-backend ];

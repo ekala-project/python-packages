@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "rebulk";
-  version = "6.0.2";
+  version = "6.0.4";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-kdeSSDaQrrJJu1azNXWY3WWPD1MwZmgNuMPhtvfciSk=";
+    hash = "sha256-nqGsZxecOVDxXOZvWViwJEM7g5CcqKV/QWNd84lAxSU=";
   };
 
   postPatch = ''

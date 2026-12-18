@@ -7,12 +7,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "kdl-py";
-  version = "1.2.0";
+  version = "1.5.1";
   pyproject = true;
 
   src = fetchPypi {
-    inherit (finalAttrs) pname version;
-    hash = "sha256-Y/P0bGJ33trc5E3PyUZyv25r8zMLkBIuATTCKFfimXM=";
+    pname = "kdl_py";
+    inherit (finalAttrs) version;
+    hash = "sha256-byTK6z+jft4Ip5ac1JsBWubtUtZQKfYmygHI41k5EQU=";
   };
 
   build-system = [ setuptools ];

@@ -28,13 +28,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "flask-appbuilder";
-  version = "5.3.0";
+  version = "5.3.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "flask_appbuilder";
     inherit (finalAttrs) version;
-    hash = "sha256-uvZFw8FQRxxmYASc22Gh558xi2NSRTH4kNQvQG9dVZY=";
+    hash = "sha256-zzk5xlpogyHr4XH1XMMX4cWCDFCiyrHHMcbrPyRqraI=";
   };
 
   build-system = [ setuptools ];
@@ -61,6 +61,8 @@ buildPythonPackage (finalAttrs: {
     pyyaml
     sqlalchemy-utils
   ];
+
+  pythonRelaxDeps = [ "python-dateutil" ];
 
   postPatch = ''
     substituteInPlace setup.py \

@@ -27,13 +27,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "jupyter-server";
-  version = "2.21.1";
+  version = "2.21.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "jupyter_server";
     inherit (finalAttrs) version;
-    hash = "sha256-qJYKopJj9gQSg+l9R1awmftJt2e6q2NxiR7LG9QKY98=";
+    hash = "sha256-Ja+Uz1Os7h88YEquSlFW8UAiQ9GWVcqxl95C9sTHGiU=";
   };
 
   build-system = [

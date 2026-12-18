@@ -9,12 +9,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fakeredis";
-  version = "2.40.0";
+  version = "2.41.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-FusFo+l8N6Azxz0dp+iF6yqke6dgTMN3FEM576J4CgI=";
+    hash = "sha256-oQ2XGX5sbp6Yr/wQq7qfsO+pvFZxu8Ql3Kf0cGPCxXc=";
   };
 
   build-system = [ hatchling ];

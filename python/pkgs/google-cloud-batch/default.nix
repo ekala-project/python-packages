@@ -12,13 +12,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "google-cloud-batch";
-  version = "0.22.5";
+  version = "0.22.7";
   pyproject = true;
 
   src = fetchPypi {
     pname = "google_cloud_batch";
     inherit (finalAttrs) version;
-    hash = "sha256-6tpOWEfZSxHflPi/9ZzoG6LJ3yt6aeX1hTCrFzNY8Vc=";
+    hash = "sha256-bRAopWPeMxPgCNu9lP/ppQncDQ91nIlHA6wyEAaOpI4=";
   };
 
   build-system = [ setuptools ];

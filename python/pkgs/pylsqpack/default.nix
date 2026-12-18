@@ -7,12 +7,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pylsqpack";
-  version = "1.1.0";
+  version = "1.1.3";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-CL8maJPcrtgX1yrBRQaglcl7MJ9orlemlGmdGGZgRQ4=";
+    hash = "sha256-zU3hyRS+I56ZtiUfDAPO7KX+TRncZ7cn6SHc89NYfU0=";
   };
 
   build-system = [ setuptools ];

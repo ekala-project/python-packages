@@ -14,15 +14,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "schwifty";
-  version = "2026.11.0";
+  version = "2026.11.4";
   pyproject = true;
 
   src = fetchPypi {
-    inherit (finalAttrs) pname;
-    # The version is different missing leading zeros in the CalVer month.
-    # This is due to PyPI's normalization of integers
-    version = "2026.7.1";
-    hash = "sha256-Rux0m5MQG5aBrEiQAEjalxdbabYWAU33qFSuN+rddEA=";
+    inherit (finalAttrs) pname version;
+    hash = "sha256-W6kkxnnRJl0FxEukvPDitPruXCc18BHAdhsCvE+Uj70=";
   };
 
   build-system = [

@@ -3,39 +3,31 @@
   buildPythonPackage,
   fetchPypi,
   setuptools,
-  msrestazure,
-  azure-common,
+  isodate,
   azure-mgmt-core,
-  azure-mgmt-nspkg,
+  typing-extensions,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-consumption";
-  version = "11.0.0";
+  version = "11.1.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_consumption";
     inherit (finalAttrs) version;
-    hash = "sha256-ymXXgvG+A6V2D8629Fd7fHBl7N4drGrted9/Hr4bS4o=";
+    hash = "sha256-r+Yt+simHjuAqm+hU22XsNn2sGzHAQhn0pD8EEepxHE=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [
-    msrestazure
-    azure-common
+    isodate
     azure-mgmt-core
-    azure-mgmt-nspkg
+    typing-extensions
   ];
 
-  preBuild = ''
-    rm -f azure_bdist_wheel.py
-  '';
-
-  pythonNamespaces = [ "azure.mgmt" ];
-
-  # has no tests
+  pythonImportsCheck = [ "azure.mgmt.consumption" ];
 
   meta = {
     description = "This is the Microsoft Azure Consumption Management Client Library";

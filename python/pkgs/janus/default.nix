@@ -2,23 +2,25 @@
   lib,
   buildPythonPackage,
   fetchPypi,
-  setuptools,
-  typing-extensions,
+  uv-build,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "janus";
-  version = "2.0.0";
+  version = "2.1.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-CXDzjg5yVABJbINKNopn7lUdw7WtCiV+Ey9bRvLnd3A=";
+    hash = "sha256-2mGXhwqMY0/tkWmLX9lyXDO4PLaTuqvyZDINd3PlNlk=";
   };
 
-  build-system = [ setuptools ];
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail "uv_build>=0.13.8,<0.14" uv_build
+  '';
 
-  dependencies = [ typing-extensions ];
+  build-system = [ uv-build ];
 
   pythonImportsCheck = [ "janus" ];
 

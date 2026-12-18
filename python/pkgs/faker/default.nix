@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "faker";
-  version = "40.54.0";
+  version = "40.69.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-OPunPjJpmp8QcXJNZ+WmaoS/BXmHz/snydDJef2j8TU=";
+    hash = "sha256-HMulWrf83UfP8Y2eZFQTDnALN4XC1HI9ZsgYDkiDZl4=";
   };
 
   build-system = [ setuptools ];

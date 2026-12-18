@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "dropbox";
-  version = "12.2.4";
+  version = "12.2.5";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-57hJVV4oZeswb5C66NXAnb4NkliFIyZg2S0L6iaeIA0=";
+    hash = "sha256-O34VqGt9LkRXrLa4qePfuCq0t0QVBwwFirtgpyAjgBk=";
   };
 
   build-system = [

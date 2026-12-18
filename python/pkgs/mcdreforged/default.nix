@@ -11,6 +11,7 @@
   parse,
   pathspec,
   prompt-toolkit,
+  pydantic,
   psutil,
   requests,
   resolvelib,
@@ -21,14 +22,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mcdreforged";
-  version = "2.15.7";
+  version = "2.16.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "MCDReforged";
     repo = "MCDReforged";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-e1JrDh8Zio+TCVCVvH8tBE/tY5ja3Nr3dCQRJwRqYh4=";
+    hash = "sha256-HqvShLKDVcpXlyMnVLUmzlqSo4VpH59ls7/iCpSH4CQ=";
   };
 
   build-system = [ setuptools ];
@@ -40,6 +41,7 @@ buildPythonPackage (finalAttrs: {
     parse
     pathspec
     prompt-toolkit
+    pydantic
     psutil
     requests
     resolvelib

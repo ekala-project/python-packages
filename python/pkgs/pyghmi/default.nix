@@ -9,12 +9,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyghmi";
-  version = "1.6.19";
+  version = "1.6.20";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-MKCy4UWj5DKcjYaUhjXu47NHnsan7LxMw1B+bfP+WcI=";
+    hash = "sha256-W2aY32LjRfoZ5h6BHUFpK57xUvJ5Ujz8Y/PpVfRbHJ8=";
   };
 
   build-system = [
