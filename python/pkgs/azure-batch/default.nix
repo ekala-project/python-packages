@@ -2,27 +2,29 @@
   lib,
   buildPythonPackage,
   fetchPypi,
-  msrestazure,
-  azure-common,
   setuptools,
+  azure-core,
+  isodate,
+  typing-extensions,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-batch";
-  version = "15.1.0";
+  version = "16.0.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_batch";
     inherit (finalAttrs) version;
-    hash = "sha256-L2hNF2tFe3ITU14UUYCpFO1oRLLRBm/MIqyIw6yeP6U=";
+    hash = "sha256-fczFqmhp8QykZsFZr6KBnWv2RV1mFL2Dbhl0FYysotE=";
   };
 
-  nativeBuildInputs = [ setuptools ];
+  build-system = [ setuptools ];
 
   dependencies = [
-    azure-common
-    msrestazure
+    azure-core
+    isodate
+    typing-extensions
   ];
 
   # Module has no tests
