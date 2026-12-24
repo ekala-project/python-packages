@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "nkeys";
-  version = "0.4.17";
+  version = "1.0.0-0";
 
   src = fetchFromGitHub {
     owner = "nats-io";
     repo = "nkeys";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kBkd9PTmkZn5hBmtPIufFzV0ER32BdofHut1iyxNrL4=";
+    hash = "sha256-6YnCi2JX0C8XMH8T+cNJ4WIiN4EoLbJfj4MHDGHHPR0=";
   };
 
   vendorHash = "sha256-WszCsYEK0xOuSNI3UxJJLWKus8viVREaNj4xVQY6eBM=";
