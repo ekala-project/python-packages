@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "citeproc-py";
-  version = "0.12.3";
+  version = "0.13.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "citeproc_py";
     inherit (finalAttrs) version;
-    hash = "sha256-MDak8/fRTO6DvysXq4TBy93Y+UWrXOEEvWJ7Ffe625Y=";
+    hash = "sha256-nwaBw7IOTKP8WQLNXBgBCVQ+j9VBgubGVnf1Gwpxvvs=";
   };
 
   build-system = [
