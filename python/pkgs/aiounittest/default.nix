@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiounittest";
-  version = "1.5.0";
+  version = "1.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "kwarunek";
     repo = "aiounittest";
     tag = finalAttrs.version;
-    hash = "sha256-zX3KpDw7AaEwOLkiHX/ZD+rSMeN7qi9hOVAmVH6Jxgg=";
+    hash = "sha256-TNQz+PLSDjQxeLwaFH/y4jX02Tj95Do8RWevefhHY+Y=";
   };
 
   build-system = [ setuptools ];
