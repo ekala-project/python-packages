@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cachetools";
-  version = "8.0.4";
+  version = "8.0.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tkem";
     repo = "cachetools";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JIy0ncoGjJIj5nL9iAek4ds3+rh+v4e9+NGLAXVmHaQ=";
+    hash = "sha256-xlgJ7vR11uABoB3MBPS7vuWJjtMAdGgRub0ium3rKXY=";
   };
 
   build-system = [
