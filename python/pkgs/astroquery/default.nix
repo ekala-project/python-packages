@@ -3,6 +3,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   astropy,
+  numpy,
   requests,
   keyring,
   beautifulsoup4,
@@ -14,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "astroquery";
-  version = "0.4.11";
+  version = "0.4.12";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "astropy";
     repo = "astroquery";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BcdRBPnJfuW17p31xUhjBmP7Lv98CnmOTCO4aU0xpMM=";
+    hash = "sha256-E0P2XETP0gF7ezZUKwfytpVuQgujWq380b4uBgy8SUQ=";
   };
 
   build-system = [
@@ -31,6 +32,7 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [
     astropy
+    numpy
     requests
     keyring
     beautifulsoup4
@@ -38,16 +40,7 @@ buildPythonPackage (finalAttrs: {
     pyvo
   ];
 
-  postPatch = ''
-        substituteInPlace setup.cfg --replace "auto_use = True" "auto_use = False"
-        # Remove astropy_helpers dependency - use setuptools directly
-        cat > setup.py << 'EOF'
-    from setuptools import setup
-    setup()
-    EOF
-        # Remove extra directories that confuse flat-layout discovery
-        rm -rf astropy_helpers licenses
-  '';
+  pythonImportsCheck = [ "astroquery" ];
 
   meta = {
     description = "Functions and classes to access online data resources";
