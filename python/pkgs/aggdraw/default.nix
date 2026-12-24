@@ -7,18 +7,19 @@
   pkgconfig,
   freetype,
   pkg-config,
+  pillow,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "aggdraw";
-  version = "1.4.1";
+  version = "1.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pytroll";
     repo = "aggdraw";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rBasRGdlM6/NsUd8+KsgHoZMsWhAhneSWjTeZ/QQZZ8=";
+    hash = "sha256-jOX13K49xvTd8iri1IIr47asDE8eMD9VKUkU8/oJ5kU=";
   };
 
   build-system = [
@@ -30,6 +31,8 @@ buildPythonPackage (finalAttrs: {
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [ freetype ];
+
+  dependencies = [ pillow ];
 
   pythonImportsCheck = [ "aggdraw" ];
 
