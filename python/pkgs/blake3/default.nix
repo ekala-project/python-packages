@@ -11,19 +11,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "blake3";
-  version = "1.0.11";
+  version = "1.0.12";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "oconnor663";
     repo = "blake3-py";
     tag = finalAttrs.version;
-    hash = "sha256-k2F/Ep2lryui850yNGIix7tZqMjvpEbh+q8OKy4GiBk=";
+    hash = "sha256-83sYVnVZmM5YckoNkdL3iF9cke16DwWrnNEARGxQvKg=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-Slz0F4K8CZIshg/EvFCAoyu0Wp7DysLhoi5U+V25S90=";
+    hash = "sha256-qAueJovcDJgIkwY/gG/JnNjWoD4he1tBheHDM3XAI6M=";
   };
 
   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
