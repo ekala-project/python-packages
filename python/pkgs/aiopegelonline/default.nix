@@ -11,19 +11,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiopegelonline";
-  version = "0.1.2";
+  version = "0.1.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mib1185";
     repo = "aiopegelonline";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-uV4qVCj28wgraWmWhyqN98/SaVDJFuJ30ugViKrl2us=";
+    hash = "sha256-HzPrUqxByRCD4Rha3Pwvl+Ktm5ZaFbaTkIfglNOOnf0=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "setuptools==82.0.1" "setuptools"
+      --replace-fail "setuptools==84.2.1" "setuptools"
   '';
 
   build-system = [ setuptools ];
