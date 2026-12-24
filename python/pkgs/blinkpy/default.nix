@@ -15,20 +15,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "blinkpy";
-  version = "0.25.9";
+  version = "0.26.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fronzbot";
     repo = "blinkpy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-D85AXTvpIZhWhY6wZefe7tcdk9RJrYdBM1hdyN0Vsas=";
+    hash = "sha256-zieqZ5/hZprKckTObqVHTFHQUWZEUqKRpCsy93bljv4=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "wheel>=0.40,<0.48" wheel \
-      --replace-fail "setuptools>=68,<84" setuptools
+      --replace-fail "wheel>=0.40,<0.49" wheel \
+      --replace-fail "setuptools>=68,<85" setuptools
   '';
 
   build-system = [ setuptools ];
