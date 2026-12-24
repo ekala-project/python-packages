@@ -19,14 +19,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "arviz-stats";
-  version = "1.3.3";
+  version = "1.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "arviz-devs";
     repo = "arviz-stats";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OjET4+VGI3pY7aIaeSt/UqHUr6s727lHr+eOZoI4vFo=";
+    hash = "sha256-gZjfLmk2jf8XgpggsdjZMjx1xaeNH0EGd/NFqT/+KX8=";
   };
 
   build-system = [ flit-core ];
