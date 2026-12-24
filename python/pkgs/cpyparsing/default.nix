@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cpyparsing";
-  version = "2.4.7.2.4.4";
+  version = "2.4.7.2.6.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-NymuetfjYzg1NjjNlHWAslAQ92RsqLjo1fXFZXceSsc=";
+    hash = "sha256-l4/kNV+yKyAwvCwUf4vJELo0b0tzd+XxiwEP5UojX8o=";
   };
 
   nativeBuildInputs = [
