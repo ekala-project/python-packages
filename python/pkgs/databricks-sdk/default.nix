@@ -21,14 +21,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "databricks-sdk";
-  version = "0.171.0";
+  version = "0.180.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "databricks";
     repo = "databricks-sdk-py";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pA0rKd/ytTtyIaQu/9IbMCGtQdKua3OSTo5iwj8Je4I=";
+    hash = "sha256-aSWLvpMBEG1tZ5HxlGCpypjf3cuoRkedWKjluQolffY=";
   };
 
   build-system = [
