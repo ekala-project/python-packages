@@ -8,7 +8,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "audioop-lts";
-  version = "0.2.2";
+  version = "0.3.1";
   pyproject = true;
 
   disabled = pythonOlder "3.13";
@@ -17,7 +17,7 @@ buildPythonPackage (finalAttrs: {
     owner = "AbstractUmbra";
     repo = "audioop";
     tag = finalAttrs.version;
-    hash = "sha256-C1z24kH5t0RSVqjT8SBdrilMtVs7pTI1vd+iwMk3RXE=";
+    hash = "sha256-mP1toIG3ue93IoZpx/D1q7t8N7MooBAaTN0k11uxvp0=";
   };
 
   build-system = [ setuptools ];
