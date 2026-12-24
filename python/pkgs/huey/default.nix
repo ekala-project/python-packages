@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "huey";
-  version = "3.5.4";
+  version = "3.5.5";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-Mo9aLdFAZiHl7bF9RWVa4jKtnzLAeVyo3Av8Eh3Xsww=";
+    hash = "sha256-J61uoXN5YD8/bpfnF3H5T/v3RITdW3O5RyyfK6uNiE4=";
   };
 
   build-system = [ setuptools ];
