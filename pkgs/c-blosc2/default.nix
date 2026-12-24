@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "c-blosc2";
-  version = "3.6.2";
+  version = "3.10.0";
 
   src = fetchFromGitHub {
     owner = "Blosc";
     repo = "c-blosc2";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-LB9AL8PbFja9T591BAVMYpIjOneSZ+LbHsF58HTMzaU=";
+    sha256 = "sha256-HYV5gJb32I4VNt3fiYRFf8elsQRyVZr2oG2xq5Dx/nM=";
   };
 
   # https://github.com/NixOS/nixpkgs/issues/144170
