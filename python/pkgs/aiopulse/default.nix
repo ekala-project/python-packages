@@ -9,12 +9,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiopulse";
-  version = "0.5.3";
+  version = "0.7.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-acUcJM5ghUKezpYTncDADQTZa6NMyteG6Yu7GFPbuLs=";
+    hash = "sha256-vJ2zZ5puV/sdyvGg226X+Dfo/AuLxT5+XnFYUx3bZ+k=";
   };
 
   build-system = [ hatchling ];
