@@ -6,22 +6,22 @@
 }:
 
 let
-  sqliteVersion = "3540100";
+  sqliteVersion = "3550000";
   sqliteAmalgamation = fetchurl {
     url = "https://sqlite.org/2026/sqlite-autoconf-${sqliteVersion}.tar.gz";
-    hash = "sha256-km740+q5P79uBgEZASc+7AdrJVlKThza3VDJh/T21k4=";
+    hash = "sha256-HZxFaSFcmfjo4cSoqkBaiRBd5FuxzgEKa/up36dASeg=";
   };
 in
 
 buildPythonPackage (finalAttrs: {
   pname = "apsw";
-  version = "3.54.1.0";
+  version = "3.55.0.0";
   pyproject = true;
 
   # https://github.com/rogerbinns/apsw/issues/548
   src = fetchurl {
     url = "https://github.com/rogerbinns/apsw/releases/download/${finalAttrs.version}/apsw-${finalAttrs.version}.tar.gz";
-    hash = "sha256-BDdfCM8d+AlJ7reZIK0c3eCOYXp/0+VEKkUk7xw/Lsg=";
+    hash = "sha256-UnKjxIo4AMHo5U5jmDJoWbAhQHGJ188A0p5/o3jvO+g=";
   };
 
   # apsw requires a SQLite version which is newer than nixpkgs sqlite;
