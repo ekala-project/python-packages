@@ -9,13 +9,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-cosmos";
-  version = "4.17.1";
+  version = "4.17.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_cosmos";
     inherit (finalAttrs) version;
-    hash = "sha256-1pKSilTYgWPpbUHY+JkinKL2pr8hlz7OK/wfctS07dg=";
+    hash = "sha256-N1TASZzTpZ7sEtj326yRmB7LHdfKSYLN5d+wBBQk2M0=";
   };
 
   build-system = [ setuptools ];
