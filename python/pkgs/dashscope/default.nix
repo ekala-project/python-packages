@@ -27,14 +27,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "dashscope";
-  version = "2.1.2";
+  version = "2.1.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "dashscope";
     repo = "dashscope-sdk-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EO24XO5SuAcFp6i3xPrVB0z67rOWm+9W0YXp26SiOEU=";
+    hash = "sha256-NPIIBEzdUbrYDpDjJr4KKKYd7BpU0Muwo+Y+2TMMT0U=";
   };
 
   build-system = [ setuptools ];
