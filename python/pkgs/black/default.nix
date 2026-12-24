@@ -21,14 +21,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "black";
-  version = "26.10.1";
+  version = "26.12.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "psf";
     repo = "black";
     tag = finalAttrs.version;
-    hash = "sha256-vumVP4nzNTSkOT2Y2hY41WOF/39a6kIBHDaVFoKXYpk=";
+    hash = "sha256-Duy94YNL46bziYX8kE2wYO13rc/WyUU8alDUeLWaq+o=";
   };
 
   build-system = [
