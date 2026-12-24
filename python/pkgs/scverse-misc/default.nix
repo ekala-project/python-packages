@@ -14,23 +14,28 @@
   pooch,
   pyyaml,
   tqdm,
+  # logging:
+  pydantic,
+  # rich:
+  rich,
   # settings:
   pydantic-settings,
   python-dotenv,
   # sphinx:
+  jinja2,
   sphinx,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "scverse-misc";
-  version = "0.1.3";
+  version = "0.1.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "scverse";
     repo = "scverse-misc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5AKqvB3MFEPXgIQN7Z0LT4pW7gmJiHg1Qy7CZVnwPO8=";
+    hash = "sha256-dQC8MImAllK7F7xTyOMPWNMBRZebL90Pzdcu358kDPE=";
   };
 
   build-system = [
@@ -50,6 +55,8 @@ buildPythonPackage (finalAttrs: {
       pyyaml
       tqdm
     ];
+    logging = [ pydantic ];
+    rich = [ rich ];
     settings = [
       pydantic-settings
       python-dotenv
@@ -58,7 +65,9 @@ buildPythonPackage (finalAttrs: {
       # spatialdata (unpackaged)
     ];
     sphinx = [
+      jinja2
       # pydocstring-rs (unpackaged)
+      # scverse-doc (unpackaged)
       sphinx
     ];
   };
