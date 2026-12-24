@@ -12,13 +12,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-containerinstance";
-  version = "11.0.0";
+  version = "12.0.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_containerinstance";
     inherit (finalAttrs) version;
-    hash = "sha256-mzzLDktKK70Fu8Mz3OOoKV9GpG7WWxY3ZJt/uq9EvIY=";
+    hash = "sha256-ldK8LeaRmyPU+8M/pWZXWbAQ6gu1UOuV0Ise64DZWR4=";
   };
 
   build-system = [ setuptools ];
