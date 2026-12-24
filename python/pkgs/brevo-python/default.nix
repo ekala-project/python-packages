@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "brevo-python";
-  version = "5.1.0";
+  version = "5.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "getbrevo";
     repo = "brevo-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WYcqX+aip0NCSlBay76vvwi/ZkYuhxo3s0c2FFj507U=";
+    hash = "sha256-OXHFvIlwS3+i0keQEo107b+lX8m65EbDUTzK7EJsvEs=";
   };
 
   build-system = [ poetry-core ];
