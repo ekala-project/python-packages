@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "botocore";
-  version = "1.44.14";
+  version = "1.45.8";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "boto";
     repo = "botocore";
     tag = finalAttrs.version;
-    hash = "sha256-Uz2+bonsxEmlsktjDL9xiArGW4HXAl+Kwi9vcrfeXLM=";
+    hash = "sha256-btgUSdSpK7uBUsrEVaxhR3xnDnFMJloTcE/rpuxH720=";
   };
 
   pythonRelaxDeps = [ "python-dateutil" ];
