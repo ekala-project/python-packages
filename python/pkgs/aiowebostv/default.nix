@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiowebostv";
-  version = "2.0.0";
+  version = "2.0.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-libs";
     repo = "aiowebostv";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yYOlr5AQZR+CpmuCRNUx8UE5P+gJiaQdN/JkN5GSaxA=";
+    hash = "sha256-dVWLijIOaJBP4AJvS/v2aUs8jVZO1tDJNUzn3nLKnzA=";
   };
 
   postPatch = ''
