@@ -7,14 +7,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "anyqt";
-  version = "0.2.1";
+  version = "0.2.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ales-erjavec";
     repo = "anyqt";
     tag = finalAttrs.version;
-    hash = "sha256-iDUgu+x9rnpxpHzO7Rf2rJFXsheivrK7HI3FUbomkTU=";
+    hash = "sha256-cRufZXy7mc3Yave8gCMhZnlcmNv1hpj0YOAgIcYJRJg=";
   };
 
   build-system = [ setuptools ];
