@@ -22,14 +22,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cwsandbox";
-  version = "1.28.0";
+  version = "1.30.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "coreweave";
     repo = "cwsandbox-client";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LS9tLNSvnohUrWZ3aBl9nPyNDWMhZ/6asRiaGFpi2C0=";
+    hash = "sha256-JR2exr3TF5Fp09SzhDx+45tmtsDIbES085AiD+U0AX0=";
   };
 
   build-system = [
