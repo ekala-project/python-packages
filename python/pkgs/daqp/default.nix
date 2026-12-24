@@ -9,14 +9,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "daqp";
-  version = "0.11.2";
+  version = "0.12.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "darnstrom";
     repo = "daqp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QWLH9v2AJhmc19C2rlUo/IPgtugRMvnVMHFMmw0FrUs=";
+    hash = "sha256-a76FkkHW9XpVjRBmHVGiuVRRUUUCoXl3e29dScAR+7I=";
   };
 
   # Don't try to `rmtree` to "Cleanup C-source" — fails in the sandbox
