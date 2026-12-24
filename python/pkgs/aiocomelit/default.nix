@@ -14,15 +14,25 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiocomelit";
-  version = "2.0.7";
+  version = "3.0.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "chemelli74";
     repo = "aiocomelit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-T48aRtuF9eNrW5L97CGkjc2PCdRzbuGCvhdWCuqe7yk=";
+    hash = "sha256-6opsgbIBe7KbZ6GBXcpchYzpN4vwuaFPBraYMdnTHxU=";
   };
+
+  # meteorjson (an orjson fork) is not packaged; it is API-compatible with orjson
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail '"setuptools>=84.2.1", "wheel"' '"setuptools"' \
+      --replace-fail '"aiohttp (>=3.14.5)"' '"aiohttp"' \
+      --replace-fail '"meteorjson (>=3.13.0,<4)"' '"orjson"'
+    substituteInPlace src/aiocomelit/api.py tests/conftest.py tests/test_common_api.py \
+      --replace-fail meteorjson orjson
+  '';
 
   build-system = [ setuptools ];
 
