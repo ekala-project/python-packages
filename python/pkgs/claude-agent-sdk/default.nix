@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "claude-agent-sdk";
-  version = "0.2.189";
+  version = "0.2.205";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "anthropics";
     repo = "claude-agent-sdk-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Sas6XTwlNxZmiHYLVdDIv0zoxW/nJgDU5eqI14U/bmw=";
+    hash = "sha256-VuNcbFb6kOKvg/8DsRf7mOURV6tNtkYiDsb3Y0+DkVc=";
   };
 
   build-system = [ hatchling ];
