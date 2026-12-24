@@ -4,6 +4,7 @@
   fetchFromGitHub,
   poetry-core,
   aiohttp,
+  orjson,
   yarl,
   aioresponses,
   pytest-asyncio,
@@ -13,20 +14,21 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiosolaredge";
-  version = "1.0.2";
+  version = "1.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bdraco";
     repo = "aiosolaredge";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1RdkYcdhhU+MaP91iJ1tSrL0OlUi6Il1XBXnmRYhC7g=";
+    hash = "sha256-/I9zTLBfP3mfttFY1mVEHZKTXD/d2UnIYbJEfqzbfIM=";
   };
 
   build-system = [ poetry-core ];
 
   dependencies = [
     aiohttp
+    orjson
     yarl
   ];
 
