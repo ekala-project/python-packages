@@ -5,7 +5,7 @@
   buildPythonPackage,
 
   # build-system
-  poetry-core,
+  uv-build,
 
   # dependencies
   asgiref,
@@ -15,6 +15,7 @@
   jinja2,
   python-multipart,
   pyyaml,
+  referencing,
   requests,
   starlette,
   typing-extensions,
@@ -33,17 +34,23 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "connexion";
-  version = "3.3.0";
+  version = "3.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "spec-first";
     repo = "connexion";
     tag = finalAttrs.version;
-    hash = "sha256-mUnot9kdUgpxMXjKnkRzK9Dp2c7ibJzv4qX61ZPuJHM=";
+    hash = "sha256-PdhKfLLXitN6iqxBllwN2JJ3DPHtu/CLdLA6rJ0+KIg=";
   };
 
-  build-system = [ poetry-core ];
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail 'version = "3.0.dev0"' 'version = "${finalAttrs.version}"' \
+      --replace-fail '"uv_build>=0.10.9,<0.11.0"' '"uv_build"'
+  '';
+
+  build-system = [ uv-build ];
 
   dependencies = [
     asgiref
@@ -53,6 +60,7 @@ buildPythonPackage (finalAttrs: {
     jinja2
     python-multipart
     pyyaml
+    referencing
     requests
     starlette
     typing-extensions
