@@ -2,51 +2,44 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  fetchpatch,
   setuptools,
+  setuptools-scm,
   requests,
   pytestCheckHook,
   aiohttp,
   pytest-asyncio,
   pytest-cov-stub,
-  python,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "py-consul";
-  version = "1.7.1";
+  version = "1.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "criteo";
     repo = "py-consul";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DpGSiwpxAF1kCraRFl6XPJ1eSzvR6Rdq8PkK30J/vA0=";
+    hash = "sha256-ZL+DKK/sFXw142KAatwC8Tpor29+L8ruXqJa7SOlvwc=";
   };
 
-  patches = [
-    (fetchpatch {
-      url = "https://salsa.debian.org/python-team/packages/python-consul/-/raw/master/debian/patches/avoir-usr-requirements.txt.patch";
-      hash = "sha256-lB9Irzuc2IpbQOIP/C3JQ4iYqugf1U6CVlAEXrrFUfI=";
-    })
-
-    # conftest.py always imports docker, even if related tests are disabled
-    ./disable-docker-tests.patch
-  ];
+  # conftest.py always imports docker, even if related tests are disabled
+  postPatch = ''
+    sed -i \
+      -e 's/^import docker$/# import docker/' \
+      -e 's/^from docker\(\.errors\)\? import .*/# &/' \
+      conftest.py
+  '';
 
   build-system = [
     setuptools
+    setuptools-scm
   ];
 
   dependencies = [
     requests
     aiohttp
   ];
-
-  # Exclude sphinx config from installation
-  postInstall = ''
-    rm -r $out/${python.sitePackages}/docs
-  '';
 
   nativeCheckInputs = [
     pytestCheckHook
