@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioslimproto";
-  version = "3.6.10";
+  version = "3.7.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-libs";
     repo = "aioslimproto";
     tag = finalAttrs.version;
-    hash = "sha256-zFWof5F5q25ABMV3JjYeBNTLYIuUnPLAdWM5kxf8fOI=";
+    hash = "sha256-VXWxm1mPAWlbE1JsV3qLGvkHzDdHRklLZ2+bAB1wdZc=";
   };
 
   postPatch = ''
