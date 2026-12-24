@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bytecode";
-  version = "0.19.2";
+  version = "0.19.3";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-86Wa+2A4+hwWaJyv8pWK0gFXdCwqJUeP1oG8BXrWYUI=";
+    hash = "sha256-ddrwGHpC1xkdlgEtU6+aHVZaU/3N40HKir4ffARoHbk=";
   };
 
   build-system = [
