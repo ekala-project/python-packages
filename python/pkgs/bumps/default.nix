@@ -21,12 +21,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bumps";
-  version = "1.0.5";
+  version = "1.1.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-mpfKnzG8TV364kE7VmWa2Rzc0/6mZOmMvczPEHEDqjo=";
+    hash = "sha256-9ZLSCs80FtU96DiEg9x6+n0FPK6zOzoUrqpausnkLEI=";
   };
 
   pythonRemoveDeps = [
