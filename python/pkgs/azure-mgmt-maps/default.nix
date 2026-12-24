@@ -11,13 +11,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-maps";
-  version = "3.0.0b1";
+  version = "3.0.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_maps";
     inherit (finalAttrs) version;
-    hash = "sha256-IIKvonwqwhGXmxLcsferztUKPgFxI6qAVEGhblq2WgE=";
+    hash = "sha256-OG3DmuG5m7qH23XsJVg3Y2EhoLnNTvb5G45UDkxi6qc=";
   };
 
   build-system = [ setuptools ];
