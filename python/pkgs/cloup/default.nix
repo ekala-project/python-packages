@@ -11,12 +11,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cloup";
-  version = "4.0.0";
+  version = "4.1.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-g7CHDuhjvMhRKeQOGyCLz96+TNIULpzh0Nr30nbKsDg=";
+    hash = "sha256-LkmLGw5vy5utoj7jIRRtU4gHfs0I6rC05jQgrMtOqQU=";
   };
 
   build-system = [
