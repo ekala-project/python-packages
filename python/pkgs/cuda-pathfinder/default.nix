@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cuda-pathfinder";
-  version = "13.5.0";
+  version = "13.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "NVIDIA";
     repo = "cuda-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZLZxiZsjjyEd08Fw6tTRSEJ0p5IM6ddDnBGHsWIJVE8=";
+    hash = "sha256-VfhY/fn496LbTPTXb19T3HHG+MAxnDBolLo3vFg369g=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/cuda_pathfinder";

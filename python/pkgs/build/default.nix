@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "build";
-  version = "1.5.1";
+  version = "1.6.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pypa";
     repo = "build";
     tag = finalAttrs.version;
-    hash = "sha256-vm47wuSEKfU4CjonokylTyGe62jGS/5m2dhLKhY5TPc=";
+    hash = "sha256-gzNjBVxt2x1qeNyPfJ+thp33/AYyyxAri+Pcd+UVow4=";
   };
 
   build-system = [ flit-core ];

@@ -6,23 +6,36 @@
   hatchling,
   lib,
   numpy,
+  packaging,
   pytest-repeat,
   pytestCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "affine-gaps";
-  version = "0.2.5";
+  version = "1.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "gata-bio";
     repo = "affine-gaps";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Nbm79gKuCMqcCWQCjk8O2bbnzXBvby6FB/YhzqeDIJw=";
+    hash = "sha256-lqanS7URHxtHOdTcvrCtNDtMGgM6UTyEwLFRXE8f/mU=";
   };
 
-  build-system = [ hatchling ];
+  # The Mojo toolchain (`max`) is not packaged; without it the build hook
+  # falls back to a pure-Python wheel, so drop the toolchain requirements.
+  postPatch = ''
+    sed -i \
+      -e '/"max>=/d' \
+      -e '/"patchelf>=/d' \
+      pyproject.toml
+  '';
+
+  build-system = [
+    hatchling
+    packaging
+  ];
 
   dependencies = [
     colorama

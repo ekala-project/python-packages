@@ -7,12 +7,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aenum";
-  version = "3.1.17";
+  version = "3.1.18";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-qWmkUWsZSJXecsh17ONV8XwNJyFG9/2jRu90+Tz01bo=";
+    hash = "sha256-4C4S6mYGtf8Kkqhykz9MIunA9RpDxDbpeuDso+5RwsU=";
   };
 
   nativeBuildInputs = [ setuptools ];

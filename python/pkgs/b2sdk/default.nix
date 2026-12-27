@@ -22,14 +22,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "b2sdk";
-  version = "2.13.5";
+  version = "2.13.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Backblaze";
     repo = "b2-sdk-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JrVmfGnDYKlMEN7QtXKlaUEOmONFS7AJgXHgEIWMnh0=";
+    hash = "sha256-32jIdikavjQQ3jjzOOWSWUyNcZz2LJ02zAZwvhzmQH4=";
   };
 
   build-system = [

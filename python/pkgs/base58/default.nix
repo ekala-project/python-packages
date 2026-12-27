@@ -7,12 +7,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "base58";
-  version = "2.1.1";
+  version = "2.2.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-xdDLP1tugejjXaV1Q4jdzG0NFLbGoTLLk9ae1YCnJ4w=";
+    hash = "sha256-W5JgLIcAiuXwcGEeqraKdnSQhdzrsmyYR8W8iNlV8Vc=";
   };
 
   build-system = [ setuptools ];

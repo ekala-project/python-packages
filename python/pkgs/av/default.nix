@@ -1,7 +1,7 @@
 {
   lib,
   buildPythonPackage,
-  fetchFromGitHub,
+  fetchPypi,
 
   # build-system
   cython,
@@ -23,14 +23,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "av";
-  version = "19.0.2";
+  version = "19.1.0";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "PyAV-Org";
-    repo = "PyAV";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-vCrlozqBMevKIszzH9bngyL2i810YJBPrO40kd0Q/vA=";
+  # The GitHub source requires nimtocy to generate the Cython sources;
+  # the sdist ships them pre-generated.
+  src = fetchPypi {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-rTtdKGcMH+HqjUdU9yPtmgV0j8iC/xr0FFXJx25iYrg=";
   };
 
   build-system = [

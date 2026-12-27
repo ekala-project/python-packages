@@ -7,14 +7,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cogapp";
-  version = "3.6.0";
+  version = "3.6.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "nedbat";
     repo = "cog";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-46ojLTu1elNcjmWSKJuGKDG4XETLLnJDIpL2Al6/aX0=";
+    hash = "sha256-b2A7OBnseICBAoG1CrYF2oYnC7iscWyvObXoNLUUSfE=";
   };
 
   build-system = [ setuptools ];

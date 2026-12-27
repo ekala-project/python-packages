@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cftime";
-  version = "1.6.6.1";
+  version = "1.6.7";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-Pv9CiiKRacJjLAk7VU423VJ32swPeq6K1zzmqTME1Y0=";
+    hash = "sha256-+l9ql9wP1nsuO72MnN71+E+uJFK8Z3754kmBXKCXsTY=";
   };
 
   build-system = [ setuptools ];

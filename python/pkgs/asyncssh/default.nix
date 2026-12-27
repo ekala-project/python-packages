@@ -21,12 +21,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "asyncssh";
-  version = "2.24.2";
+  version = "2.25.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-1V4xPWZxeml9lA9VrfXu7310C0t9F3/gBCEu6Y4ze+8=";
+    hash = "sha256-Nh0wIZYK1Cap/KPS8H06+87W9Kp9KfPIFIrIKaT9t4k=";
   };
 
   build-system = [ setuptools ];

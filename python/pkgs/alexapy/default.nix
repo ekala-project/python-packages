@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "alexapy";
-  version = "1.40.0";
+  version = "1.40.2";
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "keatontaylor";
     repo = "alexapy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-724euigfnJw4rojPEGnztPanf+0FIKRI9mQtaJTVXf0=";
+    hash = "sha256-cMPbTFTOhDnZUawGOTsmZfoXwnV3d0S0UUTzqDotw3U=";
   };
 
   pythonRelaxDeps = [ "aiofiles" ];

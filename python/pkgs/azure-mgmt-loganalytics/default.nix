@@ -3,30 +3,28 @@
   buildPythonPackage,
   fetchPypi,
   setuptools,
-  msrest,
-  msrestazure,
-  azure-common,
   azure-mgmt-core,
+  isodate,
+  typing-extensions,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-loganalytics";
-  version = "14.0.0";
+  version = "14.1.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_loganalytics";
     inherit (finalAttrs) version;
-    hash = "sha256-IA7Mh0S2FsZ7QKLjnRGDGgYGAh24oZnHm/wkb4gGrTU=";
+    hash = "sha256-0ayV66IqBZATeVWspAwl0H5ZBIFWOZv8OATXjhkPAks=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [
-    msrest
-    msrestazure
-    azure-common
     azure-mgmt-core
+    isodate
+    typing-extensions
   ];
 
   pythonNamespaces = [ "azure.mgmt" ];

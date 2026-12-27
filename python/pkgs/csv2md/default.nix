@@ -7,14 +7,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "csv2md";
-  version = "1.8.0";
+  version = "1.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "lzakharov";
     repo = "csv2md";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4B1+Z6d1ozbDtRo7hzx+SdldmY3fdYQU4mJJ7mACPOk=";
+    hash = "sha256-By39ssYQa4mTNg7PlQt/U4pRAYDIAy22IM/8RiWyOgs=";
   };
 
   build-system = [ poetry-core ];

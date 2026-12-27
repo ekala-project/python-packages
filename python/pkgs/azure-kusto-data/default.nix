@@ -9,10 +9,13 @@
   # dependencies
   azure-core,
   azure-identity,
+  certifi,
+  cryptography,
   ijson,
   msal,
   python-dateutil,
   requests,
+  urllib3,
 
   # optional-dependencies
 
@@ -31,14 +34,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-kusto-data";
-  version = "6.0.6";
+  version = "7.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Azure";
     repo = "azure-kusto-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5IZ5fPsS8irNs+nplWWcy84EvI4bX8raxODvb5L428k=";
+    hash = "sha256-jvX1ViOWH89LgYrsie8HpDVRzfruff6Xx8fEF4AsT2Y=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/azure-kusto-data";
@@ -52,14 +55,18 @@ buildPythonPackage (finalAttrs: {
 
   pythonRelaxDeps = [
     "ijson"
+    "urllib3"
   ];
   dependencies = [
     azure-core
     azure-identity
+    certifi
+    cryptography
     ijson
     msal
     python-dateutil
     requests
+    urllib3
   ];
 
   optional-dependencies = {

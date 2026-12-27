@@ -11,13 +11,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-network";
-  version = "33.2.0";
+  version = "34.0.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_network";
     inherit (finalAttrs) version;
-    hash = "sha256-8NVdAmhSF+tPAZvCxZVDEbsh2285/kms8H/WSTHGE4Q=";
+    hash = "sha256-4uLyUt32jluFNyMogdoqEPzYire5GEVLmhlIsLeJPSw=";
   };
 
   build-system = [ setuptools ];

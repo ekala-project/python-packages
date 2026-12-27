@@ -8,7 +8,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "archinfo";
-  version = "10.0.7";
+  version = "10.0.9";
   pyproject = true;
 
   disabled = pythonOlder "3.12";
@@ -17,7 +17,7 @@ buildPythonPackage (finalAttrs: {
     owner = "angr";
     repo = "archinfo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+0mWoJ4k4yp1fMbS/YgnXoxEx50lIjDUZJji/xnU/xU=";
+    hash = "sha256-Sk5Y7xBMlQvbPa5G2FwBz263KuTciGZZ1HdMHj8lFVI=";
   };
 
   build-system = [ setuptools ];

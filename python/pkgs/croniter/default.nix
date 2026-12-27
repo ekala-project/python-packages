@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "croniter";
-  version = "7.0.0";
+  version = "8.0.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-oLJWgwPHdPak6i1M4ucrHukRApxwcNZKG+/gXNsQf1o=";
+    hash = "sha256-h8ZZ5TX5t2Fyby2PEWxz+VSBDQI+o3ug6V2LbVoTezQ=";
   };
 
   # upstream pins exact versions of build-system dependencies

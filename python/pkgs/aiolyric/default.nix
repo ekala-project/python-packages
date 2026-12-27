@@ -11,20 +11,21 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiolyric";
-  version = "2.2.1";
+  version = "2.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "timmo001";
     repo = "aiolyric";
     tag = finalAttrs.version;
-    hash = "sha256-F9mFpwvJrjKEtOIqd481feUVzZdHoC86PALc79FZMYg=";
+    hash = "sha256-DRo6B3N85LFMON/lsizNaFynfGc0IpMCp1KeaW1fvQ8=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"' \
-      --replace-fail '"setuptools==84.0.0"' '"setuptools"'
+      --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
+    # upstream pins an exact setuptools version that renovate bumps frequently
+    sed -i 's/"setuptools==[^"]*"/"setuptools"/' pyproject.toml
   '';
 
   build-system = [

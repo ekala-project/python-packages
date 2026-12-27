@@ -15,13 +15,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-ai-projects";
-  version = "2.11.0";
+  version = "2.12.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_ai_projects";
     inherit (finalAttrs) version;
-    hash = "sha256-7aNA2nyr/9CwW0tbuMbIpbelqPyklXhaEJfy/sjBU/g=";
+    hash = "sha256-t2OqRThRVrCIkTNnNIrvWHsBtD2mc/CLCSa1g9A2304=";
   };
 
   build-system = [

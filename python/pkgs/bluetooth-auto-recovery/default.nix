@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bluetooth-auto-recovery";
-  version = "1.6.4";
+  version = "1.7.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Bluetooth-Devices";
     repo = "bluetooth-auto-recovery";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fb83M2V4q4ncmIIMM6BhNDBg8DSjBmYNE+4Qj22wTEE=";
+    hash = "sha256-thZASinWkZs8SoQlz9ULasl0b4Sf6bO2rjNyUgFDy0g=";
   };
 
   build-system = [ poetry-core ];

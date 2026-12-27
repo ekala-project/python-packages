@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "appium-python-client";
-  version = "6.1.6";
+  version = "6.7.12";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "appium";
     repo = "python-client";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5SS8PNnce7d7+EGlFMsDik716zcDeIxw3dJSJ5WUsxU=";
+    hash = "sha256-JTjnX7Jqq11OE4vppeG/Fmmzr9VKqIhQ4JRHg7vAM5w=";
   };
 
   build-system = [ hatchling ];

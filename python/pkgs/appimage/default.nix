@@ -7,14 +7,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "appimage";
-  version = "4.1.0";
+  version = "4.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ssh-mitm";
     repo = "appimage";
     tag = finalAttrs.version;
-    hash = "sha256-3WuoGjV2ppG8CNAfHwAxfQluQ2UNZEiQ/9ftti/yNdE=";
+    hash = "sha256-gcHYr33s6NM+9K2t8/8vqdJ5v/w8Ai4mPQUZj8cb2E8=";
   };
 
   postPatch = ''

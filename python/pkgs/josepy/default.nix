@@ -4,24 +4,22 @@
   buildPythonPackage,
   poetry-core,
   cryptography,
-  pyopenssl,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "josepy";
-  version = "2.3.0";
+  version = "2.4.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-ZAhKF4RcuMDBir48Zut01h5EwZyb1F0hzSeXSaesEJo=";
+    hash = "sha256-j92bkwMQKt/fCDNfLvDquDDeatqjqajvLgZGG/Vq6Ts=";
   };
 
   build-system = [ poetry-core ];
 
   dependencies = [
     cryptography
-    pyopenssl
   ];
 
   pythonImportsCheck = [ "josepy" ];

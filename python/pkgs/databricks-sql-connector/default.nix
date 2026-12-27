@@ -21,14 +21,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "databricks-sql-connector";
-  version = "4.10.0";
+  version = "4.11.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "databricks";
     repo = "databricks-sql-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DDb9lnGSyfGr7z0Gp/On3wyktYd8U8cjv0ZxdbA7V7A=";
+    hash = "sha256-gsug11hfbzO7Cuxeb/faUgSEMjTi2ftotJRmW7DfFMo=";
   };
 
   pythonRelaxDeps = [

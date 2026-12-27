@@ -1,38 +1,27 @@
 {
   lib,
-  aiofiles,
-  apify-fingerprint-datapoints,
   buildPythonPackage,
-  click,
-  fetchFromGitHub,
-  httpx,
+  fetchPypi,
+  hatchling,
   orjson,
-  poetry-core,
-  rich,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "browserforge";
-  version = "1.2.4";
+  version = "2.1.0";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "daijro";
-    repo = "browserforge";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-8mh1Wok96rwUNAdnaoI1VYkyNr50JX/K7o04n/epuMo=";
+  # GitHub source lacks the bundled data files, which are generated at release time
+  src = fetchPypi {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-5xVp8sPJzz3iJAC+xL1aKhcc8SEJj4Nmij4JcSPSWvw=";
   };
 
-  build-system = [ poetry-core ];
+  build-system = [ hatchling ];
 
-  dependencies = [
-    aiofiles
-    apify-fingerprint-datapoints
-    click
-    httpx
-    orjson
-    rich
-  ];
+  optional-dependencies = {
+    all = [ orjson ];
+  };
 
   # Module has no test
 

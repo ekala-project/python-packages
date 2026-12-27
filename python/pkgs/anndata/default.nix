@@ -11,24 +11,25 @@
   legacy-api-wrap,
   natsort,
   numpy,
+  packaging,
   pandas,
   pydantic,
   scipy,
   scverse-misc,
+  typing-extensions,
   zarr,
-  pytest-xdist,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "anndata";
-  version = "0.13.4";
+  version = "0.14.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "scverse";
     repo = "anndata";
     tag = finalAttrs.version;
-    hash = "sha256-jGC6W2BtMC20Egpd3lM4iAv+MT4xovNfel5BHAvadFk=";
+    hash = "sha256-hUL0x8bWv9Bgn7odxAWFfzfF0Arnor9N9LHlW50QVd8=";
   };
 
   build-system = [
@@ -42,10 +43,12 @@ buildPythonPackage (finalAttrs: {
     legacy-api-wrap
     natsort
     numpy
+    packaging
     pandas
     pydantic
     scipy
     scverse-misc
+    typing-extensions
     zarr
   ]
   ++ scverse-misc.optional-dependencies.settings;

@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cron-descriptor";
-  version = "2.3.7";
+  version = "2.3.21";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Salamek";
     repo = "cron-descriptor";
     tag = finalAttrs.version;
-    hash = "sha256-Upz4Whh3ufjVf2/zmg/GwqiApm75F3A68P1rzcU5uO0=";
+    hash = "sha256-NR/ILHjY1IwwiIRJs4FC3gL6eK4BsqhbF8Hu0yk0+jc=";
   };
 
   build-system = [ setuptools ];

@@ -3,22 +3,26 @@
   buildPythonPackage,
   fetchFromGitHub,
   setuptools,
+  setuptools-scm,
   unittestCheckHook,
 }:
 
-buildPythonPackage {
+buildPythonPackage (finalAttrs: {
   pname = "apted";
-  version = "1.0.3";
+  version = "1.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "JoaoFelipe";
     repo = "apted";
-    rev = "828b3e3f4c053f7d35f0b55b0d5597e8041719ac";
-    hash = "sha256-h8vJDC5TPpyhDxm1sHiXPegPB2eorEgyrNqzQOzSge8=";
+    rev = "${finalAttrs.version}";
+    hash = "sha256-p/PQSEVm+xI/gOOjVcCJWCv2s4Pkc0GIGy2Wl/bd9os=";
   };
 
-  build-system = [ setuptools ];
+  build-system = [
+    setuptools
+    setuptools-scm
+  ];
   pythonImportsCheck = [ "apted" ];
   nativeCheckInputs = [ unittestCheckHook ];
 
@@ -27,4 +31,4 @@ buildPythonPackage {
     homepage = "https://github.com/JoaoFelipe/apted";
     license = lib.licenses.mit;
   };
-}
+})

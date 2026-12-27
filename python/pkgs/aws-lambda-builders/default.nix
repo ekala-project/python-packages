@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aws-lambda-builders";
-  version = "1.71.0";
+  version = "1.73.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "awslabs";
     repo = "aws-lambda-builders";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-55w/GS8KKD4/7fAXyk3mUxMelwldlBmnULNnuO8c8u0=";
+    hash = "sha256-6j2UDd5XGx+bfweB1i6O1s2D3L8TP8Tqe7Bfnl+MU6g=";
   };
 
   postPatch = ''

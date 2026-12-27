@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "beanhub-import";
-  version = "1.4.1";
+  version = "1.4.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "LaunchPlatform";
     repo = "beanhub-import";
     tag = finalAttrs.version;
-    hash = "sha256-TlRqIaxUeyNJHyH3FBNJLTroG3NRGUacY5ZrnaBaAb4=";
+    hash = "sha256-7WYNaitnjbPzoAs1Oz8JZgn7F0fx92unF66cYwBN2QE=";
   };
 
   build-system = [ hatchling ];

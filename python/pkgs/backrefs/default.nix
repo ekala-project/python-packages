@@ -7,14 +7,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "backrefs";
-  version = "8.3.1";
+  version = "8.3.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "facelessuser";
     repo = "backrefs";
     tag = finalAttrs.version;
-    hash = "sha256-MRF/tNkXa8KgdH09PRzd/iOLdxt8nfDg9LXkprPyS8U=";
+    hash = "sha256-ksKJlYEH59no24LJqZtoei/wr6FukKEU5f8eLTpW950=";
   };
 
   build-system = [ hatchling ];

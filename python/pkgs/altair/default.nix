@@ -21,14 +21,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "altair";
-  version = "6.3.0";
+  version = "6.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "altair-viz";
     repo = "altair";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-C/SN6CnFngCxARD9Rh+vRoAGzzfW9OzzFItiVw1qhIk=";
+    hash = "sha256-Pn69FxCBV6jKcuuUlBEOo0XmMnv1/vVVBTrThzt9qes=";
   };
 
   build-system = [

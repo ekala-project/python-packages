@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "async-upnp-client";
-  version = "0.49.1";
+  version = "0.49.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "StevenLooman";
     repo = "async_upnp_client";
     tag = finalAttrs.version;
-    hash = "sha256-nPuzZM5dCYFft4KHMYTPzQHn95YaJOef1jHOMdT+Qdo=";
+    hash = "sha256-8mGO4NZbyEXC07N+e6Rroeshi3OmTz7m5XR/M4yEzOg=";
   };
 
   build-system = [ setuptools ];

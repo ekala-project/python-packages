@@ -10,17 +10,22 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "coincidence";
-  version = "0.6.6";
+  version = "0.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "python-coincidence";
     repo = "coincidence";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ktSuUzAwMych6Y2eJWMUfG1a3mGypg8L20f/105RFXc=";
+    hash = "sha256-0WeZpOc7Pz927qYWflWTeIkYMd/36rMuZVlzMfyK5nU=";
   };
 
   build-system = [ whey ];
+
+  pythonRelaxDeps = [
+    "pytest"
+    "pytest-regressions"
+  ];
 
   buildInputs = [ pytest ];
 

@@ -11,12 +11,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "a2wsgi";
-  version = "1.10.10";
+  version = "1.10.11";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-pbz/tSCBujnfDV6aiE/G+BnZLjpCOJNDunfL+An+H0U=";
+    hash = "sha256-oOmmPYEgE4za9jVIpstOpHfYK9gDejfr9/aUSPWUZlM=";
   };
 
   build-system = [ pdm-backend ];

@@ -22,6 +22,7 @@
   zeroconf,
 
   # tests
+  aiohttp,
   mock,
   pytest-asyncio,
   pytestCheckHook,
@@ -29,14 +30,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioesphomeapi";
-  version = "46.33.0"; # must track the major version that home-assistant pins
+  version = "46.35.1"; # must track the major version that home-assistant pins
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "esphome";
     repo = "aioesphomeapi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Nm0q6WHjGSHOv5pwtjF+F9SE9jxStOwIYYck1+NxcwE=";
+    hash = "sha256-7mTgo97LWOxmQCm/psgGjoezTiPydlOanat2FyWniu8=";
   };
 
   postPatch = ''
@@ -70,6 +71,7 @@ buildPythonPackage (finalAttrs: {
   ++ lib.optionals (pythonOlder "3.14") [ backports-zstd ];
 
   nativeCheckInputs = [
+    aiohttp
     mock
     pytest-asyncio
     pytestCheckHook
