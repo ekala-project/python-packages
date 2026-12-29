@@ -3,38 +3,36 @@
   stdenv,
   buildPythonPackage,
   cacert,
-  cached-property,
   cffi,
   fetchPypi,
   isPyPy,
   libgit2,
-  pycparser,
   setuptools,
 }:
 
+let
+  # pygit2 1.21.x requires libgit2 1.9.x; libgit2 2.0 support is unreleased
+  libgit2' = libgit2.v1_9;
+in
 buildPythonPackage (finalAttrs: {
   pname = "pygit2";
-  version = "1.21.0";
+  version = "1.21.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-Hph/vviZ0b8SrswQszrMkX1gJmyhFEKN/CYN9EUaVV8=";
+    hash = "sha256-uDuBwFsqqVUu0KjVpdHCP25VJsLK4UeIRnGL0fo1Qzo=";
   };
 
   preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
-    export DYLD_LIBRARY_PATH="${libgit2}/lib"
+    export DYLD_LIBRARY_PATH="${libgit2'}/lib"
   '';
 
   build-system = [ setuptools ];
 
-  buildInputs = [ libgit2 ];
+  buildInputs = [ libgit2' ];
 
-  dependencies = [
-    cached-property
-    pycparser
-  ]
-  ++ lib.optionals (!isPyPy) [ cffi ];
+  dependencies = lib.optionals (!isPyPy) [ cffi ];
 
   propagatedNativeBuildInputs = lib.optionals (!isPyPy) [ cffi ];
   # Tests require certificates
