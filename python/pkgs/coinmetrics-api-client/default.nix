@@ -31,6 +31,7 @@ buildPythonPackage (finalAttrs: {
   };
 
   pythonRelaxDeps = [
+    "python-dateutil"
     "pandas"
     "typer"
   ];
