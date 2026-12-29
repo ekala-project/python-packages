@@ -20,6 +20,12 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-nmCP4hp+BsD80OBjerOu+QTBBExGHvn/v19od4V3ncI=";
   };
 
+  # sre_constants was removed in Python 3.15
+  postPatch = ''
+    substituteInPlace pip_api/_vendor/pyparsing.py \
+      --replace-fail "import sre_constants" "import re._constants as sre_constants"
+  '';
+
   build-system = [ setuptools ];
 
   dependencies = [ pip ];
