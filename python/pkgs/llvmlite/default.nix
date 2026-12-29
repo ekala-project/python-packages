@@ -9,19 +9,20 @@
   cmake,
   ninja,
 
-  llvmPackages,
+  # llvmlite 0.50 supports exactly LLVM 22
+  llvmPackages_22,
   libxml2,
 
   withStaticLLVM ? true,
 }:
 
 let
-  llvm = llvmPackages.llvm;
+  llvm = llvmPackages_22.llvm;
 in
 
 buildPythonPackage (finalAttrs: {
   pname = "llvmlite";
-  version = "0.49.0";
+  version = "0.50.0";
   pyproject = true;
 
   disabled = isPyPy;
@@ -30,7 +31,7 @@ buildPythonPackage (finalAttrs: {
     owner = "numba";
     repo = "llvmlite";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AUte9llrcPl2z4ipkZ3PGeryDveZ9vj5oaBQtzGaT+w=";
+    hash = "sha256-JNnzfwMtQ2Hqdjs8QOr3KHFVulKCgkg0KHS9kDOvxSs=";
   };
 
   build-system = [ setuptools ];
