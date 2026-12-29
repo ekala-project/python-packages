@@ -6,21 +6,18 @@
   poetry-core,
   requests,
   isodate,
-  ratelimit,
-  typing-extensions,
   mpegdash,
-  pyaes,
 }:
 buildPythonPackage (finalAttrs: {
   pname = "tidalapi";
-  version = "0.8.11";
+  version = "0.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "EbbLabs";
     repo = "python-tidal";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5IGMSiDwEGCnMtTARmx8Z9nfc3BaCe6z32m5j2FFBAI=";
+    hash = "sha256-2QGpl56Ll0MAbpSNhT/eHNgAbjIG/b4bm29qEDN5fPw=";
   };
 
   build-system = [
@@ -34,9 +31,6 @@ buildPythonPackage (finalAttrs: {
     python-dateutil
     mpegdash
     isodate
-    ratelimit
-    typing-extensions
-    pyaes
   ];
 
   pythonImportsCheck = [
