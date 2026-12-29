@@ -9,6 +9,7 @@
 
   # dependencies
   arviz,
+  better-optimize,
   cachetools,
   cloudpickle,
   numpy,
@@ -22,14 +23,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pymc";
-  version = "6.3.2";
+  version = "6.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pymc-devs";
     repo = "pymc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OyJMOZzOCHWpxcm/EfOUU/erUqgETzhsmCJsn/99HpQ=";
+    hash = "sha256-jL+3Pq6//WjaaQBVdOCERH75SmbSugHBBvXFDDTrszk=";
   };
 
   build-system = [
@@ -37,8 +38,11 @@ buildPythonPackage (finalAttrs: {
     versioneer
   ];
 
+  pythonRelaxDeps = [ "cachetools" ];
+
   dependencies = [
     arviz
+    better-optimize
     cachetools
     cloudpickle
     numpy
