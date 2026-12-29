@@ -134,6 +134,8 @@ let
           inherit version;
           hash = "sha256-v0u3e9ZoEnDdCnM6o6fD7N+suo5hbTqMO5jM6cSMx8A=";
         };
+        # older releases still require azure-common, which newer ones dropped
+        dependencies = (attrs.dependencies or [ ]) ++ [ self.azure-common ];
       });
 
       # ImportError: cannot import name 'ResourceSku' from 'azure.mgmt.eventgrid.models'
@@ -208,6 +210,8 @@ let
           inherit version;
           hash = "sha256-ku3YN9W9Cyx4zsKxAs4k9/oeDXApzi2uqAURqa72H0k=";
         };
+        # older releases still require azure-common, which newer ones dropped
+        dependencies = (attrs.dependencies or [ ]) ++ [ self.azure-common ];
       });
 
       # ValueError: The operation 'azure.mgmt.sqlvirtualmachine.operations#SqlVirtualMachinesOperations.begin_create_or_update' is invalid.
@@ -228,6 +232,8 @@ let
           inherit version;
           hash = "sha256-zZ010cwbjLC9JBrVXJG3fRTgSuc8YyraEUATX5whf+E=";
         };
+        # older releases still require azure-common, which newer ones dropped
+        dependencies = (attrs.dependencies or [ ]) ++ [ self.azure-common ];
       });
 
       # ValueError: The operation 'azure.mgmt.mysqlflexibleservers.operations#LongRunningBackupOperations.begin_delete' is invalid.
