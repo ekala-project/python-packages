@@ -27,6 +27,8 @@ buildPythonPackage (finalAttrs: {
     poetry-core
   ];
 
+  pythonRelaxDeps = [ "python-dateutil" ];
+
   dependencies = [
     icalendar
     python-dateutil
