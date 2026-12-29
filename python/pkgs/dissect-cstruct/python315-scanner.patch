@@ -1,0 +1,20 @@
+--- a/dissect/cstruct/parser.py	2026-12-29 17:03:51.556992235 +0000
++++ b/dissect/cstruct/parser.py	2026-12-29 17:03:59.467626322 +0000
+@@ -669,12 +669,15 @@
+         return object.__getattribute__(self, attr)
+ 
+     def add(self, regex: str, name: str | None) -> None:
++        # re.Scanner rejects capturing groups since Python 3.15; named groups
++        # are only needed by the per-token patterns, not by the scanner.
++        scanner_regex = re.sub(r"\(\?P<\w+>|(?<!\\)\((?!\?)", "(?:", regex)
+         if name is None:
+-            self.tokens.append((regex, None))
++            self.tokens.append((scanner_regex, None))
+         else:
+             self.lookup[name] = name
+             self.patterns[name] = re.compile(regex)
+-            self.tokens.append((regex, lambda s, t: Token(name, t, s.match)))
++            self.tokens.append((scanner_regex, lambda s, t: Token(name, t, s.match)))
+ 
+ 
+ class TokenConsumer:
