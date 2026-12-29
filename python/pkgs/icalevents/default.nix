@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "icalevents";
-  version = "0.3.1";
+  version = "0.3.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jazzband";
     repo = "icalevents";
     tag = finalAttrs.version;
-    hash = "sha256-QDqmcZY/UANVKRjk1ZFEFHgrjtD+hXE4qd3tX64sE7c=";
+    hash = "sha256-uqIz2B/T7FnlwtQaCKSsDH9SqetTY8BBg8D6LO55MhY=";
   };
 
   build-system = [
