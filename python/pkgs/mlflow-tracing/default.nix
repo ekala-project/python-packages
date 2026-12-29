@@ -26,7 +26,7 @@ buildPythonPackage (finalAttrs: {
     owner = "mlflow";
     repo = "mlflow";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-e11ZncpvThb1Nt6OH+O6Do74N3dphxBiK/HIeLQMxAw=";
+    hash = "sha256-3umCoBm5fkcC//YfmqlFNdrNWlBqbEMEQ504r7KY3NY=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/libs/tracing";
