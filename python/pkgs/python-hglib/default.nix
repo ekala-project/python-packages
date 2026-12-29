@@ -1,7 +1,7 @@
 {
   lib,
   buildPythonPackage,
-  fetchzip,
+  fetchPypi,
   mercurial,
   fetchpatch2,
   setuptools,
@@ -12,9 +12,9 @@ buildPythonPackage (finalAttrs: {
   version = "2.6.2";
   pyproject = true;
 
-  src = fetchzip {
-    url = "https://repo.mercurial-scm.org/python-hglib/archive/${finalAttrs.version}.tar.gz";
-    hash = "sha256-UXersegqJ9VAxy4Kvpb2IiOJfQbWryeeaGvwiR4ncW8=";
+  src = fetchPypi {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-sYvR7VPJDuV9VxTWata7crZOkw1K7KmDCJLAi7KNpgg=";
   };
 
   patches = [
