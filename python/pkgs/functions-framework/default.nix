@@ -29,15 +29,27 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "functions-framework";
-  version = "3.10.2";
+  version = "3.10.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "GoogleCloudPlatform";
     repo = "functions-framework-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JiDerfEXlamZWzHxZaTJN/QFMXSph5YDtRsZM4hb4hs=";
+    hash = "sha256-hUD+SxavG2KG+HFaLX7FlbiR2yJzk8di8zscekTRyTM=";
   };
+
+  # cloudevents 2.x moved the legacy API under cloudevents.v1
+  postPatch = ''
+    substituteInPlace src/functions_framework/__init__.py \
+      --replace-fail "import cloudevents.exceptions" "import cloudevents.v1.exceptions" \
+      --replace-fail "from cloudevents.http" "from cloudevents.v1.http"
+    substituteInPlace src/functions_framework/event_conversion.py \
+      --replace-fail "from cloudevents.exceptions" "from cloudevents.v1.exceptions" \
+      --replace-fail "from cloudevents.http" "from cloudevents.v1.http"
+    substituteInPlace src/functions_framework/aio/__init__.py \
+      --replace-fail "from cloudevents.http" "from cloudevents.v1.http"
+  '';
 
   build-system = [ setuptools ];
 
