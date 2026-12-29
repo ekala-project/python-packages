@@ -1,7 +1,7 @@
 {
   lib,
   buildPythonPackage,
-  fetchFromBitbucket,
+  fetchPypi,
   # build-system
   setuptools,
   django,
@@ -12,11 +12,9 @@ buildPythonPackage (finalAttrs: {
   version = "3.1.1";
   pyproject = true;
 
-  src = fetchFromBitbucket {
-    owner = "tim_heap";
-    repo = "django-jquery";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-TzMo31jFhcvlrmq2TJgQyds9n8eATaChnyhnQ7bwdzs=";
+  src = fetchPypi {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-MI5kcoAfib58Avo9Br6mRwz7yrgofbgMZLEJNxe47qk=";
   };
 
   build-system = [ setuptools ];
