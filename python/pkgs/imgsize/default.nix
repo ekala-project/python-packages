@@ -39,6 +39,9 @@ buildPythonPackage (finalAttrs: {
       --replace-fail 'check_call(' "# "
   '';
 
+  # PyO3 in this release does not yet support Python 3.15
+  env.PYO3_USE_ABI3_FORWARD_COMPATIBILITY = true;
+
   meta = {
     description = "Pure Python image size library";
     homepage = "https://github.com/ojii/imgsize";
