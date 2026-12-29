@@ -12,6 +12,7 @@
   python-dateutil,
   pytz,
   setuptools,
+  six,
   urllib3,
 }:
 
@@ -28,6 +29,8 @@ buildPythonPackage (finalAttrs: {
   };
 
   pythonRelaxDeps = [
+    "crc32c"
+    "python-dateutil"
     "cryptography"
     "pyOpenSSL"
   ];
@@ -49,6 +52,7 @@ buildPythonPackage (finalAttrs: {
     pyopenssl
     python-dateutil
     pytz
+    six
     urllib3
   ];
 
