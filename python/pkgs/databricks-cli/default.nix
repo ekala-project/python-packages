@@ -28,6 +28,13 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-dH95C2AY/B6F9BROr6rh+gVtKqxsg1gyEU5MzCd5aqs=";
   };
 
+  # SourceFileLoader.load_module was removed in Python 3.15
+  postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail "loaded_module = SourceFileLoader('databricks_cli.version', path_to_module).load_module()" "" \
+      --replace-fail "version = loaded_module.version" "version = '${finalAttrs.version}'"
+  '';
+
   build-system = [ setuptools ];
 
   dependencies = [
