@@ -6,6 +6,7 @@
   setuptools,
   matplotlib,
   pandas,
+  six,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -23,6 +24,7 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     matplotlib
     pandas
+    six
   ];
 
   # tests are only included on GitHub where this version misses a tag
