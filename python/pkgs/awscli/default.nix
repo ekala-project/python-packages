@@ -31,6 +31,7 @@ buildPythonPackage (finalAttrs: {
     "botocore"
     "docutils"
     "rsa"
+    "s3transfer"
   ];
 
   build-system = [
