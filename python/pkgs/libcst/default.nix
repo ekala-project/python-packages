@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "libcst";
-  version = "1.8.6";
+  version = "1.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Instagram";
     repo = "LibCST";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AJm3grS+I/NXZ8ame4rmHPOxRHGO0Ofo35RtSDO2tyI=";
+    hash = "sha256-g88/bZ6B1KlbKh8BskUKVSzrOM6d+j8GVk/8oxIEuAk=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
@@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
       src
       cargoRoot
       ;
-    hash = "sha256-7/Yf2yn7wjW0CDG1Ha3SsvOIytbU1bJCpR9WFAFiPEA=";
+    hash = "sha256-t2PEENk93oDr6pLDerePm1tbpn0TKvxWC3ssQZlnl/0=";
   };
 
   cargoRoot = "native";
@@ -48,6 +48,9 @@ buildPythonPackage (finalAttrs: {
   ];
 
   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+
+  # upstream requires pyyaml>=6.0.4 on python>=3.15
+  pythonRelaxDeps = [ "pyyaml" ];
 
   dependencies = [
     pyyaml
