@@ -32,18 +32,9 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-HGPXdaGtX9sNU9UsLUenazGyf9oUTzD1ocrG+DID+6w=";
   };
 
-  postPatch = ''
-    substituteInPlace numba/__init__.py \
-      --replace-fail "(2, 5)" "(2, 6)"
-  '';
-
   build-system = [
     setuptools
     numpy
-  ];
-
-  pythonRelaxDeps = [
-    "numpy"
   ];
 
   dependencies = [
