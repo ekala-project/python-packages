@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "granian";
-  version = "2.7.9";
+  version = "3.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "emmett-framework";
     repo = "granian";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SYbdLrE/LaPGpzsrW4FBWtKyTM1VTqJ6sWRVbLjvCM8=";
+    hash = "sha256-6DtudLB2Dldqnx6MB+4JVAOi5hvJrjVqwsXUhV0qdcQ=";
   };
 
   # Granian forces a custom allocator for all the things it runs,
@@ -38,7 +38,7 @@ buildPythonPackage (finalAttrs: {
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-DZZUWpTsKkJQ8ku1Hm5eKFNxhYVfxv7D2N9DLPS9+a4=";
+    hash = "sha256-75wbsxw3W6OBAUaIrEv6MzrohTxsSZWo2gTqFw+dBZk=";
   };
 
   nativeBuildInputs = with rustPlatform; [
