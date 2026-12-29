@@ -48,6 +48,8 @@ buildPythonPackage (finalAttrs: {
     ./scripts/l10n/generate_mo_files.py
   '';
 
+  pythonRelaxDeps = [ "python-dateutil" ];
+
   dependencies = [ python-dateutil ];
   pythonImportsCheck = [ "holidays" ];
 
