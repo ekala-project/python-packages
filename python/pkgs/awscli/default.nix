@@ -28,6 +28,7 @@ buildPythonPackage (finalAttrs: {
   };
 
   pythonRelaxDeps = [
+    "botocore"
     "docutils"
     "rsa"
   ];
