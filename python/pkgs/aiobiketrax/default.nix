@@ -28,7 +28,10 @@ buildPythonPackage (finalAttrs: {
       --replace-fail "auth0.v3" "auth0"
   '';
 
-  pythonRelaxDeps = [ "auth0-python" ];
+  pythonRelaxDeps = [
+    "python-dateutil"
+    "auth0-python"
+  ];
 
   build-system = [ poetry-core ];
 
