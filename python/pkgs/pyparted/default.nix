@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchFromGitHub,
+  fetchPypi,
   # build-system
   setuptools,
   buildPythonPackage,
@@ -15,11 +15,9 @@ buildPythonPackage (finalAttrs: {
   pyproject = true;
   disabled = isPyPy;
 
-  src = fetchFromGitHub {
-    repo = "pyparted";
-    owner = "dcantrell";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-AiUCCrEbDD0OxrvXs1YN3/1IE7SuVasC2YCirIG58iU=";
+  src = fetchPypi {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-RDtZ65rGO4yocJTgI3ZkbhcsfqB1+VXxBYico0hbBv0=";
   };
 
   build-system = [ setuptools ];
