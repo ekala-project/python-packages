@@ -39,6 +39,8 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ setuptools ];
 
+  pythonRelaxDeps = [ "python-dateutil" ];
+
   dependencies = [
     apispec
     colorama
