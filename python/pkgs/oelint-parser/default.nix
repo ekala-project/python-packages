@@ -23,7 +23,10 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-8GnbfMX9RedPgvDHkzejkPVSEfhdKAryPRJIT+hNCxk=";
   };
 
-  pythonRelaxDeps = [ "regex" ];
+  pythonRelaxDeps = [
+    "deprecated"
+    "regex"
+  ];
 
   build-system = [ setuptools ];
 
