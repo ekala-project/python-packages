@@ -21,18 +21,16 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "google-cloud-bigquery";
-  version = "3.47.0";
+  version = "3.47.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "google_cloud_bigquery";
     inherit (finalAttrs) version;
-    hash = "sha256-vKel/1IyYXLcjCkuRZKltGtJG2hyAQ0kLXZj2OqJsS8=";
+    hash = "sha256-XYiLmwS7g5C3irTqaEAzkAmI1biK4pcXXPrQBA8iPME=";
   };
 
   build-system = [ setuptools ];
-
-  pythonRelaxDeps = [ "python-dateutil" ];
 
   dependencies = [
     google-api-core
