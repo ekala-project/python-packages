@@ -27,6 +27,8 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ setuptools ];
 
+  pythonRelaxDeps = [ "python-dateutil" ];
+
   dependencies = [
     pyjwt
     python-dateutil
