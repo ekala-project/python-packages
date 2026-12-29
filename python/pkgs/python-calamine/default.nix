@@ -38,6 +38,9 @@ buildPythonPackage (finalAttrs: {
   ];
 
   dependencies = [ packaging ];
+  # PyO3 in this release does not yet support Python 3.15
+  env.PYO3_USE_ABI3_FORWARD_COMPATIBILITY = true;
+
   pythonImportsCheck = [ "python_calamine" ];
 
   meta = {
