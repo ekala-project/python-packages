@@ -18,6 +18,13 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-L8qbJxMbYL/0fujzm5aRQAD/gm8UO8USgiwsLeMs6Ag=";
   };
 
+  # SourceFileLoader.load_module was removed in Python 3.15
+  postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail "module = loader.load_module()" "" \
+      --replace-fail "return module.__version__" "return '${finalAttrs.version}'"
+  '';
+
   build-system = [ setuptools ];
 
   pythonImportsCheck = [ "libvalkey" ];
