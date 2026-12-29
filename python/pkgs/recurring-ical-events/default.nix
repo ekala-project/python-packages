@@ -32,6 +32,8 @@ buildPythonPackage (finalAttrs: {
     hatchling
   ];
 
+  pythonRelaxDeps = [ "python-dateutil" ];
+
   dependencies = [
     icalendar
     python-dateutil
