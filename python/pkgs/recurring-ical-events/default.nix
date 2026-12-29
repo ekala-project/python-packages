@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "recurring-ical-events";
-  version = "3.9.0";
+  version = "3.10.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "niccokunzmann";
     repo = "python-recurring-ical-events";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hBZg1u6JtWGC+l1D1M18al6OQ298Z76tkiqYrBQYIzQ=";
+    hash = "sha256-MIqmAfiUryeN9WhHm6TKAVw9wyitdh5pb711mUUX/Ss=";
   };
 
   postPatch = ''
@@ -31,8 +31,6 @@ buildPythonPackage (finalAttrs: {
     hatch-vcs
     hatchling
   ];
-
-  pythonRelaxDeps = [ "python-dateutil" ];
 
   dependencies = [
     icalendar
