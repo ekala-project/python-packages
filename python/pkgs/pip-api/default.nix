@@ -10,21 +10,15 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pip-api";
-  version = "0.0.34";
+  version = "0.0.35";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "di";
     repo = "pip-api";
     tag = finalAttrs.version;
-    hash = "sha256-nmCP4hp+BsD80OBjerOu+QTBBExGHvn/v19od4V3ncI=";
+    hash = "sha256-SAwpDwIapifLU8VEaf1JL9psO5h6/pVo8BrH40EFxuc=";
   };
-
-  # sre_constants was removed in Python 3.15
-  postPatch = ''
-    substituteInPlace pip_api/_vendor/pyparsing.py \
-      --replace-fail "import sre_constants" "import re._constants as sre_constants"
-  '';
 
   build-system = [ setuptools ];
 
