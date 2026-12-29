@@ -26,6 +26,8 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ setuptools ];
 
+  pythonRelaxDeps = [ "python-dateutil" ];
+
   dependencies = [
     graphql-core
     graphql-relay
