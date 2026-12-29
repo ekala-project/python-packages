@@ -32,6 +32,8 @@ buildPythonPackage (finalAttrs: {
     setuptools-scm
   ];
 
+  pythonRelaxDeps = [ "django" ];
+
   dependencies = [ django ];
 
   nativeCheckInputs = [ pyhamcrest ];
