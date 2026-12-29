@@ -7,7 +7,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "libvalkey";
-  version = "4.1.0";
+  version = "4.2.1";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -15,15 +15,8 @@ buildPythonPackage (finalAttrs: {
     repo = "libvalkey-py";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-L8qbJxMbYL/0fujzm5aRQAD/gm8UO8USgiwsLeMs6Ag=";
+    hash = "sha256-stIm8+RN/qO2NB9QQg4jw6zMvpwGwg9DN5VKIoRzbrg=";
   };
-
-  # SourceFileLoader.load_module was removed in Python 3.15
-  postPatch = ''
-    substituteInPlace setup.py \
-      --replace-fail "module = loader.load_module()" "" \
-      --replace-fail "return module.__version__" "return '${finalAttrs.version}'"
-  '';
 
   build-system = [ setuptools ];
 
