@@ -1,7 +1,7 @@
 {
   lib,
   buildPythonPackage,
-  fetchFromGitHub,
+  fetchPypi,
   cargo,
   rustPlatform,
   rustc,
@@ -10,19 +10,18 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pydantic-core";
-  version = "2.41.5";
+  version = "2.50.5";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "pydantic";
-    repo = "pydantic-core";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-oIYHLSep8tWOXEaUybXG8Gv9WBoPGQ1Aj7QyqYksvMw=";
+  src = fetchPypi {
+    pname = "pydantic_core";
+    inherit (finalAttrs) version;
+    hash = "sha256-HnQIhgg/+VUw1pTmo/Ce2RS8+SpJbRas0wfGw0hPw20=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-Kvc0a34C6oGc9oS/iaPaazoVUWn5ABUgrmPa/YocV+Y=";
+    hash = "sha256-D1oZbsjTEh6f4Quo9bBEz5WtB4L+zeQPxxqDkC8w5Vc=";
   };
 
   nativeBuildInputs = [
@@ -38,7 +37,7 @@ buildPythonPackage (finalAttrs: {
 
   meta = {
     description = "Core validation logic for pydantic written in rust";
-    homepage = "https://github.com/pydantic/pydantic-core";
+    homepage = "https://github.com/pydantic/pydantic/tree/main/pydantic-core";
     license = lib.licenses.mit;
   };
 })
