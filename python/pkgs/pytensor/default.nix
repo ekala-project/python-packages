@@ -21,7 +21,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pytensor";
-  version = "3.3.1";
+  version = "3.4.1";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -31,15 +31,10 @@ buildPythonPackage (finalAttrs: {
     postFetch = ''
       sed -i 's/git_refnames = "[^"]*"/git_refnames = " (tag: ${finalAttrs.src.tag})"/' $out/pytensor/_version.py
     '';
-    hash = "sha256-pUI9E76LeCzs1Y51YM0z6awTQIj/WumIqJIgrLYKYEQ=";
+    hash = "sha256-I9JcZNlwtq5enWbWmkbMbYfzmM9kqaJscaOkqn6l070=";
   };
 
   # DeprecationWarning: scipy.linalg: the `lwork` keyword is deprecated
-  postPatch = ''
-    substituteInPlace pytensor/link/numba/dispatch/linalg/decomposition/qr.py \
-      --replace-fail "lwork=lwork," ""
-  '';
-
   build-system = [
     setuptools
     cython
