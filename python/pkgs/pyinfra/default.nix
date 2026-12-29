@@ -6,7 +6,7 @@
   hatchling,
   uv-dynamic-versioning,
   # dependencies
-  click,
+  cyclopts,
   distro,
   gevent,
   jinja2,
@@ -14,20 +14,22 @@
   paramiko,
   pydantic,
   python-dateutil,
+  rich,
   typeguard,
   types-paramiko,
+  typing-extensions,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pyinfra";
-  version = "3.10.0";
+  version = "3.12.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pyinfra-dev";
     repo = "pyinfra";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-b1z6ZHt/fbDplJXZMx3/Ao/I9f4KHJcG1hmnWCLJJwY=";
+    hash = "sha256-8ZrFt+RflbLr7UhZqmsqOQBInQBJU1Mz0hCN5pyvFT8=";
   };
 
   build-system = [
@@ -36,7 +38,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   dependencies = [
-    click
+    cyclopts
     distro
     gevent
     jinja2
@@ -44,16 +46,13 @@ buildPythonPackage (finalAttrs: {
     paramiko
     pydantic
     python-dateutil
+    rich
     typeguard
     types-paramiko
+    typing-extensions
   ];
 
   pythonImportsCheck = [ "pyinfra" ];
-
-  pythonRelaxDeps = [
-    "paramiko"
-    "types-paramiko"
-  ];
 
   meta = {
     description = "Python-based infrastructure automation";
