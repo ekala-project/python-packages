@@ -15,6 +15,13 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-6U8aKjy6//4dzRXB1U5AGhUX4FKqZMfTFk+I3HYde4o=";
   };
 
+  # sre_constants and sre_parse were removed in Python 3.15
+  postPatch = ''
+    substituteInPlace sre_yield/__init__.py \
+      --replace-fail "import sre_constants" "import re._constants as sre_constants" \
+      --replace-fail "import sre_parse" "import re._parser as sre_parse"
+  '';
+
   build-system = [ setuptools ];
 
   pythonImportsCheck = [ "sre_yield" ];
