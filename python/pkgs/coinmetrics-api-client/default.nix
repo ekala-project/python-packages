@@ -3,10 +3,13 @@
   buildPythonPackage,
   fetchPypi,
   numpy,
+  openapi-spec-validator,
   orjson,
   pandas,
   poetry-core,
   polars,
+  prance,
+  pyarrow,
   pytest-mock,
   pytestCheckHook,
   python-dateutil,
@@ -19,7 +22,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "coinmetrics-api-client";
-  version = "2026.2.9.18";
+  version = "2026.12.4.15";
   pyproject = true;
 
   __darwinAllowLocalNetworking = true;
@@ -27,22 +30,29 @@ buildPythonPackage (finalAttrs: {
   src = fetchPypi {
     inherit (finalAttrs) version;
     pname = "coinmetrics_api_client";
-    hash = "sha256-5R/Z/FItszcNAdwHkhzr/HWqQBbXsYf9Hub+HGdBEGo=";
+    hash = "sha256-H6jWuUsyi+yBhmCPW635V60sRSNVtw0Emz1GonEgZsc=";
   };
 
   pythonRelaxDeps = [
     "python-dateutil"
     "pandas"
     "typer"
+    "websocket-client"
   ];
 
-  build-system = [ poetry-core ];
+  build-system = [
+    openapi-spec-validator
+    poetry-core
+    prance
+  ];
 
   dependencies = [
     numpy
     orjson
     pandas
     polars
+    prance
+    pyarrow
     python-dateutil
     pyyaml
     requests
