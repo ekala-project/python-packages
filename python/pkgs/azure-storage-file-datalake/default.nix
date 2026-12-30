@@ -37,6 +37,8 @@ buildPythonPackage (finalAttrs: {
 
   # Tests are only available in mono repo
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure File DataLake Storage Client Library for Python";
     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/storage/azure-storage-file-datalake";

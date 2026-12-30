@@ -31,6 +31,8 @@ buildPythonPackage (finalAttrs: {
 
   # Tests require checkout from mono-repo
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure Key Vault Secrets Client Library for Python";
     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/keyvault/azure-keyvault-secrets";

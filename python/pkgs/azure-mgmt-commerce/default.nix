@@ -30,6 +30,8 @@ buildPythonPackage (finalAttrs: {
   # has no tests
   pythonImportsCheck = [ "azure.mgmt.commerce" ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "This is the Microsoft Azure Commerce Management Client Library";
     homepage = "https://github.com/Azure/azure-sdk-for-python";

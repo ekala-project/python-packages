@@ -31,6 +31,8 @@ buildPythonPackage (finalAttrs: {
 
   # Module has tests in mono-repo
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "This is the Microsoft Azure Service Fabric Cluster Management Client Library";
     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/servicefabricmanagedclusters/azure-mgmt-servicefabricmanagedclusters";

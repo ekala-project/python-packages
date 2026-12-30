@@ -31,6 +31,8 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "azure.mgmt.containerservice" ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "This is the Microsoft Azure Container Service Management Client Library";
     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/containerservice/azure-mgmt-containerservice";

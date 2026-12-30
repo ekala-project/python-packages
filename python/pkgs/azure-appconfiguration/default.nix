@@ -29,6 +29,8 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "azure.appconfiguration" ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft App Configuration Data Library for Python";
     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/master/sdk/appconfiguration/azure-appconfiguration";

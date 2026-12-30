@@ -39,6 +39,8 @@ buildPythonPackage (finalAttrs: {
     "azure.mgmt.postgresqlflexibleservers"
   ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure Postgresqlflexibleservers Management Client Library for Python";
     homepage = "https://pypi.org/project/azure-mgmt-postgresqlflexibleservers/";

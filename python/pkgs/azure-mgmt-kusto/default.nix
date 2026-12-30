@@ -34,6 +34,8 @@ buildPythonPackage (finalAttrs: {
     "azure.mgmt.kusto"
   ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure Kusto Management Client Library for Python";
     homepage = "https://github.com/Azure/azure-sdk-for-python";

@@ -35,6 +35,8 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "azure.mgmt.cognitiveservices" ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "This is the Microsoft Azure Cognitive Services Management Client Library";
     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/cognitiveservices/azure-mgmt-cognitiveservices";

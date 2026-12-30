@@ -35,6 +35,8 @@ buildPythonPackage (finalAttrs: {
     "azure.core"
   ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure Management Core Library for Python";
     homepage = "https://github.com/Azure/azure-sdk-for-python";

@@ -36,6 +36,8 @@ buildPythonPackage (finalAttrs: {
     "azure.mgmt.sqlvirtualmachine"
   ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure SQL Virtual Machine Management Client Library for Python";
     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/sql/azure-mgmt-sqlvirtualmachine";

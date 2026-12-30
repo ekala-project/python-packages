@@ -35,6 +35,8 @@ buildPythonPackage (finalAttrs: {
     "azure.ai.agents"
   ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Corporation Azure AI Agents Client Library for Python";
     homepage = "https://pypi.org/project/azure-ai-agents";

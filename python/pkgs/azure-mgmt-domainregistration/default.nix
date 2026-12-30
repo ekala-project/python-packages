@@ -38,6 +38,8 @@ buildPythonPackage (finalAttrs: {
 
   passthru.updateScript = nix-update-script { };
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "This package will be released in the near future. Stay tuned";
     homepage = "https://pypi.org/project/azure-mgmt-domainregistration";

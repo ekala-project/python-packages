@@ -39,6 +39,8 @@ buildPythonPackage (finalAttrs: {
     "azure.mgmt.mysqlflexibleservers"
   ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure Mysqlflexibleservers Management Client Library for Python";
     homepage = "https://pypi.org/project/azure-mgmt-mysqlflexibleservers/";

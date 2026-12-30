@@ -36,6 +36,7 @@ buildPythonPackage (finalAttrs: {
   # require devtools_testutils which is a internal package for azure-sdk
 
   passthru = {
+    ekapkgs-update.include-prereleases = true;
     # multiple packages in the repo and the updater picks the wrong tag
     skipBulkUpdate = true;
   };

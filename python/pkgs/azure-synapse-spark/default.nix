@@ -29,6 +29,8 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "azure.synapse.spark" ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure Synapse Spark Client Library";
     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/synapse/azure-synapse-spark";

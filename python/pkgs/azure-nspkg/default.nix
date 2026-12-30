@@ -19,6 +19,8 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ setuptools ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure SDK for Python";
     homepage = "https://github.com/Azure/azure-sdk-for-python";

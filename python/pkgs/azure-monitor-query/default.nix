@@ -33,6 +33,8 @@ buildPythonPackage (finalAttrs: {
     "azure.monitor.query"
   ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-monitor-query_${finalAttrs.version}/sdk/monitor/azure-monitor-query/CHANGELOG.md";
     description = "Microsoft Azure Monitor Query Client Library for Python";

@@ -35,6 +35,8 @@ buildPythonPackage (finalAttrs: {
 
   # has no tests
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "This is the Microsoft Azure DevTestLabs Management Client Library";
     homepage = "https://github.com/Azure/azure-sdk-for-python";

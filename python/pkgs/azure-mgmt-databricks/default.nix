@@ -29,6 +29,8 @@ buildPythonPackage (finalAttrs: {
 
   # Module has no tests
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure Data Bricks Management Client Library";
     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/databricks/azure-mgmt-databricks";
