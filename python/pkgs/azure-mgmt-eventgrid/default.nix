@@ -12,13 +12,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-eventgrid";
-  version = "10.5.0b2";
+  version = "10.4.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_eventgrid";
     inherit (finalAttrs) version;
-    hash = "sha256-Dtsm4wB48QRsCNtGcXW4284Ju9j2TW1C9GTxzfBmf4w=";
+    hash = "sha256-MD5eJ89LteyDO6Tlqe9wtbxBDhkEEuxHzeWdguQT+34=";
   };
 
   build-system = [ setuptools ];
