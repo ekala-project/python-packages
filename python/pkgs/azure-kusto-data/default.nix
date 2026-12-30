@@ -76,6 +76,8 @@ buildPythonPackage (finalAttrs: {
     ];
     pandas = [ pandas ];
   };
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Kusto Data Client";
     homepage = "https://github.com/Azure/azure-kusto-python/tree/master/azure-kusto-data";

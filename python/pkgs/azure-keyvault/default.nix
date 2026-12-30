@@ -35,6 +35,8 @@ buildPythonPackage (finalAttrs: {
     "azure.keyvault.secrets"
   ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "This is the Microsoft Azure Key Vault Client Library";
     homepage = "https://github.com/Azure/azure-sdk-for-python";

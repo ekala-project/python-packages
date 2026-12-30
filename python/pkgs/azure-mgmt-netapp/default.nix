@@ -34,6 +34,8 @@ buildPythonPackage (finalAttrs: {
     "azure.mgmt.netapp"
   ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure NetApp Files Management Client Library for Python";
     homepage = "https://github.com/Azure/azure-sdk-for-python";

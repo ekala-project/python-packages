@@ -35,6 +35,8 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "azure.keyvault.certificates" ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure Key Vault Certificates Client Library for Python";
     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/keyvault/azure-keyvault-certificates";

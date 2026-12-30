@@ -31,6 +31,8 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "azure.cosmos" ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Azure Cosmos DB API";
     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/cosmos/azure-cosmos";

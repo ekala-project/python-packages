@@ -33,6 +33,8 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "azure.mgmt.dashboard" ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure Dashboard Management Client Library for Python";
     homepage = "https://github.com/Azure/azure-sdk-for-python";

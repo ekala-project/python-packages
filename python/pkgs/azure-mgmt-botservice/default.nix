@@ -34,6 +34,8 @@ buildPythonPackage (finalAttrs: {
     "azure.mgmt.botservice"
   ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure API Management Client Library for Python";
     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/botservice/azure-mgmt-botservice";

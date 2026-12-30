@@ -31,6 +31,8 @@ buildPythonPackage (finalAttrs: {
 
   # has no tests
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "This project is the Python filesystem library for Azure Data Lake Store";
     homepage = "https://github.com/Azure/azure-sdk-for-python";

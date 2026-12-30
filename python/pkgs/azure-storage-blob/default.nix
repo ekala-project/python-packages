@@ -37,6 +37,8 @@ buildPythonPackage (finalAttrs: {
 
   # Module has no tests
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Client library for Microsoft Azure Storage services containing the blob service APIs";
     homepage = "https://github.com/Azure/azure-sdk-for-python";

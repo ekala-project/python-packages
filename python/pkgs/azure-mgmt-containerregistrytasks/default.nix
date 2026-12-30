@@ -35,6 +35,8 @@ buildPythonPackage (finalAttrs: {
     "azure.mgmt.containerregistrytasks"
   ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure Container Registry Tasks Client Library for Python";
     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/containerregistry/azure-mgmt-containerregistrytasks";

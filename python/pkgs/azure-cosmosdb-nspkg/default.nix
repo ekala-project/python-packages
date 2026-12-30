@@ -22,6 +22,8 @@ buildPythonPackage (finalAttrs: {
 
   # has no tests
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "This is the Microsoft Azure CosmosDB namespace package";
     homepage = "https://github.com/Azure/azure-sdk-for-python";

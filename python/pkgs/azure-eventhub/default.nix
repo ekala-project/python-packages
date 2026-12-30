@@ -35,6 +35,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   passthru = {
+    ekapkgs-update.include-prereleases = true;
   };
 
   meta = {

@@ -36,6 +36,8 @@ buildPythonPackage (finalAttrs: {
     "azure.mgmt.managedservices"
   ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure Managed Services Client Library for Python";
     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/managedservices/azure-mgmt-managedservices";

@@ -29,6 +29,8 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "azure.servicefabric" ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "This project provides a client library in Python that makes it easy to consume Microsoft Azure Storage services";
     homepage = "https://github.com/Azure/azure-sdk-for-python";

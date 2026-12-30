@@ -34,6 +34,8 @@ buildPythonPackage (finalAttrs: {
 
   # requires checkout from mono-repo and a mock account
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Send custom logs to Azure Monitor using the Logs Ingestion API";
     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/monitor/azure-monitor-ingestion";

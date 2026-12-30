@@ -31,6 +31,8 @@ buildPythonPackage (finalAttrs: {
 
   # no tests with sdist
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure Servicelinker Management Client Library for Python";
     homepage = "https://github.com/Azure/azure-sdk-for-python";

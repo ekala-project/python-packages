@@ -34,6 +34,8 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "azure.mgmt.hybridcompute" ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure Hybrid Compute Management Client Library for Python";
     homepage = "https://github.com/Azure/azure-sdk-for-python";

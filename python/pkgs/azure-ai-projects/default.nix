@@ -46,6 +46,8 @@ buildPythonPackage (finalAttrs: {
     "azure.ai.projects"
   ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure AI Projects Client Library for Python";
     homepage = "https://pypi.org/project/azure-ai-projects/#history";

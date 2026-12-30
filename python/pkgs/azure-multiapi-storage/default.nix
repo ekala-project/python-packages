@@ -42,6 +42,8 @@ buildPythonPackage (finalAttrs: {
     "azure.multiapi.storagev2"
   ];
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "Microsoft Azure Storage Client Library for Python with multi API version support";
     homepage = "https://github.com/Azure/azure-multiapi-storage-python";

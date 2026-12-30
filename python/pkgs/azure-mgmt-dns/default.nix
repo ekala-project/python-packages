@@ -34,6 +34,8 @@ buildPythonPackage (finalAttrs: {
 
   # Tests are only available in the mono-repo
 
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "This is the Microsoft Azure DNS Management Client Library";
     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/network/azure-mgmt-dns";
