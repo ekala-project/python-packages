@@ -32,6 +32,14 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-HGPXdaGtX9sNU9UsLUenazGyf9oUTzD1ocrG+DID+6w=";
   };
 
+  # numba 0.68.1 caps numpy below 2.6; the package set has numpy 2.6
+  postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail 'max_numpy_run_version = "2.6"' 'max_numpy_run_version = "2.7"'
+    substituteInPlace numba/__init__.py \
+      --replace-fail "numpy_version > (2, 5)" "numpy_version > (2, 6)"
+  '';
+
   build-system = [
     setuptools
     numpy
