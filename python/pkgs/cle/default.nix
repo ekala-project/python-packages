@@ -59,5 +59,9 @@ buildPythonPackage (finalAttrs: {
     description = "Python loader for many binary formats";
     homepage = "https://github.com/angr/cle";
     license = lib.licenses.bsd2;
+    # cle 9.2.154 pins archinfo/pyvex ==9.2.154, but the set has archinfo
+    # 10.0.9 and pyvex 10.0.6 (which don't work together either). Fixing this
+    # needs nanobind 3.x -> pyvex 10.0.9 -> cle 10.0.9 (plus packaging pyxbe).
+    broken = true;
   };
 })
