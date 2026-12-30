@@ -11,13 +11,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-storage-queue";
-  version = "12.19.0b1";
+  version = "12.18.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_storage_queue";
     inherit (finalAttrs) version;
-    hash = "sha256-sCzYbrpPC5A+pfLYyYwbled9v4lCiOBdSMgs3ebh1aU=";
+    hash = "sha256-VESbWzwgAH3ubLcp8GI/qiXEZ0/1HxR/BCZWBxvHFoY=";
   };
 
   build-system = [ setuptools ];
