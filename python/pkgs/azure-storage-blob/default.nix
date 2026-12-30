@@ -11,13 +11,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-storage-blob";
-  version = "12.32.0b1";
+  version = "12.31.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_storage_blob";
     inherit (finalAttrs) version;
-    hash = "sha256-1rA81fTr0PMfcwveVOG8YDWv8mLus8JkHifC9vHGfgQ=";
+    hash = "sha256-DW5bhgoTV+/GAtsEz6fJlQrIYSbtz324kyDN4oFVX+U=";
   };
 
   build-system = [ setuptools ];
