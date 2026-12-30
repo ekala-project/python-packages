@@ -8,13 +8,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "dash-bootstrap-components";
-  version = "2.0.5a2";
+  version = "2.0.4";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) version;
     pname = "dash_bootstrap_components";
-    hash = "sha256-quEneBgSbhIgTvwGkHaGB1X7rhj/Uwz/UN6CWAkrMSM=";
+    hash = "sha256-wyBsCSN3S7xqbdqngiuNmqUyaw08HnzXlcyXUCX+JIQ=";
   };
 
   build-system = [ hatchling ];
