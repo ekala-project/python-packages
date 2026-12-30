@@ -10,13 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-servicelinker";
-  version = "1.2.0b3";
+  version = "1.1.0";
   pyproject = true;
 
   src = fetchPypi {
-    pname = "azure_mgmt_servicelinker";
+    pname = "azure-mgmt-servicelinker";
     inherit (finalAttrs) version;
-    hash = "sha256-xRwRH7dsWeWPzsz+z9EZ+Mg+TWT9yneka2LYHsaj6ik=";
+    extension = "zip";
+    hash = "sha256-QVw6Y9HachwBRwCbF0cSGLCAkSJtNnXBvsj5YX1TmJU=";
   };
 
   build-system = [ setuptools ];
