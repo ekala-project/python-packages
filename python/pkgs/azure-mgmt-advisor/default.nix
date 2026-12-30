@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-advisor";
-  version = "9.0.1";
+  version = "10.0.0b2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_advisor";
     inherit (finalAttrs) version;
-    hash = "sha256-FmpZu8F0mePFoASnCYjDC3BoitTdAyg/8Gh8ijh+8nk=";
+    hash = "sha256-Gg11hB4K5Eb4C2dzJYqLQTDzjkxWBpVcV8UUaQ3ekhE=";
   };
 
   build-system = [ setuptools ];
