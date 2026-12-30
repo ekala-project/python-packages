@@ -12,14 +12,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-notificationhubs";
-  version = "8.0.0";
+  version = "8.1.0b3";
   pyproject = true;
 
   src = fetchPypi {
-    pname = "azure-mgmt-notificationhubs";
+    pname = "azure_mgmt_notificationhubs";
     inherit (finalAttrs) version;
-    extension = "zip";
-    hash = "sha256-Tdkk9HBJk+Pr8dQuK+HL4LDZCOaVhX+gjENprhHQ6zY=";
+    hash = "sha256-zehcshDcg1SsC4rTHhr09xlM3uHSQC0OWFFfcwZwqdU=";
   };
 
   build-system = [ setuptools ];
