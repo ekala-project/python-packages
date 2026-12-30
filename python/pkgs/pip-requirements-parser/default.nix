@@ -31,6 +31,12 @@ buildPythonPackage (finalAttrs: {
 
   dontConfigure = true;
 
+  # fallback_version is not PEP 440 compliant, which vcs-versioning rejects
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail 'fallback_version = "9999.c009a483-2022-12-21"' 'fallback_version = "${finalAttrs.version}"'
+  '';
+
   build-system = [
     setuptools
     setuptools-scm

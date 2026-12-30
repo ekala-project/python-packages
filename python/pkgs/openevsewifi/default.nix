@@ -25,6 +25,8 @@ buildPythonPackage (finalAttrs: {
 
   nativeBuildInputs = [ poetry-core ];
 
+  pythonRelaxDeps = [ "deprecated" ];
+
   dependencies = [
     deprecated
     requests

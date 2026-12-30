@@ -19,6 +19,9 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-eEaKGFpArg0p3+/I2dH3mQ+eNIVJ8KsUbRcw4Ecrl7g=";
   };
 
+  # https://github.com/fox-it/dissect.cstruct/issues/149 (fixed on main by a lexer rewrite, unreleased)
+  patches = [ ./python315-scanner.patch ];
+
   build-system = [
     setuptools
     setuptools-scm

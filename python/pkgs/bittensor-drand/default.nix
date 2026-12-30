@@ -49,6 +49,9 @@ buildPythonPackage (finalAttrs: {
     "test_get_encrypted_commits"
   ];
 
+  # PyO3 in this release does not yet support Python 3.15
+  env.PYO3_USE_ABI3_FORWARD_COMPATIBILITY = true;
+
   pythonImportsCheck = [ "bittensor_drand" ];
 
   meta = {

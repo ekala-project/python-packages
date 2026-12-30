@@ -15,6 +15,12 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-kug7nLN4pFC0LxIHu5sqAx+fyJGF8zUVPEQ2m4uLcf0=";
   };
 
+  # setup.py hard-rejects interpreters newer than 3.14
+  postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail "10 <= minor_version <= 14" "10 <= minor_version"
+  '';
+
   build-system = [ setuptools ];
 
   pythonImportsCheck = [ "geojson" ];

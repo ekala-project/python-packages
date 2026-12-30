@@ -1,43 +1,35 @@
 {
   lib,
   buildPythonPackage,
-  cargo,
   fetchFromGitHub,
   libiconv,
-  packaging,
-  poetry-core,
-  rustc,
   rustPlatform,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "python-calamine";
-  version = "0.6.0";
+  version = "0.12.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "dimastbk";
     repo = "python-calamine";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vPI2SWOMwEpN0w7BWvFFz1eeXiU9t4xhdl3TpO39l/Q=";
+    hash = "sha256-Z0ieN2lOObSQ22Zx+Ctw8SuBu2O/aPO5n2eBUrIFhyY=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-DR84RulbTpwipYKHLtXdCa8Yr2Irv1W1o3NrCT8FRq4=";
+    hash = "sha256-4V9xu6I3zT5AvpyTfVvl6hLoTirRXtP2gZhZ2S8v3Lk=";
   };
 
   buildInputs = [ libiconv ];
 
   build-system = [
-    cargo
-    poetry-core
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook
-    rustc
   ];
 
-  dependencies = [ packaging ];
   pythonImportsCheck = [ "python_calamine" ];
 
   meta = {

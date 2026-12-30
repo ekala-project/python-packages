@@ -1,0 +1,54 @@
+--- a/imutils/feature/factories.py
++++ b/imutils/feature/factories.py
+@@ -1,5 +1,9 @@
+ from ..convenience import is_cv2
+ import cv2
++
++# OpenCV 5 moved BRISK out of the main module into xfeatures2d (contrib only)
++_BRISK_create = getattr(cv2, "BRISK_create", None) or getattr(
++    getattr(cv2, "xfeatures2d", None), "BRISK_create", None)
+ from .dense import DENSE
+ from .gftt import GFTT
+ from .harris import HARRIS
+@@ -27,7 +31,7 @@
+ 
+ else:
+     try:
+-        _DETECTOR_FACTORY = {"BRISK": cv2.BRISK_create,
++        _DETECTOR_FACTORY = {"BRISK": _BRISK_create,
+                              "DENSE": DENSE,
+                              "FAST": cv2.FastFeatureDetector_create,
+                              "GFTT": GFTT,
+@@ -44,7 +48,7 @@
+                               "SURF": cv2.xfeatures2d.SURF_create,
+                               "BRIEF": cv2.xfeatures2d.BriefDescriptorExtractor_create,
+                               "ORB": cv2.ORB_create,
+-                              "BRISK": cv2.BRISK_create,
++                              "BRISK": _BRISK_create,
+                               "FREAK": cv2.xfeatures2d.FREAK_create
+                               }
+ 
+@@ -58,7 +62,7 @@
+     except AttributeError:
+         _DETECTOR_FACTORY = {"MSER": cv2.MSER_create,
+                              "FAST": cv2.FastFeatureDetector_create,
+-                             "BRISK": cv2.BRISK_create,
++                             "BRISK": _BRISK_create,
+                              "ORB": cv2.ORB_create,
+                              "GFTT": GFTT,
+                              "HARRIS": HARRIS,
+@@ -66,9 +70,13 @@
+                              }
+ 
+         _EXTRACTOR_FACTORY = {"ORB": cv2.ORB_create,
+-                              "BRISK": cv2.BRISK_create
++                              "BRISK": _BRISK_create
+                               }
+ 
++    if _BRISK_create is None:
++        _DETECTOR_FACTORY.pop("BRISK", None)
++        _EXTRACTOR_FACTORY.pop("BRISK", None)
++
+     _CONTRIB_FUNCS = {"SIFT", "ROOTSIFT", "SURF", "STAR", "BRIEF", "FREAK"}
+ 
+ 

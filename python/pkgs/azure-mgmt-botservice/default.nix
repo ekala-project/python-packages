@@ -10,13 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-botservice";
-  version = "3.0.0b1";
+  version = "2.0.0";
   pyproject = true;
 
   src = fetchPypi {
-    pname = "azure_mgmt_botservice";
+    pname = "azure-mgmt-botservice";
     inherit (finalAttrs) version;
-    hash = "sha256-zjf956+s8UkOhJ4H6wz+Jnx7tyJpcqzziMYmYP1o9FE=";
+    extension = "zip";
+    hash = "sha256-hsBNJ8UnwZ2WAKiCFfriulJNxnRFU4ew0OUXIrWm1ro=";
   };
 
   build-system = [ setuptools ];

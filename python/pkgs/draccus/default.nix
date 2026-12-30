@@ -32,6 +32,10 @@ buildPythonPackage (finalAttrs: {
     substituteInPlace draccus/wrappers/field_wrapper.py \
       --replace-fail '_arg_options["type"] = tpe' \
                      '_arg_options["type"] = tpe if callable(tpe) else str'
+
+    # dataclasses._MISSING_TYPE was removed in Python 3.15
+    substituteInPlace draccus/utils.py \
+      --replace-fail "from dataclasses import _MISSING_TYPE" "_MISSING_TYPE = type(dataclasses.MISSING)"
   '';
 
   build-system = [

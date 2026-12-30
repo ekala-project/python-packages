@@ -54,6 +54,8 @@ let
 
       env = {
         CARGO_TARGET_DIR = "./target";
+        # PyO3 0.25 does not yet support Python 3.15
+        PYO3_USE_ABI3_FORWARD_COMPATIBILITY = true;
       };
 
       meta = commonMeta // {

@@ -15,11 +15,12 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-fDXFQho5u4LlgBj+vZDjtuXbNMVEOqr3QrPzPUZV8cA=";
   };
 
+  # imp and SourceFileLoader.load_module are gone in Python 3.15
   postPatch = ''
+    sed -i "/^version = imp.load_source/,+1d" setup.py
     substituteInPlace setup.py \
-      --replace-fail "import imp" "import importlib" \
-      --replace-fail "imp.load_source('version'," "importlib.machinery.SourceFileLoader('version'," \
-      --replace-fail "os.path.join(PKG_DIR, 'version.py'))" "os.path.join(PKG_DIR, 'version.py')).load_module()"
+      --replace-fail "import imp" "" \
+      --replace-fail "version=version.VERSION_STRING" "version='${finalAttrs.version}'"
   '';
 
   build-system = [ setuptools ];

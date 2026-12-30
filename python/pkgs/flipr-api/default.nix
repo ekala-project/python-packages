@@ -24,6 +24,8 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ poetry-core ];
 
+  pythonRelaxDeps = [ "python-dateutil" ];
+
   dependencies = [
     python-dateutil
     requests

@@ -23,6 +23,8 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ hatchling ];
 
+  pythonRelaxDeps = [ "deprecated" ];
+
   dependencies = [
     attrs
     deprecated

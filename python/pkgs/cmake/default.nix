@@ -30,6 +30,10 @@ buildPythonPackage {
 
   pythonImportsCheck = [ "cmake" ];
 
+  passthru = {
+    inherit (pkgs.cmake) configurePhaseHook;
+  };
+
   meta = {
     description = "CMake is an open-source, cross-platform family of tools designed to build, test and package software";
     longDescription = ''

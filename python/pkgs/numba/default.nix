@@ -13,7 +13,7 @@
 }:
 
 buildPythonPackage (finalAttrs: {
-  version = "0.67.0";
+  version = "0.68.1";
   pname = "numba";
   pyproject = true;
 
@@ -29,21 +29,20 @@ buildPythonPackage (finalAttrs: {
     postFetch = ''
       sed -i 's/git_refnames = "[^"]*"/git_refnames = " (tag: ${finalAttrs.src.tag})"/' $out/numba/_version.py
     '';
-    hash = "sha256-xQFJSO9kcRwyNx/G/ALQXZWE6+4wL1Dz+5kIDXK5Eow=";
+    hash = "sha256-HGPXdaGtX9sNU9UsLUenazGyf9oUTzD1ocrG+DID+6w=";
   };
 
+  # numba 0.68.1 caps numpy below 2.6; the package set has numpy 2.6
   postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail 'max_numpy_run_version = "2.6"' 'max_numpy_run_version = "2.7"'
     substituteInPlace numba/__init__.py \
-      --replace-fail "(2, 5)" "(2, 6)"
+      --replace-fail "numpy_version > (2, 5)" "numpy_version > (2, 6)"
   '';
 
   build-system = [
     setuptools
     numpy
-  ];
-
-  pythonRelaxDeps = [
-    "numpy"
   ];
 
   dependencies = [

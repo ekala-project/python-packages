@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "holidays";
-  version = "0.104";
+  version = "0.111";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "vacanza";
     repo = "python-holidays";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KnWs8ft4eNM+cZVfXWxlCld8J+ujivMIZikc+AqjNAk=";
+    hash = "sha256-iRRS3zCxBx6UVNFWdRcOC3ncfB7k1Dod4qNv4QJREEk=";
   };
 
   build-system = [

@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-servicefabricmanagedclusters";
-  version = "3.1.0b2";
+  version = "3.0.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_servicefabricmanagedclusters";
     inherit (finalAttrs) version;
-    hash = "sha256-G0B0CzBv43JOMF+2pyfrp7Xy58bbSo6ERmupw5wmBKE=";
+    hash = "sha256-6JcaQubkkT9IWr9NRRQBGwvYbNQeFQovh9yHWO/P984=";
   };
 
   build-system = [ setuptools ];

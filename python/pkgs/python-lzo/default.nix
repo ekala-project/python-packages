@@ -9,17 +9,17 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-lzo";
-  version = "1.16";
+  version = "1.17";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jd-boyd";
     repo = "python-lzo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iXAvOCzHPvNERMkE5y4QTHi4ZieW1wrYWYScs7zyb2c=";
+    hash = "sha256-L/wWUeHtXA6yQ5K7IlzHHeORHrIXXEgMrtU1WUI0qvk=";
   };
 
-  nativeBuildInputs = [
+  build-system = [
     setuptools
     wheel
   ];

@@ -11,13 +11,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-marketplaceordering";
-  version = "1.2.0b2";
+  version = "1.1.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_marketplaceordering";
     inherit (finalAttrs) version;
-    hash = "sha256-6jyBUh22/dPpeff3tG0OIpJeVStDPpoaxwcKk7Cu6x4=";
+    hash = "sha256-nIfbCLTsDG9zj18HujJrb/kvNIYZ90lXOlX6uojEcoU=";
   };
 
   build-system = [ setuptools ];

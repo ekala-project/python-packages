@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "msal";
-  version = "1.39.0";
+  version = "1.40.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-arfeM15tf1cX4sfh2/huTdovas88Vnc7eNxT68Y5W18=";
+    hash = "sha256-Mz0b2VpM+BA0sYe5YHfbRtflAaLk6zzK0Q49hC6pK4s=";
   };
 
   build-system = [ setuptools ];

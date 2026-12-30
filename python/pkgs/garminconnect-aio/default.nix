@@ -18,7 +18,7 @@ buildPythonPackage (finalAttrs: {
     owner = "cyberjunky";
     repo = "python-garminconnect-aio";
     tag = finalAttrs.version;
-    hash = "sha256-GWY2kTG2D+wOJqM/22pNV5rLvWjAd4jxVGlHBou/T2g=";
+    hash = "sha256-gG3IxHBHhPncPFwxOwjkwESxf1lsJSuQdJ2WpWK3uM8=";
   };
 
   build-system = [ setuptools ];

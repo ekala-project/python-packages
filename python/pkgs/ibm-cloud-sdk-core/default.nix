@@ -7,21 +7,25 @@
   requests,
   responses,
   setuptools,
+  urllib3,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "ibm-cloud-sdk-core";
-  version = "3.26.1";
+  version = "3.28.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "IBM";
     repo = "python-sdk-core";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8gZrjPlvYY3KCDVDqjQUdGpgGo/XrxHS0Z7PMmHdh5g=";
+    hash = "sha256-zFJ38rSZ8a7/H1nvdXi9uia8f/leXWqEopWiJyk8/mI=";
   };
 
-  pythonRelaxDeps = [ "requests" ];
+  pythonRelaxDeps = [
+    "python_dateutil"
+    "requests"
+  ];
 
   build-system = [ setuptools ];
 
@@ -29,6 +33,7 @@ buildPythonPackage (finalAttrs: {
     pyjwt
     python-dateutil
     requests
+    urllib3
   ];
   meta = {
     description = "Client library for the IBM Cloud services";

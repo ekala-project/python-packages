@@ -47,6 +47,8 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ poetry-core ];
 
+  pythonRelaxDeps = [ "python-dateutil" ];
+
   dependencies = [
     grpclib
     python-dateutil

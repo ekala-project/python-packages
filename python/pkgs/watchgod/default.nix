@@ -16,6 +16,13 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-yxH/ZmV777qU2CjjtiLV+3byL72hN281Xz5uUel9lFA=";
   };
 
+  # SourceFileLoader.load_module was removed in Python 3.15
+  postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail "version = SourceFileLoader('version', 'watchgod/version.py').load_module()" "" \
+      --replace-fail "version=str(version.VERSION)" "version='${finalAttrs.version}'"
+  '';
+
   build-system = [ setuptools ];
 
   pythonRelaxDeps = [ "anyio" ];

@@ -30,6 +30,8 @@ buildPythonPackage (finalAttrs: {
     setuptools-scm
   ];
 
+  pythonRelaxDeps = [ "django-treebeard" ];
+
   dependencies = [
     django
     django-classy-tags

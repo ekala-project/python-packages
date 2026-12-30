@@ -11,13 +11,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-managedservices";
-  version = "7.0.0b2";
+  version = "6.0.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_managedservices";
     inherit (finalAttrs) version;
-    hash = "sha256-s5ymbvRrbXniPnoZXpoDFBg42tSHmsZVcAQV45/wdnU=";
+    hash = "sha256-KnApRiVPvcY6wssKrWo0QW0jYEhIhBMGjc7EJpM6BIM=";
   };
 
   build-system = [ setuptools ];

@@ -27,6 +27,9 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-S6K6ZzW24V2yFV89B+gN+Odc4h3R45lF+emZs69dzYg=";
   };
 
+  # PyO3 in this release does not yet support Python 3.15
+  env.PYO3_USE_ABI3_FORWARD_COMPATIBILITY = true;
+
   pythonImportsCheck = [ "zxcvbn_rs_py" ];
 
   meta = {

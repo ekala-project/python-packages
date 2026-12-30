@@ -11,13 +11,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-dns";
-  version = "10.0.0b1";
+  version = "9.0.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_dns";
     inherit (finalAttrs) version;
-    hash = "sha256-4mYqKLWRN2tZbFvylNJHSw84ThOSf+8cx2jfbUe7vpQ=";
+    hash = "sha256-ifjE5GepQiS5e/Ft121b1ha/Ec7+cn93ZhilfMVIbjc=";
   };
 
   build-system = [ setuptools ];

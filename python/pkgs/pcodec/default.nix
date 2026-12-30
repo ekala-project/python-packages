@@ -9,19 +9,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pcodec";
-  version = "1.0.2";
+  version = "1.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pcodec";
     repo = "pcodec";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fL+UCaQ8GdIe7e4Y7VeaWkjoNwuXXqaW2fHkaWs+1Lw=";
+    hash = "sha256-gxwI7hoiT1Loujr9H1nPrK3QE30BUj/KbFPDTgfR8hk=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-4RRN4gyEQdnpiljxa1kPM2/naarpFrKMoTVLpXD3f4A=";
+    hash = "sha256-PBk/L7Gw3nhGjAG66iBo6EY/MKZgjsMeUq7mFtKMAmE=";
   };
 
   buildAndTestSubdir = "pco_python";
@@ -32,6 +32,7 @@ buildPythonPackage (finalAttrs: {
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook
   ];
+
   pythonImportsCheck = [ "pcodec" ];
 
   meta = {

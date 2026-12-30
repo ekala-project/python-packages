@@ -2,10 +2,9 @@
   lib,
   authlib,
   buildPythonPackage,
+  certifi,
   fetchFromGitHub,
   grpcio,
-  grpcio-health-checking,
-  grpcio-tools,
   httpx,
   packaging,
   protobuf,
@@ -17,7 +16,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "weaviate-client";
-  version = "4.23.1";
+  version = "4.25.1";
   pyproject = true;
 
   disabled = pythonOlder "3.12";
@@ -26,24 +25,15 @@ buildPythonPackage (finalAttrs: {
     owner = "weaviate";
     repo = "weaviate-python-client";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9vnGApuYJTzTeOufB0/3ONPaMMfgq2t4NxpmqyYDIhg=";
+    hash = "sha256-Es8nr5irM+S8VMveVAIvRqm0JaMzVbFZzX06besqtxg=";
   };
-
-  pythonRelaxDeps = [
-    "httpx"
-    "validators"
-    "authlib"
-    "grpcio"
-    "protobuf"
-  ];
 
   build-system = [ setuptools-scm ];
 
   dependencies = [
     authlib
+    certifi
     grpcio
-    grpcio-health-checking
-    grpcio-tools
     httpx
     packaging
     protobuf

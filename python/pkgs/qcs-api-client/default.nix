@@ -2,10 +2,11 @@
   lib,
   attrs,
   buildPythonPackage,
-  fetchFromGitHub,
+  fetchPypi,
   hatchling,
   httpx,
   pydantic,
+  pydantic-core,
   pydantic-settings,
   pyjwt,
   python-dateutil,
@@ -16,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "qcs-api-client";
-  version = "0.27.8";
+  version = "0.29.0";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "rigetti";
-    repo = "qcs-api-client-python";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-9BRmfgRp/nyiqM6P/WjnaovsrZrZx6Pcg7sFJjdcWlo=";
+  # No upstream git tag for this release; use the PyPI sdist.
+  src = fetchPypi {
+    pname = "qcs_api_client";
+    inherit (finalAttrs) version;
+    hash = "sha256-UwrRbPG3ewXlreGHUqS4XqnA1qL6Y7NrodD8sCElKgY=";
   };
 
   postPatch = ''
@@ -34,9 +35,7 @@ buildPythonPackage (finalAttrs: {
 
   pythonRelaxDeps = [
     "attrs"
-    "httpx"
-    "pydantic"
-    "tenacity"
+    "python-dateutil"
   ];
 
   pythonRemoveDeps = [
@@ -50,6 +49,7 @@ buildPythonPackage (finalAttrs: {
     attrs
     httpx
     pydantic
+    pydantic-core
     pydantic-settings
     pyjwt
     python-dateutil

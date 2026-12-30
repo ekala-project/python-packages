@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "kconfiglib";
-  version = "14.1.1a4";
+  version = "14.1.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    sha256 = "sha256-16d+R4neiTfVZ6/KM8BfxYu3kyAB9dMDdJSy74UWekE=";
+    sha256 = "sha256-vtLMIhb1OOykJVqDpFiNiCNWPN1QEU+GzxomdOYCyTw=";
   };
 
   build-system = [ setuptools ];

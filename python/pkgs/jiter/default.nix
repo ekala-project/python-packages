@@ -8,21 +8,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "jiter";
-  version = "0.12.0";
+  version = "0.21.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pydantic";
     repo = "jiter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-d87RUXKEmZXxVQZnAvjwRKSP6F3Z+kXxg/LdY2l9B+k=";
+    hash = "sha256-Lm3X43NLaPn6yCEUg9UDxCyNyNUdpGVZipiHIKcHDPs=";
   };
 
-  postPatch = ''
-    cp ${./Cargo.lock} Cargo.lock
-  '';
-
-  cargoDeps = rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs) pname version src;
+    hash = "sha256-bGQXQRkeTbf/RMbXNoqOp0IL/iLAah/CPHiOwXjA8QM=";
+  };
 
   buildAndTestSubdir = "crates/jiter-python";
 

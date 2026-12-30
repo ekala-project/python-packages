@@ -7,26 +7,25 @@
   fetchFromGitHub,
   kiwisolver,
   pegen,
-  ply,
   qtpy,
   setuptools,
   setuptools-scm,
-  sip,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "enaml";
-  version = "0.19.0";
+  version = "0.20.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "nucleic";
     repo = "enaml";
     tag = finalAttrs.version;
-    hash = "sha256-gsNJSK9QcavsiRx2n/S2bbf9ZVsqJXxBiUyBWVIZzj8=";
+    hash = "sha256-Uh4u2MSscMFNuMcQjB8mA/fvjG+6aByXOG5oW2pCVD0=";
   };
 
-  nativeBuildInputs = [
+  build-system = [
+    cppy
     setuptools
     setuptools-scm
   ];
@@ -34,12 +33,9 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     atom
     bytecode
-    cppy
     kiwisolver
     pegen
-    ply
     qtpy
-    sip
   ];
 
   # qt bindings cannot be found during tests

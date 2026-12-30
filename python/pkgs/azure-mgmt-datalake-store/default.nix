@@ -34,6 +34,10 @@ buildPythonPackage (finalAttrs: {
 
   # has no tests
 
+  # 1.0.0 was yanked ("Retiring this version of the SDK"); the only
+  # non-yanked releases are 0.5.0 and the 1.1.0 betas.
+  passthru.ekapkgs-update.include-prereleases = true;
+
   meta = {
     description = "This is the Microsoft Azure Data Lake Store Management Client Library";
     homepage = "https://github.com/Azure/azure-sdk-for-python";

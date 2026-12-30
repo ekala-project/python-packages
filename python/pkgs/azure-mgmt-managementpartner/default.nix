@@ -10,14 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-managementpartner";
-  version = "1.1.0b1";
+  version = "1.0.1";
   pyproject = true;
 
   src = fetchPypi {
-    pname = "azure-mgmt-managementpartner";
+    pname = "azure_mgmt_managementpartner";
     inherit (finalAttrs) version;
-    hash = "sha256-e9FIqhcA/GMqcPYOgiz/ZJvKUGIQOlmyDGiBmNaSpMc=";
-    extension = "zip";
+    hash = "sha256-+VUacBeUTaj34XMAaBWDbS4IU5aGC/gb3SOHXqMUGbc=";
   };
 
   build-system = [ setuptools ];

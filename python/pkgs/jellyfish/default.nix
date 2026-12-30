@@ -7,14 +7,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "jellyfish";
-  version = "1.2.1";
+  version = "1.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jamesturk";
     repo = "jellyfish";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jKz7FYzV66TUkJZfWDTy8GXmTZ6SU5jEdtkjYLDfS/8=";
+    hash = "sha256-6pT6tYuLcGSwU4pfpg0sxMU2Gt829AFy4GYmvuSC2wk=";
   };
 
   cargoDeps = rustPlatform.importCargoLock {

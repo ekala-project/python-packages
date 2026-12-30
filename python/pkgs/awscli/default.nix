@@ -28,8 +28,10 @@ buildPythonPackage (finalAttrs: {
   };
 
   pythonRelaxDeps = [
+    "botocore"
     "docutils"
     "rsa"
+    "s3transfer"
   ];
 
   build-system = [

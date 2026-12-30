@@ -2,7 +2,6 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  pythonAtLeast,
   pythonOlder,
   writeShellScriptBin,
 
@@ -14,6 +13,7 @@
   asgi-lifespan,
   asyncpg,
   cachetools,
+  certifi,
   click,
   cloudpickle,
   coolname,
@@ -59,6 +59,7 @@
   pytz,
   pyyaml,
   readchar,
+  redis,
   rfc3339-validator,
   rich,
   ruamel-yaml-clib,
@@ -66,6 +67,7 @@
   semver,
   sniffio,
   sqlalchemy,
+  starlette,
   toml,
   typing-extensions,
   uvicorn,
@@ -76,20 +78,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "prefect";
-  version = "3.7.0";
+  version = "3.9.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PrefectHQ";
     repo = "prefect";
     tag = finalAttrs.version;
-    hash = "sha256-AfiXH9u6W6UpE8hepNzPGIm1cxC+5RonhtBYWMu2IaQ=";
+    hash = "sha256-xEhFVQn3jyRC6vYQTrqOgIdt1KeFNjFgKNINW1NYg20=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
       --replace-fail \
-        'default-version = "3.6.24+nogit"' \
+        'default-version = "3.9.0+nogit"' \
         'default-version = "${finalAttrs.version}"'
   '';
 
@@ -104,8 +106,12 @@ buildPythonPackage (finalAttrs: {
   ];
 
   pythonRelaxDeps = [
-    "apprise"
-    "websockets"
+    "fastapi"
+    "pydocket"
+    "python-dateutil"
+    "python-slugify"
+    "redis"
+    "whenever"
   ];
 
   dependencies = [
@@ -122,12 +128,14 @@ buildPythonPackage (finalAttrs: {
     jinja2-humanize-extension
     pytz
     readchar
+    redis
     sqlalchemy
     # client dependencies
     amplitude-analytics
     anyio
     asgi-lifespan
     cachetools
+    certifi
     cloudpickle
     coolname
     exceptiongroup
@@ -160,15 +168,16 @@ buildPythonPackage (finalAttrs: {
     ruamel-yaml-clib
     semver
     sniffio
+    starlette
     toml
     typing-extensions
     uvicorn
     websockets
+    whenever
   ]
   ++ [ greenlet ] # sqlalchemy[asyncio]
   ++ httpx.optional-dependencies.http2
-  ++ lib.optional (pythonOlder "3.13") pendulum
-  ++ lib.optional (pythonAtLeast "3.13") whenever;
+  ++ lib.optional (pythonOlder "3.13") pendulum;
 
   optional-dependencies = {
     buildx = [

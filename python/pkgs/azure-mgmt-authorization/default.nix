@@ -13,13 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-authorization";
-  version = "5.0.0b2";
+  version = "4.0.0";
   pyproject = true;
 
   src = fetchPypi {
-    pname = "azure_mgmt_authorization";
+    pname = "azure-mgmt-authorization";
     inherit (finalAttrs) version;
-    hash = "sha256-/Y8IT4rjuWyXC0pPAtnem9VbYMSf2PIGVf30sTESnFc=";
+    extension = "zip";
+    hash = "sha256-abhavAmuZPxyl1vUNDEXDYx+tdFmdUuYqsXzhF3lfcQ=";
   };
 
   build-system = [ setuptools ];

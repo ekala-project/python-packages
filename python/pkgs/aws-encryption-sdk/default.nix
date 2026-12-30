@@ -8,6 +8,7 @@
   mock,
   pytest-mock,
   setuptools,
+  six,
   wrapt,
 }:
 
@@ -29,6 +30,7 @@ buildPythonPackage (finalAttrs: {
     attrs
     boto3
     cryptography
+    six
     wrapt
   ];
   pythonImportsCheck = [ "aws_encryption_sdk" ];

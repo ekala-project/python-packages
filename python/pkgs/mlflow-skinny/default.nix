@@ -8,13 +8,13 @@
   setuptools,
 
   # dependencies
+  anyio,
   cachetools,
   click,
   cloudpickle,
   databricks-sdk,
   fastapi,
   gitpython,
-  importlib-metadata,
   opentelemetry-api,
   opentelemetry-proto,
   opentelemetry-sdk,
@@ -22,6 +22,7 @@
   protobuf,
   pydantic,
   python-dotenv,
+  python-multipart,
   pyyaml,
   requests,
   sqlparse,
@@ -39,7 +40,7 @@ buildPythonPackage (finalAttrs: {
     owner = "mlflow";
     repo = "mlflow";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-e11ZncpvThb1Nt6OH+O6Do74N3dphxBiK/HIeLQMxAw=";
+    hash = "sha256-3umCoBm5fkcC//YfmqlFNdrNWlBqbEMEQ504r7KY3NY=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/libs/skinny";
@@ -49,18 +50,16 @@ buildPythonPackage (finalAttrs: {
       --replace-fail '"setuptools<=82.0.1"' '"setuptools"'
   '';
 
-  pythonRelaxDeps = [ "importlib_metadata" ];
-
   build-system = [ setuptools ];
 
   dependencies = [
+    anyio
     cachetools
     click
     cloudpickle
     databricks-sdk
     fastapi
     gitpython
-    importlib-metadata
     opentelemetry-api
     opentelemetry-proto
     opentelemetry-sdk
@@ -68,6 +67,7 @@ buildPythonPackage (finalAttrs: {
     protobuf
     pydantic
     python-dotenv
+    python-multipart
     pyyaml
     requests
     sqlparse

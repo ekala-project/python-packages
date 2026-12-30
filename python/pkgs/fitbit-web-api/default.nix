@@ -27,6 +27,8 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ hatchling ];
 
+  pythonRelaxDeps = [ "python-dateutil" ];
+
   dependencies = [
     aiohttp
     aiohttp-retry

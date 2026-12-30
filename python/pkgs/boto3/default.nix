@@ -21,7 +21,7 @@ buildPythonPackage (finalAttrs: {
     owner = "boto";
     repo = "boto3";
     tag = finalAttrs.version;
-    hash = "sha256-fzwVxbn4+5zkcAKQ9+bEbNSdwcPKZqsNIJZPqhV+n8w=";
+    hash = "sha256-iSKOyN3WkZxuJFBi2d4PmD7XDumMGSYEsTNK93s+6RE=";
   };
 
   build-system = [

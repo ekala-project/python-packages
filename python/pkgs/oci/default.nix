@@ -12,24 +12,30 @@
   python-dateutil,
   pytz,
   setuptools,
+  six,
+  python-pkcs11,
   urllib3,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "oci";
-  version = "2.185.1";
+  version = "2.195.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "oracle";
     repo = "oci-python-sdk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nmfTEbY9tVxhkFk6gEaJ7ntetpe2XVhflrY8YmJuL2Y=";
+    hash = "sha256-o40zem+rksQyZCK4XnQ0PLMSZiRI2mILg9wQkjB7KJY=";
   };
 
   pythonRelaxDeps = [
+    "crc32c"
+    "python-dateutil"
     "cryptography"
-    "pyOpenSSL"
+    "python-pkcs11"
+    "PyJWT"
+    "urllib3"
   ];
 
   postPatch = ''
@@ -48,7 +54,9 @@ buildPythonPackage (finalAttrs: {
     pyjwt
     pyopenssl
     python-dateutil
+    python-pkcs11
     pytz
+    six
     urllib3
   ];
 

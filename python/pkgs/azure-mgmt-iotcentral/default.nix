@@ -10,14 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-iotcentral";
-  version = "10.0.0b2";
+  version = "9.0.1";
   pyproject = true;
 
   src = fetchPypi {
-    pname = "azure-mgmt-iotcentral";
+    pname = "azure_mgmt_iotcentral";
     inherit (finalAttrs) version;
-    hash = "sha256-A2Z1OliISVHeVVSHJFOwsygaAUf9Lcl87ASKWJ8IxuQ=";
-    extension = "zip";
+    hash = "sha256-Q+OYkC1MAMPi9Js4/xQIAXk7chqRguDkyMP+3jZ5hGg=";
   };
 
   build-system = [ setuptools ];

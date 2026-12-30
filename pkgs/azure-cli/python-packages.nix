@@ -134,6 +134,8 @@ let
           inherit version;
           hash = "sha256-v0u3e9ZoEnDdCnM6o6fD7N+suo5hbTqMO5jM6cSMx8A=";
         };
+        # older releases still require azure-common, which newer ones dropped
+        dependencies = (attrs.dependencies or [ ]) ++ [ self.azure-common ];
       });
 
       # ImportError: cannot import name 'ResourceSku' from 'azure.mgmt.eventgrid.models'
@@ -163,8 +165,17 @@ let
 
       # AttributeError: module 'azure.mgmt.rdbms.postgresql_flexibleservers.operations' has no attribute 'BackupsOperations'
       azure-mgmt-rdbms =
-        overrideAzureMgmtPackage super.azure-mgmt-rdbms "10.2.0b17" "tar.gz"
-          "sha256-1nnRkyr4Im79B7DDqGz/FOrPAToFaGhE+a7r5bZMuOQ=";
+        (overrideAzureMgmtPackage super.azure-mgmt-rdbms "10.2.0b17" "tar.gz"
+          "sha256-1nnRkyr4Im79B7DDqGz/FOrPAToFaGhE+a7r5bZMuOQ="
+        ).overridePythonAttrs
+          {
+            # the beta uses a different dependency set than the stable base package
+            dependencies = with self; [
+              azure-common
+              azure-mgmt-core
+              isodate
+            ];
+          };
 
       # azure.mgmt.resource will shadow the other azure.mgmt.resource.* packages unless we merge them together
       azure-mgmt-resource-all = py.pkgs.buildPythonPackage {
@@ -208,6 +219,8 @@ let
           inherit version;
           hash = "sha256-ku3YN9W9Cyx4zsKxAs4k9/oeDXApzi2uqAURqa72H0k=";
         };
+        # older releases still require azure-common, which newer ones dropped
+        dependencies = (attrs.dependencies or [ ]) ++ [ self.azure-common ];
       });
 
       # ValueError: The operation 'azure.mgmt.sqlvirtualmachine.operations#SqlVirtualMachinesOperations.begin_create_or_update' is invalid.
@@ -228,6 +241,8 @@ let
           inherit version;
           hash = "sha256-zZ010cwbjLC9JBrVXJG3fRTgSuc8YyraEUATX5whf+E=";
         };
+        # older releases still require azure-common, which newer ones dropped
+        dependencies = (attrs.dependencies or [ ]) ++ [ self.azure-common ];
       });
 
       # ValueError: The operation 'azure.mgmt.mysqlflexibleservers.operations#LongRunningBackupOperations.begin_delete' is invalid.
