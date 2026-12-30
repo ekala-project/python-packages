@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-security";
-  version = "8.0.0b2";
+  version = "7.0.0";
   pyproject = true;
 
   src = fetchPypi {
-    pname = "azure_mgmt_security";
+    pname = "azure-mgmt-security";
     inherit (finalAttrs) version;
-    hash = "sha256-jpPzkjW9KqYTToENkkm/ZslMVSQTJ0eIatRgPhuqk3o=";
+    hash = "sha256-WRLu1+nTdY/cqNJuHcJrQZQ9xHAyCKEYQmbiwlLhrWY=";
   };
 
   build-system = [ setuptools ];
