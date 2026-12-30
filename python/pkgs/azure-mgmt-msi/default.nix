@@ -1,5 +1,6 @@
 {
   lib,
+  azure-common,
   azure-mgmt-core,
   buildPythonPackage,
   fetchPypi,
@@ -10,18 +11,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-msi";
-  version = "8.0.0b2";
+  version = "7.1.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_msi";
     inherit (finalAttrs) version;
-    hash = "sha256-9m+tyMcIw94Lhn2UFsVaTcjgUD9dPEE374vE8DlPQDs=";
+    hash = "sha256-GgGgifH2bLDUsohmA9W6QV82Dv8L5vaFc37N1Zx4Ils=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [
+    azure-common
     azure-mgmt-core
     isodate
     typing-extensions
