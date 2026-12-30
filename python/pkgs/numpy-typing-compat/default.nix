@@ -8,14 +8,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "numpy-typing-compat";
-  version = "20260602.2.5";
+  version = "20261209.2.6";
   pyproject = true;
 
   src = fetchPypi {
     pname = "numpy_typing_compat";
     inherit (finalAttrs) version;
-    hash = "sha256-GIWmeOmiRWSDntXRcRwAMXNft95/C17YjVUOXUWo1Pk=";
+    hash = "sha256-FXVDFsWG/2Z50C8M6eJGOqarz1+YgghKj+INWy9cps4=";
   };
+
+  # the uv_build in the package set is older than the pinned >=0.13
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail '"uv_build>=0.13"' '"uv_build"'
+  '';
 
   build-system = [
     uv-build
