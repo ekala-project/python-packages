@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-commerce";
-  version = "6.1.0b3";
+  version = "6.0.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_commerce";
     inherit (finalAttrs) version;
-    hash = "sha256-QCKJ1ea5RKNJ03gWCym8+GItivk6DW6gUSXN45UmikI=";
+    hash = "sha256-5KMvKvaEAgsC4ehH0tlAYE3b1gECYSYsM3kf/Gkv3q4=";
   };
 
   build-system = [ setuptools ];
