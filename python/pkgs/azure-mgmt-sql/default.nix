@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-sql";
-  version = "4.0.0";
+  version = "5.0.0b2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_sql";
     inherit (finalAttrs) version;
-    hash = "sha256-s5dW+c+KzucnZPHHRSEcbGNfpfa/wnF03ipYaQkXJis=";
+    hash = "sha256-ifPodQ89xxSMUUqwPxmNn74qIxukxLjZ/seFUZi6AO8=";
   };
 
   build-system = [ setuptools ];
