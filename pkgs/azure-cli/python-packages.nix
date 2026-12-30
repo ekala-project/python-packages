@@ -165,17 +165,8 @@ let
 
       # AttributeError: module 'azure.mgmt.rdbms.postgresql_flexibleservers.operations' has no attribute 'BackupsOperations'
       azure-mgmt-rdbms =
-        (overrideAzureMgmtPackage super.azure-mgmt-rdbms "10.2.0b17" "tar.gz"
-          "sha256-1nnRkyr4Im79B7DDqGz/FOrPAToFaGhE+a7r5bZMuOQ="
-        ).overridePythonAttrs
-          {
-            # the beta uses a different dependency set than the stable base package
-            dependencies = with self; [
-              azure-common
-              azure-mgmt-core
-              isodate
-            ];
-          };
+        overrideAzureMgmtPackage super.azure-mgmt-rdbms "10.2.0b17" "tar.gz"
+          "sha256-1nnRkyr4Im79B7DDqGz/FOrPAToFaGhE+a7r5bZMuOQ=";
 
       # azure.mgmt.resource will shadow the other azure.mgmt.resource.* packages unless we merge them together
       azure-mgmt-resource-all = py.pkgs.buildPythonPackage {
