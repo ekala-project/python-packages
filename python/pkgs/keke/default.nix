@@ -9,12 +9,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "keke";
-  version = "0.3.0b3";
+  version = "0.2.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-rkMfcJvhH4XTOyCwfK70fM8dZ4nDB59urfi+FhsSPQo=";
+    hash = "sha256-H0U6DgZOHKtkPnF/xSNqBGPnD4BViP0JBKpehKKTTzs=";
   };
 
   installCheckPhase = ''
