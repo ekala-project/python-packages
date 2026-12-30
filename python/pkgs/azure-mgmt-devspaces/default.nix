@@ -12,12 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-devspaces";
-  version = "1.0.0b3";
+  version = "0.2.0";
   pyproject = true;
 
   src = fetchPypi {
-    inherit (finalAttrs) pname version;
-    hash = "sha256-ZYYTEWZKEC8lb3rX0jGX/gU5BNIIvYBtodw/rRY+dfc=";
+    pname = "azure-mgmt-devspaces";
+    inherit (finalAttrs) version;
+    extension = "zip";
+    hash = "sha256-87TIvgadTe7CP47HX1zJnZh5XXyVtSHXe0EeFFPWcjc=";
   };
 
   build-system = [ setuptools ];
