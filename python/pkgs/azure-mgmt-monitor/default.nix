@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-monitor";
-  version = "8.0.0b3";
+  version = "7.0.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_monitor";
     inherit (finalAttrs) version;
-    hash = "sha256-Nk26yjMNW+OJx9+Fdcp0KTzSv+VEV2fhm0ExcNolOaI=";
+    hash = "sha256-t19TZEHUMPaf+HOhZG5fXbyzCAoQdopZ0K3AFUFiOBY=";
   };
 
   build-system = [ setuptools ];
