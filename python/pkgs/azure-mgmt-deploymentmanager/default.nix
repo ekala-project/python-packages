@@ -10,13 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-deploymentmanager";
-  version = "2.0.0b2";
+  version = "1.0.0";
   pyproject = true;
 
   src = fetchPypi {
-    pname = "azure_mgmt_deploymentmanager";
+    pname = "azure-mgmt-deploymentmanager";
     inherit (finalAttrs) version;
-    hash = "sha256-qjDX3TFAq414yA01HmEiW9jHRmestMlc2LfldjNdgdY=";
+    extension = "zip";
+    hash = "sha256-m623aGFyCRScM+aMouWcNbHT0RQn4paYcvLiNuFO7ng=";
   };
 
   build-system = [ setuptools ];
