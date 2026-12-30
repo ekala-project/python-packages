@@ -11,13 +11,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-devtestlabs";
-  version = "9.0.1";
+  version = "10.0.0b2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_devtestlabs";
     inherit (finalAttrs) version;
-    hash = "sha256-wdDN1joIwtp4stF8mFtJCo9dJhfQgi94UzLX2ukYLAM=";
+    hash = "sha256-Pw5kQOXuqVOYDBOagMkadZCU2HufeUyHx8KYJhRS5Qk=";
   };
 
   build-system = [ setuptools ];
