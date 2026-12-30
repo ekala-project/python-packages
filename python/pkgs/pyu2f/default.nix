@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyu2f";
-  version = "0.1.5a";
+  version = "0.1.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "google";
     repo = "pyu2f";
     tag = finalAttrs.version;
-    sha256 = "0mx7bn1p3n0fxyxa82wg3c719hby7vqkxv57fhf7zvhlg2zfnr0v";
+    hash = "sha256-Yqy1pk/UYn9uQTDzF84S/OBdcwPKqjpp1UfJ+im01cE=";
   };
 
   build-system = [ setuptools ];
