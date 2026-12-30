@@ -11,13 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-signalr";
-  version = "2.0.0b3";
+  version = "1.2.0";
   pyproject = true;
 
   src = fetchPypi {
-    pname = "azure_mgmt_signalr";
+    pname = "azure-mgmt-signalr";
     inherit (finalAttrs) version;
-    hash = "sha256-cgkCvkDQXUihCcBgSJ7BOBQExPO7YQc6Lk+iBXPzSLo=";
+    extension = "zip";
+    hash = "sha256-jbFhVoJbObpvcVJr2VoUzY5CmSblJ6OK7Q3l17SARfg=";
   };
 
   build-system = [ setuptools ];
