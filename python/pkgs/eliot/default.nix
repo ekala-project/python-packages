@@ -1,7 +1,7 @@
 {
   lib,
   buildPythonPackage,
-  fetchFromGitHub,
+  fetchPypi,
   # build-system
   setuptools,
   setuptools-scm,
@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "eliot";
-  version = "1.18.0";
+  version = "1.19.1";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "itamarst";
-    repo = "eliot";
-    tag = finalAttrs.version;
-    hash = "sha256-YUvHdnpWtsy2NlrVLaaewcUPKGLfdfX/zvowV0jcXuw=";
+  # The GitHub archive uses export-subst (versioneer refnames), so its hash
+  # drifts whenever upstream adds tags; the sdist is stable.
+  src = fetchPypi {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-VOJ0ywW0l0VQU/BUaA50nTS7jmxkDsfm1ayNbufO6gI=";
   };
 
   build-system = [
