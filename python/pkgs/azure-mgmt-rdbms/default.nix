@@ -3,29 +3,28 @@
   buildPythonPackage,
   fetchPypi,
   setuptools,
-  azure-common,
   azure-mgmt-core,
-  isodate,
+  msrest,
+  typing-extensions,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-rdbms";
-  version = "10.2.0b9";
+  version = "10.1.1";
   pyproject = true;
 
   src = fetchPypi {
-    pname = "azure-mgmt-rdbms";
+    pname = "azure_mgmt_rdbms";
     inherit (finalAttrs) version;
-    hash = "sha256-YstBVpQ+Z8wvt3lPX1ro4LXa3wNmN7/xuwXDf9Lkmj0=";
-    extension = "zip";
+    hash = "sha256-ljRVrODWVm0pmCZxPlTtj6h6iP7GRn6P05Mjh8oKLow=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [
-    azure-common
     azure-mgmt-core
-    isodate
+    msrest
+    typing-extensions
   ];
 
   # has no tests
