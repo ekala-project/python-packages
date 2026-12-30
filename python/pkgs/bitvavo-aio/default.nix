@@ -15,7 +15,7 @@ buildPythonPackage (finalAttrs: {
     owner = "cyberjunky";
     repo = "bitvavo-aio";
     tag = finalAttrs.version;
-    hash = "sha256-L64stPpprLN8kCePc08VcciimtDQ6QFkj9P2s/daNrU=";
+    hash = "sha256-N6yiIukvQNyRTg9RJG3hVSqzIpY6jsnwmzwbCwCbWjU=";
   };
 
   build-system = [ setuptools ];
