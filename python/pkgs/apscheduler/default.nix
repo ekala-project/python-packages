@@ -5,22 +5,19 @@
   fetchFromGitHub,
   setuptools_80,
   setuptools-scm,
-  anyio,
-  attrs,
-  tenacity,
   tzlocal,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "apscheduler";
-  version = "4.0.0a6";
+  version = "3.11.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "agronholm";
     repo = "apscheduler";
     tag = finalAttrs.version;
-    hash = "sha256-1Gv8Cm0YA6/z2onJu1pSJj0v4lrBLeEfGo+qkJLUwWY=";
+    hash = "sha256-tAMSQ3OtskTszxa96fs2kVjDn6yj4XrPoTB6OjBFv8w=";
   };
 
   postPatch = ''
@@ -33,11 +30,15 @@ buildPythonPackage (finalAttrs: {
   ];
 
   dependencies = [
-    anyio
-    attrs
-    tenacity
     tzlocal
   ];
+
+  passthru.ekapkgs-update = {
+    # 4.x is a rewrite (only pre-releases so far); django-apscheduler and
+    # flask-apscheduler require <4, so stay on the 3.x line.
+    semver-strategy = "minor";
+    include-prereleases = false;
+  };
 
   pythonImportsCheck = [ "apscheduler" ];
 
