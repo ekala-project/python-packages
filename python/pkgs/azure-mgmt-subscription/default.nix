@@ -13,13 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-subscription";
-  version = "3.2.0b2";
+  version = "3.1.1";
   pyproject = true;
 
   src = fetchPypi {
-    pname = "azure_mgmt_subscription";
+    pname = "azure-mgmt-subscription";
     inherit (finalAttrs) version;
-    hash = "sha256-OODkCvi06zNe1RdO8CKNId9z0+7wOYVMQ9KAewD7TmM=";
+    extension = "zip";
+    hash = "sha256-TiVbTOm5JDV7uMUAmzyIogFNMgOySV4iVvoCe/hOgA4=";
   };
 
   build-system = [ setuptools ];
