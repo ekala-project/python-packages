@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-hdinsight";
-  version = "9.0.1";
+  version = "9.1.0b3";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_hdinsight";
     inherit (finalAttrs) version;
-    hash = "sha256-EUVVmiw+4RQkaSTxpOA125/ACP1xXU3PrjrZgh+Z9Iw=";
+    hash = "sha256-oHqQgLfCjQrE9AN++YK/0TSeTg9LWYABVLo1oTGktGA=";
   };
 
   build-system = [ setuptools ];
