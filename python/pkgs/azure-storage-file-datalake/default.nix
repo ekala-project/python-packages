@@ -11,13 +11,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-storage-file-datalake";
-  version = "12.26.1";
+  version = "12.27.0b1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_storage_file_datalake";
     inherit (finalAttrs) version;
-    hash = "sha256-gbmthO2IRSGcP2QhF7hQjpVIXsPYvo03E/A3heS93nU=";
+    hash = "sha256-6C8KaIpctk/GQACL1ZU7907npj+xNS+SpRsbjT8WTCg=";
   };
 
   build-system = [ setuptools ];
