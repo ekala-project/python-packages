@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-hanaonazure";
-  version = "1.1.0b2";
+  version = "1.0.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_hanaonazure";
     inherit (finalAttrs) version;
-    hash = "sha256-XxWhF8vB5ujNZFxjlNa9f7yOm8IKzOyxpqrdW8ZB5hA=";
+    hash = "sha256-kJb/Z0sKo52A4usdZaMot5OgdrxlODV6KyKuVrSs6GQ=";
   };
 
   build-system = [ setuptools ];
