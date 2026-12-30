@@ -7,13 +7,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pydispatcher";
-  version = "3.0.0a2";
+  version = "2.0.7";
   pyproject = true;
 
   src = fetchPypi {
-    pname = "pydispatcher";
+    pname = "PyDispatcher";
     inherit (finalAttrs) version;
-    hash = "sha256-FeQxqECzIO4YZ7oTWs9imLGpW9mCJFj40ajOt4JRGX4=";
+    hash = "sha256-t3fGrQgNwbrXSkwp1qRpFPpnAaxw+UsNZvvP3mL1vjE=";
   };
 
   build-system = [ setuptools ];
