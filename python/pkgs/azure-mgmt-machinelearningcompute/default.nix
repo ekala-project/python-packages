@@ -12,13 +12,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-machinelearningcompute";
-  version = "1.0.0b2";
+  version = "0.4.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
     extension = "zip";
-    hash = "sha256-ZVJgR1pHQlb54nOJMZ8LMQRMjUS8HRYbg8KWsm2iPms=";
+    hash = "sha256-elL4VZERTvM6WZ2rvvhA2HK39Zm3gj5ZavlJDsUbhz8=";
   };
 
   build-system = [ setuptools ];
